@@ -1,0 +1,22 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Montera.App"
+             xmlns:local="using:Montera"
+             RequestedThemeVariant="Dark">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+  
+    <Application.Styles>
+        <FluentTheme />
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource InterFont}"/>
+        </Style>
+    </Application.Styles>
+             
+    <Application.Resources>
+        <FontFamily x:Key="InterFont">avares://Montera/Assets/Fonts#Inter</FontFamily>
+    </Application.Resources>
+</Application>

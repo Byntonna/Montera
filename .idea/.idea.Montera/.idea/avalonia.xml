@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="Montera/App.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Assets/Icons.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Resources.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Resources.ru.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/ViewModels/UsersWindow.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Views/ButtonPageView.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Views/EnterNameWindow.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Views/HistoryPageView.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Views/HomePageView.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Views/MainWindow.axaml" value="Montera/Montera.csproj" />
+        <entry key="Montera/Views/UsersWindow.axaml" value="Montera/Montera.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

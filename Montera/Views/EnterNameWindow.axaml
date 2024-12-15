@@ -1,0 +1,31 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Montera.Views.EnterNameWindow"
+        Width="800"
+        Height="450"
+        TransparencyLevelHint="AcrylicBlur"
+        ExtendClientAreaToDecorationsHint="True"
+        Title="Новый пользователь">
+    <Panel>
+        <!-- Добавляем эффект размытия -->
+        <ExperimentalAcrylicBorder IsHitTestVisible="False">
+            <ExperimentalAcrylicBorder.Material>
+                <ExperimentalAcrylicMaterial
+                    BackgroundSource="Digger"
+                    TintColor="Black"
+                    TintOpacity="1"
+                    MaterialOpacity="0.65" />
+            </ExperimentalAcrylicBorder.Material>
+        </ExperimentalAcrylicBorder>
+
+        <!-- Основной контент -->
+        <StackPanel Margin="10">
+            <TextBlock Text="Введите имя:"/>
+            <TextBox Name="NameTextBox" Width="250" Margin="0, 10"/>
+            <Button Content="Сохранить" HorizontalAlignment="Center" Width="100" Click="OnSaveClick"/>
+        </StackPanel>
+    </Panel>
+</Window>

@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Montera.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="1000"
+        x:Class="Montera.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Montera"
+        Width="1280">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <SplitView IsPaneOpen="{Binding IsPaneOpen}"
+               OpenPaneLength="270"
+               CompactPaneLength="80"
+               DisplayMode="CompactInline"
+               Background="#232323"
+               PaneBackground="Transparent">
+        <SplitView.Pane>
+            <Border Background="#2A2A2A" CornerRadius="0, 20, 20, 0">
+                <Grid RowDefinitions="*, Auto" Margin="15 40">
+                    <!-- Основной контент -->
+                    <StackPanel Spacing="10" Orientation="Vertical" Grid.Row="0">
+                        <Image Source="{Binding Logo}" Height="50" HorizontalAlignment="Center" Margin="0 0 0 30"/>
+                        <Separator Background="#3F3F3F" Margin="0 0 0 50"/>
+                        <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:ListItemTemplate}">
+                                    <StackPanel Spacing="10" Orientation="Horizontal">
+                                        <Image Source="{Binding ImageLink}" Width="24" Height="24" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+
+                    <!-- Нижний контент -->
+                    <StackPanel Spacing="10" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Row="1">
+                        <Button Background="Transparent">
+                            <Image Source="/Assets/users_icon.png" Width="24" Height="24"/>
+                        </Button>
+                        <Button Command="{Binding TriggerPaneCommand}" Background="Transparent">
+                            <Image Source="/Assets/icon_Bar_Left.png" Width="24" Height="24"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </SplitView.Pane>
+    
+        <SplitView.Content>
+            <TransitioningContentControl Content="{Binding CurrentPage}" Margin="40"/>
+        </SplitView.Content>
+    </SplitView>
+
+
+</Window>
