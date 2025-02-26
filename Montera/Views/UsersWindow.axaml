@@ -1,0 +1,80 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Montera.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="600"
+        x:Class="Montera.Views.UsersWindow"
+        x:DataType="vm:UsersWindowViewModel"
+        TransparencyLevelHint="AcrylicBlur"
+        ExtendClientAreaToDecorationsHint="True"
+        Width="450"
+        Height="600"
+        WindowStartupLocation="CenterOwner"
+        Title="UsersWindow">
+    <Panel>
+        <ExperimentalAcrylicBorder IsHitTestVisible="False">
+            <ExperimentalAcrylicBorder.Material>
+                <ExperimentalAcrylicMaterial
+                    BackgroundSource="Digger"
+                    TintColor="Black"
+                    TintOpacity="1"
+                    MaterialOpacity="0.8" />
+            </ExperimentalAcrylicBorder.Material>
+        </ExperimentalAcrylicBorder>
+        
+        <StackPanel Margin="20" Spacing="15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Margin="0, 30, 0, 20" Spacing="10">
+                <Image Source="/Assets/users_window.png" Width="72" Height="72" Stretch="Uniform" />
+                <TextBlock Text="Выбор пользователя" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" FontFamily="Nunito"/>
+            </StackPanel>
+            
+            <Border CornerRadius="25"
+                    Padding="20"
+                    Width="340"
+                    BorderBrush="#383838"
+                    Background="#303030"
+                    BorderThickness="1" >
+                <StackPanel Spacing="15">
+                    <ListBox ItemsSource="{Binding Users}"
+                             SelectedItem="{Binding SelectedUser}"
+                             Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="10" Padding="20 10" Background="#222222"
+                                        BorderBrush="#262626" BorderThickness="1">
+                                    <TextBlock Text="{Binding Name}" FontSize="16"/>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <!-- Поля для ввода данных -->
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock VerticalAlignment="Center" Text="Имя:"/>
+                        <TextBox HorizontalAlignment="Left" Padding="8" BorderThickness="1" CornerRadius="6" Width="100" Text="{Binding NewUserName}" />
+                        <TextBlock VerticalAlignment="Center" Text="Баланс:"/>
+                        <TextBox HorizontalAlignment="Left" Padding="8" BorderThickness="1" CornerRadius="6" Width="70" Text="{Binding NewUserBalance}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <Button Command="{Binding AddUserCommand}" Theme="{StaticResource SquareSecondaryButtonStyle}">
+                            <Image Source="/Assets/user_add.png" Width="24" Height="24"/>
+                        </Button>
+                        <Button Command="{Binding DeleteUserCommand}" Theme="{StaticResource SquareSecondaryButtonStyle}">
+                            <Image Source="/Assets/user_remove.png" Width="24" Height="24"/>
+                        </Button>
+                        <Button Content="Выбрать"
+                                Theme="{StaticResource SquareSecondaryButtonStyle}"
+                                Command="{Binding SelectUserCommand}"
+                                VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                                Width="120"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <!-- Здесь две кнопки: добавление + и удаление -. Кнопка + будет добавлять пользователя под именем "Новый пользователь"
+            и тогда в этом же окне пользователя будет возможность переименовать себя. -->
+        </StackPanel>
+    </Panel>
+</Window>

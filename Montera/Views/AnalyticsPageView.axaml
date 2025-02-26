@@ -1,0 +1,318 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Montera.ViewModels"
+             xmlns:avalonia="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+             mc:Ignorable="d"
+             d:DesignWidth="800" d:DesignHeight="900"
+             x:Class="Montera.Views.AnalyticsPageView"
+             x:DataType="vm:AnalyticsPageViewModel">
+    <ScrollViewer Padding="0">
+        <StackPanel Spacing="20">
+            
+            <!-- Заголовок -->
+            <TextBlock Text="Аналитика" 
+                       FontSize="32" 
+                       FontWeight="Bold"
+                       Margin="0 30 0 40"/>
+                
+            <StackPanel Orientation="Vertical" Spacing="15">
+
+        <!-- Заголовок блока -->
+        <TextBlock Text="Общий обзор" 
+                   FontSize="24" 
+                   FontWeight="Medium" 
+                   Foreground="#C2AEFF" />
+    
+        <!-- Основной блок с тёмным фоном -->
+        <Border Background="#2A2A2A" 
+                CornerRadius="25" 
+                Padding="15"
+                MinWidth="250"
+                HorizontalAlignment="Left"
+                Margin="0 5 0 0"
+                BorderThickness="1"
+                BorderBrush="#3F3F3F">
+            <!-- StackPanel или Grid для вертикального расположения -->
+            <StackPanel Orientation="Vertical" Spacing="10" HorizontalAlignment="Center">
+    
+                <!-- Подзаголовок -->
+                <TextBlock Text="Баланс за период" 
+                           Foreground="White"
+                           FontSize="16" 
+                           FontWeight="Medium"
+                           HorizontalAlignment="Center" />
+                <Separator Background="#383838"/>
+    
+                <!-- Сетка на 2 столбца (Начальный / Текущий) и 2 строки (заголовки / значения) -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+                    <!-- Начальный -->
+                    <TextBlock Text="Текущий"
+                               Foreground="Gray"
+                               HorizontalAlignment="Center" 
+                               Grid.Row="0" Grid.Column="0"
+                               FontSize="16"
+                               Padding="0 0 40 0"
+                               TextAlignment="Center"/>
+                    <TextBlock Text="{Binding CurrentBalance, StringFormat='{}{0:C}'}" 
+                               Foreground="White"
+                               FontWeight="Medium"
+                               HorizontalAlignment="Center"
+                               Grid.Row="1" Grid.Column="0"
+                               FontSize="18"
+                               Padding="0 0 40 0"
+                               Margin="0 5 0 0"
+                               TextAlignment="Left"/>
+    
+                    <!-- Текущий -->
+                    <TextBlock Text="С учетом расходов и доходов"
+                               Foreground="Gray"
+                               HorizontalAlignment="Center"
+                               Grid.Row="0" Grid.Column="1"
+                               FontSize="16"
+                               TextAlignment="Center"/>
+                    <TextBlock Text="{Binding InitialBalance, StringFormat='{}{0:C}'}"
+                               Foreground="White"
+                               FontWeight="Medium"
+                               HorizontalAlignment="Center"
+                               FontSize="18"
+                               Grid.Row="1" Grid.Column="1"
+                               Margin="0 5 0 0"
+                               TextAlignment="Right"/>
+                </Grid>
+    
+                <Separator Background="#383838"/>
+                <TextBlock Text="{Binding SavingsPercentageText, StringFormat='{}{0}%'}"
+                           Foreground="{Binding PercentageColor}"
+                           FontWeight="SemiBold"
+                           FontSize="18"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+            </StackPanel>
+            
+            <TextBlock Text="Динамика баланса"
+                       FontSize="24" 
+                       FontWeight="Medium" 
+                       Foreground="#C2AEFF"/>
+            <avalonia:CartesianChart Series="{Binding BalanceSeries}"
+                                     Width="400" Height="200"
+                                     XAxes="{Binding XAxes}"
+                                     YAxes="{Binding XAxesBalance}"
+                                     
+                                     HorizontalAlignment="Left"/>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Vertical" Spacing="30">
+                    <TextBlock Text="Доходы"
+                                FontSize="24" 
+                                FontWeight="Medium" 
+                                Foreground="#C2AEFF"/>
+                    <avalonia:CartesianChart Series="{Binding IncomeSeries}"
+                                             XAxes="{Binding XAxes}"
+                                             YAxes="{Binding XAxesBalance}"
+                                             Width="400" Height="250"
+                                             HorizontalAlignment="Left"/>
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Spacing="30">
+                    <TextBlock Text="Расходы"
+                               FontSize="24"
+                               FontWeight="Medium"
+                               Foreground="#C2AEFF"/>
+                    <avalonia:CartesianChart Series="{Binding ExpenseSeries}"
+                                             XAxes="{Binding XAxesExpenses}"
+                                             YAxes="{Binding XAxesBalance}"
+                                             Width="400" Height="250"
+                                             HorizontalAlignment="Left"/>
+                </StackPanel>
+            </StackPanel>
+            
+            <TextBlock Text="Прогноз"
+                       FontSize="24" 
+                       FontWeight="Medium" 
+                       Foreground="#C2AEFF"/>
+            
+            <StackPanel Orientation="Horizontal" Spacing="20">
+                <Border Background="#2A2A2A" 
+                        CornerRadius="25" 
+                        Padding="15"
+                        MinWidth="250"
+                        HorizontalAlignment="Left"
+                        Margin="0 5 0 0"
+                        BorderThickness="1"
+                        BorderBrush="#3F3F3F">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Средний доход"
+                                   Foreground="#FFFCFF"
+                                   FontSize="16" 
+                                   FontWeight="Medium"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding AverageIncome, StringFormat='c'}"
+                                   Foreground="#98FB98"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0 10 0 0"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                
+                <Border Background="#2A2A2A" 
+                        CornerRadius="25" 
+                        Padding="15"
+                        MinWidth="250"
+                        HorizontalAlignment="Left"
+                        Margin="0 5 0 0"
+                        BorderThickness="1"
+                        BorderBrush="#3F3F3F">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Средний расход"
+                                   Foreground="#FFFCFF"
+                                   FontSize="16" 
+                                   FontWeight="Medium"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding AverageExpense, StringFormat='c'}"
+                                   Foreground="#FF6B6B"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0 10 0 0"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                
+                <Border Background="#2A2A2A" 
+                        CornerRadius="25" 
+                        Padding="15"
+                        MinWidth="250"
+                        HorizontalAlignment="Left"
+                        Margin="0 5 0 0"
+                        BorderThickness="1"
+                        BorderBrush="#3F3F3F">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="{Binding ProjectedSavingsText}"
+                                   Foreground="#FFFCFF"
+                                   FontSize="16" 
+                                   FontWeight="Medium"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding ProjectedSavings, StringFormat='c'}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0 10 0 0"
+                                   HorizontalAlignment="Center"
+                                   Foreground="White"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            
+            <TextBlock Text="Прогноз на следующие месяцы"
+                       FontSize="24"
+                       FontWeight="Medium"
+                       Foreground="#C2AEFF"/>
+            <avalonia:CartesianChart Series="{Binding ForecastSeries}"
+                                     XAxes="{Binding XAxesForecast}"
+                                     YAxes="{Binding YAxesForecast}"
+                                     Height="300"
+                                     LegendPosition="Right"
+                                     LegendTextPaint="{Binding LegendTextPaint}"/>
+            
+            <TextBlock Text="Прогноз категорий"
+                       FontSize="24"
+                       FontWeight="Medium"
+                       Foreground="#C2AEFF"/>
+            <Border Background="#2A2A2A" 
+                    CornerRadius="25" 
+                    Padding="15"
+                    HorizontalAlignment="Left"
+                    Margin="0 10 0 0"
+                    IsVisible="{Binding !IsForecastEmpty}"
+                    MaxWidth="800">
+    
+                <ItemsControl ItemsSource="{Binding CategoryForecastWarnings}" >
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#2A2A2A"
+                                    CornerRadius="15"
+                                    Padding="15"
+                                    Margin="0 0 0 10"
+                                    MaxWidth="800"
+                                    BorderThickness="1"
+                                    BorderBrush="{Binding Color}">
+
+                                <!-- Grid из 2 столбцов: колонка 0 (иконка), колонка 1 (текст) -->
+                                <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Top">
+                    
+                                    <!-- Иконка предупреждения -->
+                                    <Image Source="{Binding ForecastWarningIcon}"
+                                           Grid.Column="0"
+                                           Width="36" Height="36"
+                                           Margin="0 0 10 0"
+                                           VerticalAlignment="Top" />
+
+                                    <!-- Текст предупреждения -->
+                                    <TextBlock Text="{Binding Message}"
+                                               Grid.Column="1"
+                                               Foreground="#fffcff"
+                                               FontWeight="Regular"
+                                               FontSize="16"
+                                               TextWrapping="Wrap"
+                                               VerticalAlignment="Top"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+            
+            <TextBlock Text="Нечего отображать" IsVisible="{Binding IsForecastEmpty}"
+                       HorizontalAlignment="Center" Foreground="Gray" FontWeight="Light" FontSize="18"/>
+            
+            <TextBlock Text="Советы о целях"
+                       FontSize="24"
+                       FontWeight="Medium"
+                       Foreground="#C2AEFF"/>
+            
+            <Border Background="#2A2A2A" 
+                    CornerRadius="25" 
+                    Padding="15"
+                    HorizontalAlignment="Left"
+                    Margin="0 10 0 0"
+                    MaxWidth="800"
+                    BorderThickness="1"
+                    IsVisible="{Binding !IsAdviceEmpty}"
+                    BorderBrush="{Binding AdviceAndWarningsColor}">
+                <ItemsControl ItemsSource="{Binding AdviceItems}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <!-- Каждый AdviceItem -->
+                            <Border Background="#2A2A2A"
+                                    CornerRadius="15"
+                                    Padding="15"
+                                    Margin="0 0 0 10"
+                                    MaxWidth="800"
+                                    BorderThickness="1"
+                                    BorderBrush="{Binding Color}">
+                
+                                <Grid ColumnDefinitions="Auto, *" VerticalAlignment="Top">
+
+                                    <Image Source="{Binding AdviceItemsIcon}"
+                                           Grid.Column="0"
+                                           Width="36" Height="36"
+                                           Margin="0 0 10 0"
+                                           VerticalAlignment="Top" />
+
+                                    <TextBlock Text="{Binding Message}"
+                                               Grid.Column="1"
+                                               FontSize="16"
+                                               TextWrapping="Wrap"
+                                               Foreground="#fffcff"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+            <TextBlock Text="Нечего отображать" IsVisible="{Binding IsAdviceEmpty}"
+                       HorizontalAlignment="Center" Foreground="Gray" FontWeight="Light" FontSize="18"/>
+            </StackPanel>
+    </ScrollViewer>
+</UserControl>

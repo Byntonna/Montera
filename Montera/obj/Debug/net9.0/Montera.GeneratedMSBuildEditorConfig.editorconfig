@@ -27,7 +27,34 @@ build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 [C:/Users/Alexg/RiderProjects/Montera/Montera/Assets/Icons.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/AddExpenseWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/AddGoalWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/AddIncomeWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/AnalyticsPageView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/BalanceWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/CategoriesWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/ConfirmDialog.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/EditGoalWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [C:/Users/Alexg/RiderProjects/Montera/Montera/Views/EnterNameWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/Alexg/RiderProjects/Montera/Montera/Views/GoalsPageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [C:/Users/Alexg/RiderProjects/Montera/Montera/Views/HistoryPageView.axaml]

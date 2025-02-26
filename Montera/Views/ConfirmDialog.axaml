@@ -1,0 +1,54 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:Montera.Views"
+             x:DataType="views:ConfirmDialog"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             Title="Подтверждение"
+             Width="600" Height="400"
+             TransparencyLevelHint="AcrylicBlur"
+             Background="Transparent"
+             WindowStartupLocation="CenterOwner"
+             ExtendClientAreaToDecorationsHint="True"
+             ExtendClientAreaChromeHints="NoChrome"
+             ExtendClientAreaTitleBarHeightHint="-1"
+             CanResize="False"
+             x:Class="Montera.Views.ConfirmDialog">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="15">
+        <ExperimentalAcrylicBorder IsHitTestVisible="False">
+            <ExperimentalAcrylicBorder.Material>
+                <ExperimentalAcrylicMaterial
+                    BackgroundSource="Digger"
+                    TintColor="Black"
+                    TintOpacity="1"
+                    MaterialOpacity="0.99" />
+            </ExperimentalAcrylicBorder.Material>
+        </ExperimentalAcrylicBorder>
+        
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0  0 0 10" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image Source="/Assets/delete_confirm_logo.png" Height="66" VerticalAlignment="Center"/>
+            <TextBlock Text="Вы уверены?"
+                       FontFamily="Nunito"
+                       FontSize="28"
+                       FontWeight="ExtraBold"
+                       Foreground="Salmon"
+                       VerticalAlignment="Center"
+                       LetterSpacing="1.8"/>
+        </StackPanel>
+
+        
+        <TextBlock Text="Вы точно хотите начать все с чистого листа? Все данные будут удалены."
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   FontSize="18"
+                   MaxWidth="350"
+                   HorizontalAlignment="Center"
+                   Foreground="White"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0" Spacing="20">
+            <!-- Вариант 1. Если хотите привязаться к команде диалога, которую определите в code-behind -->
+            <Button Theme="{StaticResource DeleteButtonStyle}" Content="Да" Click="YesButton_Click" Width="100" Height="42"/>
+            <Button Theme="{StaticResource MainGradientButtonStyle}" Content="Нет" Click="NoButton_Click" Width="160" Height="42"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

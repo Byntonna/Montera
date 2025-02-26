@@ -1,0 +1,73 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Montera.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+        x:Class="Montera.Views.BalanceWindow"
+        x:DataType="vm:BalanceWindowViewModel"
+        Width="400"
+        Height="450"
+        TransparencyLevelHint="AcrylicBlur"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Управление балансом">
+        <StackPanel Margin="25" Spacing="15" HorizontalAlignment="Center">
+    <ExperimentalAcrylicBorder IsHitTestVisible="False">
+        <ExperimentalAcrylicBorder.Material>
+            <ExperimentalAcrylicMaterial
+                BackgroundSource="Digger"
+                TintColor="Black"
+                TintOpacity="1"
+                MaterialOpacity="0.8" />
+        </ExperimentalAcrylicBorder.Material>
+    </ExperimentalAcrylicBorder>
+
+    <TextBlock Text="Управление балансом"
+               HorizontalAlignment="Center"
+               FontFamily="Nunito"
+               FontWeight="Bold"
+               FontSize="24"
+               Margin="0 0 0 10" />
+
+    <Border CornerRadius="20" Background="#4D000000" Padding="20" Width="320" BorderBrush="#383838" BorderThickness="1">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Введите сумму:" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
+            <TextBox Text="{Binding AmountString, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     HorizontalAlignment="Stretch"
+                     Padding="8"
+                     BorderThickness="1"
+                     CornerRadius="6" />
+
+            <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock Text="Комментарий:" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
+                <TextBlock Text="(Опционально)" FontSize="16" FontWeight="Light" Foreground="Gainsboro" Opacity="80"/>
+            </StackPanel>
+            <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                     HorizontalAlignment="Stretch"
+                     Padding="8"
+                     BorderThickness="1"
+                     CornerRadius="6" />
+
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,15,0,10">
+                <Button Theme="{StaticResource MainGradientButtonStyle}"
+                        Content="Добавить"
+                        Command="{Binding AddCommand}"
+                        Width="130"
+                        Height="40"
+                        CornerRadius="10" />
+
+                <Button Theme="{StaticResource SecondGradientButtonStyle}"
+                        Content="Вычесть"
+                        Command="{Binding SubtractCommand}"
+                        Width="130"
+                        Height="40"
+                        CornerRadius="10" />
+            </StackPanel>
+
+            <TextBlock Text="{Binding ErrorMessage}" FontSize="14" Foreground="IndianRed" HorizontalAlignment="Center" />
+        </StackPanel>
+    </Border>
+    </StackPanel>
+</Window>

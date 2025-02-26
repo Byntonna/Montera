@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Reflection;
 using System.Resources;
-using Avalonia;
-using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -12,12 +10,13 @@ using CommunityToolkit.Mvvm.Input;
 using LiteDB;
 using Microsoft.Extensions.DependencyInjection;
 using Montera.Data;
+using Montera.Views;
 
 namespace Montera.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    private readonly IServiceProvider _servicePprovider;
+    private readonly IServiceProvider _serviceProvider;
     private readonly LiteDbData _db;
     
     [ObservableProperty]
@@ -25,47 +24,61 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [ObservableProperty]
     private ViewModelBase _currentPage;
-    //private ViewModelBase _currentPage = new HomePageViewModel(new LiteDbData());
 
     [ObservableProperty]
     private ListItemTemplate? _selectedItem;
+    
+    public ObjectId? CurrentUserId { get; private set; }
 
-    [ObservableProperty] private Bitmap logo = LogoCollection[0];
+
+    [ObservableProperty] private Bitmap _logo = LogoCollection[0];
 
     public MainWindowViewModel(IServiceProvider serviceProvider)
     {
-        _servicePprovider = serviceProvider;
-        _db = _servicePprovider.GetRequiredService<LiteDbData>();
-        _currentPage = _servicePprovider.GetRequiredService<HomePageViewModel>();
-        _currentPage = _servicePprovider.GetRequiredService<HomePageViewModel>();
+        _serviceProvider = serviceProvider;
+        _db = _serviceProvider.GetRequiredService<LiteDbData>();
+        _currentPage = _serviceProvider.GetRequiredService<HomePageViewModel>();
+
+        if (CurrentPage is HomePageViewModel homePageVm)
+        {
+            CurrentUserId = homePageVm.CurrentUserId;
+        }
     }
     
     private static readonly Lazy<ObservableCollection<Bitmap>> LazyLogoCollection =
         new(() =>
-        {
-            return new ObservableCollection<Bitmap>
-            {
-                new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo.png"))),
-                new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo_compact.png")))
-            };
-        });
+        [
+            new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo.png"))),
+            new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo_compact.png")))
+        ]);
     private static ObservableCollection<Bitmap> LogoCollection => LazyLogoCollection.Value;
 
-    partial void OnSelectedItemChanged(ListItemTemplate? item)
+    partial void OnSelectedItemChanged(ListItemTemplate? value)
     {
-        if (item is null) return;
+        if (value is null)
+            return;
 
-        CurrentPage = (ViewModelBase)_servicePprovider.GetRequiredService(item.ModelType);
-        // var instance = Activator.CreateInstance(item.ModelType);
-        // if (instance is null) return;
-        // CurrentPage = (ViewModelBase)instance;
+        if (value.ModelType == typeof(HistoryPageViewModel))
+        {
+            var db = _serviceProvider.GetRequiredService<LiteDbData>();
+        
+            var historyVm = new HistoryPageViewModel(db, CurrentUserId);
+        
+            CurrentPage = historyVm;
+        }
+        else
+        {
+            CurrentPage = (ViewModelBase)_serviceProvider.GetRequiredService(value.ModelType);
+        }
     }
     
-    public ObservableCollection<ListItemTemplate> Items { get; } = new()
-    {
+    public ObservableCollection<ListItemTemplate> Items { get; } =
+    [
         new ListItemTemplate(typeof(HomePageViewModel)),
-        new ListItemTemplate(typeof(HistoryPageViewModel))
-    };
+        new ListItemTemplate(typeof(HistoryPageViewModel)),
+        new ListItemTemplate(typeof(GoalsPageViewModel)),
+        new ListItemTemplate(typeof(AnalyticsPageViewModel))
+    ];
     
     [RelayCommand]
     private void TriggerPane()
@@ -73,11 +86,41 @@ public partial class MainWindowViewModel : ViewModelBase
         IsPaneOpen = !IsPaneOpen;
         Logo = IsPaneOpen ? LogoCollection[0] : LogoCollection[1];
     }
-    private static Bitmap LoadBitmap(string uriString)
+
+    public void OpenCategoriesCommand()
     {
-        using var stream = AssetLoader.Open(new Uri(uriString));
-        return new Bitmap(stream);
+        var categoryWindow = new CategoriesWindow(_db, CurrentUserId);
+        
+        categoryWindow.ShowDialog(
+            (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop 
+                ? desktop.MainWindow 
+                : null)!
+        );
     }
+
+    public void OpenUsersWindowCommand()
+    {
+        // var openUsersWindowViewModel = new UsersWindowViewModel(_db);
+        var usersWindow = new UsersWindow(_db);
+        usersWindow.ShowDialog(
+            (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop
+                ? desktop.MainWindow
+                : null)!
+        );
+
+    }
+
+    public void ReloadCommand()
+    {
+        var confirmDialogWindow = new ConfirmDialog(_db);
+        confirmDialogWindow.ShowDialog(
+            (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop 
+                ? desktop.MainWindow 
+                : null)!
+        );
+
+    }
+
 }
 
 public class ListItemTemplate
@@ -90,11 +133,9 @@ public class ListItemTemplate
         ModelType = type;
 
         var itemName = type.Name.Replace("PageViewModel", "");
-        
-        // Устанавливаем локализованную метку или имя по умолчанию
+
         Label = ResourceManager.GetString($"navigation{itemName}Text") ?? itemName;
 
-        // Обработка пути к иконке (если не передан, формируется по умолчанию)
         ImageLink = new Bitmap(AssetLoader.Open(new Uri($"avares://Montera/Assets/{itemName.ToLower()}_icon.png")));
     }
     
@@ -102,4 +143,3 @@ public class ListItemTemplate
     public Bitmap ImageLink { get; set; }
     public Type ModelType { get; set; }
 }
-

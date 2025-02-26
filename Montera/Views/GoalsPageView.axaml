@@ -1,0 +1,122 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Montera.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:GoalsPageViewModel"
+             x:Class="Montera.Views.GoalsPageView">
+    
+    <StackPanel>
+        <TextBlock Text="Цели" FontSize="32" FontWeight="Bold" Margin="0 30 0 40"/>
+
+        <TextBlock Text="Нечего отображать. Нажмите на кнопку чтобы добавить цель." FontSize="24" HorizontalAlignment="Center" Foreground="#838383" IsVisible="{Binding IsNothingToShow}"/>
+        <!-- Список целей -->
+        <ItemsControl ItemsSource="{Binding Goals}">
+
+            <!-- Задаём панель, которая будет оборачивать элементы на новую строку -->
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <!-- Обертка-кнопка, чтобы при клике вызывалась команда -->
+                    <Button Padding="0"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="0"
+                            CornerRadius="25"
+                            Cursor="Hand"
+                            Command="{Binding $parent[UserControl].((vm:GoalsPageViewModel)DataContext).EditGoalCommand}"
+                            CommandParameter="{Binding}">
+
+                        <!-- Основной фон карточки -->
+                        <Border CornerRadius="17" 
+                                Padding="16" 
+                                Background="#2A2A2A" 
+                                BorderThickness="1"
+                                BorderBrush="{Binding IsGoalReached, Converter={StaticResource BorderGoalReachedToColorConverter}}"
+                                Margin="8">
+
+                            <!-- Горизонтальное расположение: слева иконка, справа текст -->
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                
+                                <!-- Кружок-градиент с иконкой -->
+                                <Border CornerRadius="999"
+                                        Height="48" Width="48"
+                                        Padding="12"
+                                        Background="{Binding IsGoalReached, Converter={StaticResource GoalReachedToGradientConverter}}">
+                                    
+                                    <!-- Внутри - иконка 24x24 -->
+                                    <Image Source="{Binding IconBitmap}" Width="24" Height="24"/>
+                                </Border>
+                                
+                                <!-- Стек с текстом (вертикально) -->
+                                <StackPanel Orientation="Vertical" Spacing="2">
+                                    
+                                    <!-- Название цели -->
+                                    <TextBlock Text="{Binding Name}"
+                                               FontWeight="SemiBold"
+                                               FontSize="18"
+                                               Foreground="White"/>
+                                    
+                                    <!-- Достигнуто X % -->
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="Достигнуто"
+                                                   Foreground="#838383"
+                                                   FontSize="14"
+                                                   FontWeight="Light"/>
+                                        <TextBlock Text="{Binding Achieved, StringFormat='p'}"
+                                                   FontSize="14"
+                                                   FontWeight="Light"
+                                                   Foreground="#838383"/>
+                                    </StackPanel>
+                                    
+                                    <!-- Текущее и целевое значения -->
+                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0 8">
+                                        <TextBlock Text="{Binding Balance, StringFormat='c'}"
+                                                   Foreground="{Binding IsGoalReached, Converter={StaticResource GoalReachedToColorConverter}}"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Text="/" 
+                                                   Foreground="{Binding IsGoalReached, Converter={StaticResource GoalReachedToColorConverter}}"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Amount, StringFormat='c'}"
+                                                   Foreground="{Binding IsGoalReached, Converter={StaticResource GoalReachedToColorConverter}}"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    
+                                    <!-- Осталось ... -->
+                                    <StackPanel Orientation="Horizontal" Spacing="3">
+                                        <TextBlock Text="{Binding IsGoalReached, Converter={StaticResource GoalReachedToTextConverter}}"
+                                                   FontSize="14"
+                                                   FontWeight="Light"
+                                                   Foreground="#838383"/>
+                                        <TextBlock Text="{Binding Remain, StringFormat='c'}"
+                                                   FontSize="14"
+                                                   FontWeight="Light"
+                                                   Foreground="#838383"
+                                                   IsVisible="{Binding !IsGoalReached}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        
+        <!-- Кнопка добавления цели -->
+        <Button Theme="{StaticResource SquareGradientButtonStyle}"
+                Command="{Binding AddGoal}"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top" Margin="10 20">
+            <Image Source="/Assets/pencil_icon.png" Height="20"/>
+        </Button>
+    </StackPanel>
+</UserControl>

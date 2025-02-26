@@ -1,8 +1,6 @@
 using System;
 using Avalonia.Controls;
-using Avalonia.Interactivity;
 using Montera.Data;
-using Montera.ViewModels;
 
 namespace Montera.Views;
 

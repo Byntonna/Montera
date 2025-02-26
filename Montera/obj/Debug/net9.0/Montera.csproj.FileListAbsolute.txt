@@ -78,3 +78,9 @@ C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\Splat.dll
 C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\System.Reactive.dll
 C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.dll
 C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Alexg\RiderProjects\Montera\Montera\obj\Debug\net9.0\Montera.sourcelink.json
+C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\LiveChartsCore.dll
+C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\LiveChartsCore.SkiaSharpView.dll
+C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\LiveChartsCore.SkiaSharpView.Avalonia.dll
+C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\SkiaSharp.HarfBuzz.dll
+C:\Users\Alexg\RiderProjects\Montera\Montera\bin\Debug\net9.0\DialogHost.Avalonia.dll

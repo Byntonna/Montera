@@ -1,20 +1,18 @@
 using System;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using System.Linq;
 using Avalonia.Markup.Xaml;
 using Montera.ViewModels;
 using Montera.Views;
 using System.Globalization;
-using HarfBuzzSharp;
 using Microsoft.Extensions.DependencyInjection;
 using Montera.Data;
 
 namespace Montera;
 
-public partial class App : Application
+public class App : Application
 {
     private IServiceProvider? _serviceProvider;
     
@@ -23,14 +21,15 @@ public partial class App : Application
         AvaloniaXamlLoader.Load(this);
     }
 
-    private readonly LiteDbData _db = new LiteDbData();
     public override void OnFrameworkInitializationCompleted()
     {
         var services = new ServiceCollection();
         services.AddSingleton<LiteDbData>();
         services.AddTransient<HomePageViewModel>();
         services.AddTransient<HistoryPageViewModel>();
+        services.AddTransient<GoalsPageViewModel>();
         services.AddTransient<MainWindowViewModel>();
+        services.AddTransient<AnalyticsPageViewModel>();
         _serviceProvider = services.BuildServiceProvider();
         
         CultureInfo.CurrentCulture = new CultureInfo("ru-RU");

@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
-using Avalonia;
+﻿using System;
+using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
+using Avalonia.Media;
 using Montera.Data;
 using Montera.Models;
 
@@ -16,21 +16,38 @@ public partial class EnterNameWindow : Window
     {
         InitializeComponent();
         _db = db;
+        
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+        {
+            this.Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
+        }
     }
+    
+    private void RestartApplication()
+    {
+        var exePath = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
+        if (exePath != null)
+        {
+            System.Diagnostics.Process.Start(exePath); // Запуск нового экземпляра приложения
+            Environment.Exit(0); // Завершение текущего процесса
+        }
+    }
+
 
     private void OnSaveClick(object? sender, RoutedEventArgs e)
     {
         var name = this.FindControl<TextBox>("NameTextBox")?.Text;
-        if (!string.IsNullOrWhiteSpace(name))
+        var text = this.FindControl<TextBox>("BalanceTextBox")?.Text;
+    
+        if (!string.IsNullOrWhiteSpace(name) && !string.IsNullOrWhiteSpace(text) && Decimal.TryParse(text, out decimal startedBalance))
         {
             _db.InsertUser(new DataModel.User()
             {
                 Name = name,
-                Goals = new List<DataModel.Goal>(),
-                Balance = 0,
-                Transactions = new List<DataModel.Transaction>()
+                Balance = startedBalance
             });
-            Close();
+        
+            RestartApplication();
         }
     }
 }

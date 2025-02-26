@@ -24,4 +24,10 @@
     <data name="navigationHistoryText" xml:space="preserve">
         <value>История</value>
     </data>
+    <data name="navigationGoalsText" xml:space="preserve">
+        <value>Цели</value>
+    </data>
+    <data name="navigationAnalyticsText" xml:space="preserve">
+        <value>Аналитика</value>
+    </data>
 </root>

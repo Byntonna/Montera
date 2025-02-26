@@ -1,0 +1,51 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Montera.ViewModels"
+        mc:Ignorable="d"
+        d:DesignWidth="500"
+        d:DesignHeight="400"
+        x:Class="Montera.Views.AddGoalWindow"
+        x:DataType="vm:AddGoalWindowViewModel"
+        Width="500"
+        Height="400"
+        TransparencyLevelHint="AcrylicBlur"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Добавить цель">
+
+    <ScrollViewer>
+        <StackPanel Margin="30" Spacing="20" HorizontalAlignment="Center">
+            <ExperimentalAcrylicBorder IsHitTestVisible="False">
+                <ExperimentalAcrylicBorder.Material>
+                    <ExperimentalAcrylicMaterial
+                        BackgroundSource="Digger"
+                        TintColor="Black"
+                        TintOpacity="1"
+                        MaterialOpacity="0.8" />
+                </ExperimentalAcrylicBorder.Material>
+            </ExperimentalAcrylicBorder>
+
+            <!-- Приветствие и заголовок -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0 0 0 20">
+                <Image Source="/Assets/welcome_logo.png" Width="50" Height="50" Stretch="Uniform" />
+                <TextBlock Text="Добавить цель" FontSize="26" FontWeight="Bold" VerticalAlignment="Center" FontFamily="Nunito" />
+            </StackPanel>
+
+            <Border CornerRadius="25" Background="#4D000000" Padding="20" Width="400" BorderBrush="#383838" BorderThickness="1">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Название цели" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
+                    <TextBox x:Name="GoalName" Width="340" Name="GoalName" Padding="8" BorderThickness="1" CornerRadius="6" />
+
+                    <TextBlock Text="Сумма цели" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
+                    <TextBox x:Name="GoalAmount" Width="340" Name="GoalAmountString" Padding="8" BorderThickness="1" CornerRadius="6" KeyDown="OnKeyDownOnlyNumbers" />
+
+                    <Button Content="Сохранить" Width="200" Height="42" HorizontalAlignment="Center" Margin="0 10 0 0" Theme="{StaticResource MainGradientButtonStyle}" Click="SaveOnClick" />
+                    <TextBlock IsVisible="{Binding ErrorMessage}" Text="Поля не могут быть пустыми!" Foreground="IndianRed" FontSize="14" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

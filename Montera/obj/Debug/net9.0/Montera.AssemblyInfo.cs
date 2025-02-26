@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Montera")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97ee23a48b5b66af317de6043645a0cf568c7a12")]
 [assembly: System.Reflection.AssemblyProductAttribute("Montera")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Montera")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

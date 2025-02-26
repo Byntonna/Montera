@@ -2,6 +2,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Montera.App"
              xmlns:local="using:Montera"
+             xmlns:viewModels="clr-namespace:Montera.ViewModels"
+             xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
              RequestedThemeVariant="Dark">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
@@ -11,12 +13,236 @@
   
     <Application.Styles>
         <FluentTheme />
+        <dialogHostAvalonia:DialogHostStyles />
+        
         <Style Selector="TextBlock">
             <Setter Property="FontFamily" Value="{DynamicResource InterFont}"/>
         </Style>
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+        
+        <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
     </Application.Styles>
              
     <Application.Resources>
         <FontFamily x:Key="InterFont">avares://Montera/Assets/Fonts#Inter</FontFamily>
+        
+        <ControlTheme x:Key="SquareGradientButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="45"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#816DC2" Offset="0" />
+                    <GradientStop Color="#A591E5" Offset="1" />
+                </LinearGradientBrush>
+            </Setter>
+            <Setter Property="Cursor" Value="Hand"/>
+            
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" 
+                                     Duration="0:0:0.3" 
+                                     Easing="CircularEaseOut"/>
+                </Transitions>
+            </Setter>
+            
+            <Style Selector="^:pointerover">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#6B5A9F" Offset="0" />
+                        <GradientStop Color="#8C7DBD" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+        </ControlTheme>
+        
+        <ControlTheme x:Key="SquareSecondaryButtonStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Background" Value="#444444"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" 
+                                     Duration="0:0:0.3" 
+                                     Easing="CircularEaseOut"/>
+                </Transitions>
+            </Setter>
+            
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#1E1E1E"/>
+            </Style>
+        </ControlTheme>
+        
+        <ControlTheme x:Key="DeleteButtonStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20 10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#DC5252" Offset="0" />
+                    <GradientStop Color="#C64646" Offset="1" />
+                </LinearGradientBrush>
+            </Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" 
+                                     Duration="0:0:0.3" 
+                                     Easing="CircularEaseOut"/>
+                </Transitions>
+            </Setter>
+            
+            <Style Selector="^:pointerover">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#B64444" Offset="0" />
+                        <GradientStop Color="#A03B3B" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+            
+            <Style Selector="^:disabled">
+                <Setter Property="Background" Value="#8C5B5B"/>
+                <Setter Property="Foreground" Value="#B3FFFFFF"/>
+            </Style>
+        </ControlTheme>
+        
+        <ControlTheme x:Key="MainGradientButtonStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20 10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#816DC2" Offset="0" />
+                    <GradientStop Color="#A591E5" Offset="1" />
+                </LinearGradientBrush>
+            </Setter>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.3" Easing="CircularEaseOut"/>
+                </Transitions>
+            </Setter>
+  
+            <!-- Стили при наведении -->
+            <Style Selector="^:pointerover">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#6B5A9F" Offset="0" />
+                        <GradientStop Color="#8C7DBD" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+  
+            <!-- Стили для неактивного состояния -->
+            <Style Selector="^:disabled">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#756E8A" Offset="0" />
+                        <GradientStop Color="#756E8A" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+                <Setter Property="Foreground" Value="#B3FFFFFF"/>
+            </Style>
+        </ControlTheme>
+        
+        <ControlTheme x:Key="SecondGradientButtonStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20 10"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            
+            <Setter Property="BorderBrush">
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#816DC2" Offset="0" />
+                    <GradientStop Color="#A591E5" Offset="1" />
+                </LinearGradientBrush>
+            </Setter>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" 
+                                     Duration="0:0:0.4" 
+                                     Easing="CircularEaseOut"/>
+                </Transitions>
+            </Setter>
+            
+            <Style Selector="^:pointerover">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#816DC2" Offset="0" />
+                        <GradientStop Color="#A591E5" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+            
+            <Style Selector="^:disabled">
+                <Setter Property="BorderBrush">
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#756E8A" Offset="0" />
+                        <GradientStop Color="#756E8A" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+                <Setter Property="Foreground" Value="#B3FFFFFF"/>
+            </Style>
+        </ControlTheme>
+        
+        <ControlTheme x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="5 10"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#585858"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" 
+                                     Duration="0:0:0.4" 
+                                     Easing="CircularEaseOut"/>
+                </Transitions>
+            </Setter>
+            
+            <Style Selector="^:IsKeyboardFocused">
+                <Setter Property="Background" Value="#585858"/>
+            </Style>
+        </ControlTheme>
+        
+        <ControlTheme x:Key="PaneTheme" TargetType="StackPanel">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            
+            <Style Selector="^:pointerover">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#6B5A9F" Offset="0" />
+                        <GradientStop Color="#8C7DBD" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+        </ControlTheme>
+        
+        <viewModels:GoalReachedToTextConverter x:Key="GoalReachedToTextConverter" />
+        <viewModels:GoalReachedToColorConverter x:Key="GoalReachedToColorConverter" />
+        <viewModels:GoalReachedToGradientConverter x:Key="GoalReachedToGradientConverter" />
+        <viewModels:BorderGoalReachedToColorConverter x:Key="BorderGoalReachedToColorConverter" />
+        <viewModels:BorderExpenseExpiredToColorConverter x:Key="BorderExpenseExpiredToColorConverter" />
+        <viewModels:BackgroundExpenseExpiredToGradientConverter x:Key="BackgroundExpenseExpiredToGradientConverter" />
     </Application.Resources>
 </Application>

@@ -1,0 +1,79 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Montera.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="350" d:DesignHeight="450"
+        x:Class="Montera.Views.EditGoalWindow"
+        x:DataType="vm:EditGoalWindowViewModel"
+        TransparencyLevelHint="AcrylicBlur"
+        Background="Transparent"
+        Width="350"
+        Height="450"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Редактирование цели">
+    <StackPanel Margin="30" Spacing="15" HorizontalAlignment="Center">
+    <ExperimentalAcrylicBorder IsHitTestVisible="False">
+        <ExperimentalAcrylicBorder.Material>
+            <ExperimentalAcrylicMaterial
+                BackgroundSource="Digger"
+                TintColor="Black"
+                TintOpacity="1"
+                MaterialOpacity="0.8" />
+        </ExperimentalAcrylicBorder.Material>
+    </ExperimentalAcrylicBorder>
+
+    <TextBlock Text="Редактировать цель"
+               FontWeight="Bold"
+               FontFamily="Nunito"
+               FontSize="24"
+               HorizontalAlignment="Center"
+               Margin="0 0 0 10"/>
+
+    <Border CornerRadius="20" Background="#4D000000" Padding="20" Width="300" BorderBrush="#383838" BorderThickness="1">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Название" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" 
+                     MinWidth="250" 
+                     HorizontalAlignment="Center" 
+                     Padding="8" 
+                     BorderThickness="1" 
+                     CornerRadius="6" />
+
+            <TextBlock Text="Сумма" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
+            <TextBox Text="{Binding Balance, UpdateSourceTrigger=PropertyChanged}" 
+                     MinWidth="250" 
+                     HorizontalAlignment="Center" 
+                     Padding="8" 
+                     BorderThickness="1" 
+                     CornerRadius="6" 
+                     KeyDown="OnKeyDownOnlyNumbers" />
+
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="10 15 10 10">
+                <Button Theme="{StaticResource SecondGradientButtonStyle}"
+                        Content="Добавить" 
+                        Command="{Binding SumUpChanges}"
+                        Width="120" 
+                        Height="40" 
+                        CornerRadius="10" />
+
+                <Button Theme="{StaticResource SecondGradientButtonStyle}"
+                        Content="Вычесть" 
+                        Command="{Binding SubtractChanges}" 
+                        Width="120" 
+                        Height="40" 
+                        CornerRadius="10" />
+            </StackPanel>
+
+            <Button Theme="{StaticResource DeleteButtonStyle}" 
+                    Content="Удалить цель" 
+                    Command="{Binding DeleteGoal}"
+                    HorizontalAlignment="Center"
+                    Width="200"
+                    Height="42" 
+                    CornerRadius="15" />
+        </StackPanel>
+    </Border>
+</StackPanel>
+</Window>

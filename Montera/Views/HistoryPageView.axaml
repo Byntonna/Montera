@@ -2,7 +2,51 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:Montera.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1010" d:DesignHeight="500"
+             x:DataType="vm:HistoryPageViewModel"
              x:Class="Montera.Views.HistoryPageView">
-    History Page View
+    <ScrollViewer>
+        <StackPanel>
+            <TextBlock Text="История" FontSize="32" FontWeight="Bold" Margin="0 30 0 40"/>
+            
+            <Border CornerRadius="12"
+            HorizontalAlignment="Left"
+            BorderBrush="#3F3F3F"
+            BorderThickness="1"
+            MinWidth="600"
+            Background="#2a2a2a">
+                <DataGrid Margin="10" ItemsSource="{Binding Transactions}"
+                          AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All"
+                          BorderThickness="0" BorderBrush="#3F3F3F" CanUserResizeColumns="True" MinWidth="600" HorizontalAlignment="Left">
+                    <DataGrid.Styles>
+                        <Style Selector="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#212121"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                            <Setter Property="CornerRadius" Value="5 5 0 0"/>
+                        </Style>
+                    </DataGrid.Styles>
+                    
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Дата"
+                                            Binding="{Binding Date, StringFormat=\{0:dd.MM.yyyy HH:mm:ss\}}" MinWidth="170"/>
+                        <DataGridTextColumn Header="Сумма"
+                                            Binding="{Binding Amount, StringFormat=\{0:C\}}" MinWidth="130"/>
+                        <DataGridTextColumn Header="Категория"
+                                            Binding="{Binding Category}" MinWidth="130"/>
+                        <DataGridTextColumn Header="Тип"
+                                            Binding="{Binding Type}" MinWidth="120"/>
+                        <DataGridTextColumn Header="Описание"
+                                            Binding="{Binding Description}" MinWidth="200"/>
+                    </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            <Button Theme="{StaticResource DeleteButtonStyle}" Command="{Binding ClearHistory}" Content="Очистить историю" HorizontalAlignment="Left" Margin="0 30 0 0"/>
+            <TextBlock Text="❗При очистке истории, графики во вкладке&#10;аналитики будут сброшены!"
+                       Margin="0 15"
+                       FontSize="14"
+                       Foreground="#78FFFFFF"
+                       FontWeight="Light"/>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>
