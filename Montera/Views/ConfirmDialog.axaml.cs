@@ -11,6 +11,7 @@ namespace Montera.Views;
 public partial class ConfirmDialog : Window
 {
     private readonly LiteDbData _db;
+    private bool _allowClose;
 
     public ConfirmDialog(LiteDbData db)
     {
@@ -19,15 +20,18 @@ public partial class ConfirmDialog : Window
         
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
-            this.Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
+            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
         }
         
         Closing += Window_Closing;
     }
 
-    private static void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+    private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
-        e.Cancel = true;
+        if (!_allowClose)
+        {
+            e.Cancel = true;
+        }
     }
     
     private void YesButton_Click(object sender, RoutedEventArgs e)
@@ -41,11 +45,13 @@ public partial class ConfirmDialog : Window
             Environment.Exit(0);
         }
 
+        _allowClose = true;
         Close(true);
     }
 
     private void NoButton_Click(object sender, RoutedEventArgs e)
     {
+        _allowClose = true;
         Close(false);
     }
 
