@@ -21,8 +21,15 @@ public partial class ConfirmDialog : Window
         {
             this.Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
         }
+        
+        Closing += Window_Closing;
     }
 
+    private static void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        e.Cancel = true;
+    }
+    
     private void YesButton_Click(object sender, RoutedEventArgs e)
     {
         _db.DeleteDatabase();

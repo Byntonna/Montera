@@ -21,6 +21,8 @@ public partial class EnterNameWindow : Window
         {
             this.Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
         }
+
+        Closing += Window_Closing;
     }
     
     private void RestartApplication()
@@ -33,7 +35,11 @@ public partial class EnterNameWindow : Window
         }
     }
 
-
+    private static void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        e.Cancel = true;
+    }
+    
     private void OnSaveClick(object? sender, RoutedEventArgs e)
     {
         var name = this.FindControl<TextBox>("NameTextBox")?.Text;

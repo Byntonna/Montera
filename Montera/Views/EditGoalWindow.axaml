@@ -11,6 +11,7 @@
         Width="350"
         Height="450"
         WindowStartupLocation="CenterOwner"
+        ExtendClientAreaToDecorationsHint="True"
         Icon="/Assets/avalonia-logo.ico"
         Title="Редактирование цели">
     <StackPanel Margin="30" Spacing="15" HorizontalAlignment="Center">

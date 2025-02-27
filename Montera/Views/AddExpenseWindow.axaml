@@ -13,6 +13,7 @@
         Width="420"
         Height="600"
         WindowStartupLocation="CenterOwner"
+        ExtendClientAreaToDecorationsHint="True"
         Icon="/Assets/avalonia-logo.ico"
         Title="Добавить расход">
 

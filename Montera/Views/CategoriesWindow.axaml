@@ -12,6 +12,7 @@
         Height="550"
         WindowStartupLocation="CenterOwner"
         Icon="/Assets/avalonia-logo.ico"
+        ExtendClientAreaToDecorationsHint="True"
         Title="Управление категориями">
 
     <ScrollViewer>

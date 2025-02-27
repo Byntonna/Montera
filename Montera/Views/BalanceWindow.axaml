@@ -11,6 +11,7 @@
         TransparencyLevelHint="AcrylicBlur"
         Background="Transparent"
         WindowStartupLocation="CenterOwner"
+        ExtendClientAreaToDecorationsHint="True"
         Icon="/Assets/avalonia-logo.ico"
         Title="Управление балансом">
         <StackPanel Margin="25" Spacing="15" HorizontalAlignment="Center">
@@ -29,7 +30,7 @@
                FontFamily="Nunito"
                FontWeight="Bold"
                FontSize="24"
-               Margin="0 0 0 10" />
+               Margin="0 20 0 10" />
 
     <Border CornerRadius="20" Background="#4D000000" Padding="20" Width="320" BorderBrush="#383838" BorderThickness="1">
         <StackPanel Spacing="12">

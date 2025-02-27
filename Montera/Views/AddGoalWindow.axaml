@@ -5,14 +5,15 @@
         xmlns:vm="clr-namespace:Montera.ViewModels"
         mc:Ignorable="d"
         d:DesignWidth="500"
-        d:DesignHeight="400"
+        d:DesignHeight="480"
         x:Class="Montera.Views.AddGoalWindow"
         x:DataType="vm:AddGoalWindowViewModel"
         Width="500"
-        Height="400"
+        Height="450"
         TransparencyLevelHint="AcrylicBlur"
         Background="Transparent"
         WindowStartupLocation="CenterOwner"
+        ExtendClientAreaToDecorationsHint="True"
         Icon="/Assets/avalonia-logo.ico"
         Title="Добавить цель">
 
