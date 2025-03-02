@@ -28,7 +28,7 @@ namespace Montera.ViewModels
         private readonly SolidColorBrush _blueColor = new(Color.Parse("#9EC6E8"));
         private readonly SolidColorBrush _redColor = new(Color.Parse("#FF6B6B"));
         private SolidColorBrush _adviceAndWarningsColor;
-        private List<string> _adviceAndWarnings = [];
+        // private List<string> _adviceAndWarnings = [];
         private List<AdviceItem> _adviceItems = [];
         private ObjectId? CurrentUserId { get; set; }
         public Axis[] YAxesForecast { get; set; }
@@ -41,6 +41,7 @@ namespace Montera.ViewModels
                 OnPropertyChanged();
             }
         }
+/*
         public List<string> AdviceAndWarnings
         {
             get => _adviceAndWarnings;
@@ -50,6 +51,7 @@ namespace Montera.ViewModels
                 OnPropertyChanged();
             }
         }
+*/
 
         public SolidColorBrush AdviceAndWarningsColor
         {
@@ -175,7 +177,10 @@ namespace Montera.ViewModels
             {
                 userId = new ObjectId(settings.SelectedUserId);
             }
-            catch { /* ignored */ }
+            catch
+            {
+                // ignored
+            }
 
             CurrentUserId = userId ?? _db.GetAllUsers().FirstOrDefault()?.Id; 
         }
@@ -213,15 +218,12 @@ namespace Montera.ViewModels
                 .Select(g => new { Month = g.Key, Amount = g.Sum(e => e.Amount) })
                 .OrderBy(g => g.Month)
                 .ToList();
-            
-            // Каждая запись: { Category, Month, Amount }
+
             var monthlyExpensesByCat = _db.GetAllExpenses()
                 .Where(e => e.Deadline != null && e.Deadline.Value >= currentDate.AddMonths(-pastMonths) && e.UserId == CurrentUserId)
                 .GroupBy(e => new
                 {
-                    e.Category,
-                    // Преобразуем DateTimeOffset в обычный DateTime (год, месяц)
-                    Month = new DateTime(e.Deadline!.Value.Year, e.Deadline.Value.Month, 1)
+                    e.Category, Month = new DateTime(e.Deadline!.Value.Year, e.Deadline.Value.Month, 1)
                 })
                 .Select(g => new 
                 {
@@ -241,20 +243,13 @@ namespace Montera.ViewModels
             
             foreach (var catGroup in groupsByCategory)
             {
-                // Берём записи этой категории по месяцам, самые свежие в начале
                 var ordered = catGroup.OrderByDescending(x => x.Month).ToList();
-                // Если меньше 2 записей, сравнить нечего
                 if (ordered.Count < 2) 
                     continue;
 
-                // Последний месяц
                 double lastMonthAmount = (double)ordered[0].Amount;
-                // Предпоследний
                 double prevMonthAmount = (double)ordered[1].Amount;
 
-                // Проверяем рост на 15%
-                // ratio = (увеличение) / (предыдущий месяц)
-                // если предыдущий месяц = 0, чтобы избежать деления на ноль, можно пропустить
                 if (prevMonthAmount <= 0) 
                     continue;
 
@@ -274,13 +269,13 @@ namespace Montera.ViewModels
             double ForecastNextValue(List<double> values, int window = 3)
             {
                 if (values.Count == 0) 
-                    return 0; // или выбросить исключение, если данные обязательны
+                    return 0;
 
                 var skipIndex = Math.Max(0, values.Count - window);
                 var subList = values.Skip(skipIndex).ToList();
     
                 if (subList.Count == 0)
-                    return 0; // или другой fallback
+                    return 0;
 
                 return subList.Average();
             }
@@ -288,7 +283,6 @@ namespace Montera.ViewModels
             var incomeValues = monthlyIncomes.Select(x => (double)x.Amount).ToList();
             var expenseValues = monthlyExpenses.Select(x => (double)x.Amount).ToList();
 
-            // Прогнозируем будущие значения
             for (int i = 1; i <= forecastMonths; i++)
             {
                 var forecastIncome = Math.Floor(ForecastNextValue(incomeValues));
@@ -297,8 +291,7 @@ namespace Montera.ViewModels
                 incomeValues.Add(forecastIncome);
                 expenseValues.Add(forecastExpense);
             }
-            
-            // Работа с графиком баланса
+
             double runningBalance = 0;
             var transactions = _db.GetAllTransactions()
                 .Where(t => t.UserId == CurrentUserId)
@@ -323,7 +316,6 @@ namespace Montera.ViewModels
             {
                 if (transaction.Type == "Баланс")
                 {
-                    // «Накопление»: если Amount=3000, first run => runningBalance=3000
                     runningBalance += (double)transaction.Amount;
                     balancePoints.Add(runningBalance);
                 }
@@ -398,23 +390,17 @@ namespace Montera.ViewModels
             
             foreach (var catGroup in groupsByCategory)
             {
-                // Название категории
                 var catName = catGroup.Key;
-                // Записи этой категории по месяцам, самый свежий сверху
                 var ordered = catGroup.OrderByDescending(x => x.Month).ToList();
 
-                // 1) Проверка: если хотя бы 2 месяца есть
                 if (ordered.Count >= 2)
                 {
-                    double lastMonthAmount = (double)ordered[0].Amount;   // «прошлый» (самый свежий) месяц
-                    double prevMonthAmount = (double)ordered[1].Amount;   // «предыдущий» месяц
+                    double lastMonthAmount = (double)ordered[0].Amount;
+                    double prevMonthAmount = (double)ordered[1].Amount;
 
-                    // Сокращение расходов на 10% (C) 
                     if (prevMonthAmount > 0)
                     {
-                        double ratio = (lastMonthAmount - prevMonthAmount) / prevMonthAmount; 
-                        // ratio < 0 => расходы уменьшились
-                        // ratio <= -0.1 => уменьшились на 10%+
+                        double ratio = (lastMonthAmount - prevMonthAmount) / prevMonthAmount;
                         if (ratio <= -0.1)
                         {
                             AdviceItems.Add(new AdviceItem(
@@ -426,14 +412,11 @@ namespace Montera.ViewModels
                     }
                 }
 
-                // 2) Проверка: на сколько % текущий (последний) месяц выше среднего за всё время?
                 double average = catGroup.Average(x => (double)x.Amount);
-                // Если хотя бы одна запись есть, у нас есть «среднее»
                 if (ordered.Count > 0)
                 {
-                    double lastMonthAmount = (double)ordered[0].Amount; // берём самый свежий
+                    double lastMonthAmount = (double)ordered[0].Amount;
 
-                    // Если последний месяц > среднего на 20% (B)
                     if (average > 0)
                     {
                         double ratioAvg = (lastMonthAmount - average) / average;
@@ -490,8 +473,6 @@ namespace Montera.ViewModels
                     LabelsRotation = 0,
                     LabelsPaint = new SolidColorPaint(SKColor.Parse("#E0E0E0")),
                     TextSize = 14,
-        
-                    // Линии-сепараторы (сеточная линия)
                     SeparatorsPaint = new SolidColorPaint(SKColor.Parse("#444444")) { StrokeThickness = 1 }
                 }
             ];
@@ -519,11 +500,11 @@ namespace Montera.ViewModels
                     GeometrySize = 8,
                     Stroke = new SolidColorPaint
                     {
-                        Color = SKColors.MediumPurple,
+                        Color = SKColor.Parse("#FFB27D"),
                         StrokeCap = SKStrokeCap.Round,
                         StrokeThickness = 6,
                     },
-                    GeometryStroke = new SolidColorPaint(SKColor.Parse("#9ECAAA"))
+                    GeometryStroke = new SolidColorPaint(SKColor.Parse("#FF4F76"))
                     {
                         StrokeThickness = 6,
                     },
@@ -538,7 +519,7 @@ namespace Montera.ViewModels
                     Values = values,
                     Padding = 8,
                     MaxBarWidth = 70,
-                    Fill = new SolidColorPaint(SKColors.MediumPurple)
+                    Fill = new SolidColorPaint(SKColor.Parse("#9E80C7"))
                 }
             ];
             
@@ -549,7 +530,7 @@ namespace Montera.ViewModels
                     Values = valuesExpense,
                     Padding = 8,
                     MaxBarWidth = 70,
-                    Fill = new SolidColorPaint(SKColors.DarkTurquoise)
+                    Fill = new SolidColorPaint(SKColor.Parse("#517DD8"))
                 }
             ];
 
@@ -631,27 +612,20 @@ namespace Montera.ViewModels
         
         private void CalculateMovingAverageForecast(int nMonths = 3)
         {
-            // Сгруппируем все расходы за последние nMonths по (Категория, Месяц)
             var now = DateTime.Today;
             var fromDate = now.AddMonths(-nMonths);
 
-            // Собираем данные
             var expensesByCat = _db.GetAllExpenses()
                 .Where(e => e.Deadline >= fromDate && e.UserId == CurrentUserId)
                 .GroupBy(e => new { e.Category })
                 .Select(g => new
                 {
-                    g.Key.Category,
-                    // Средний расход за n месяцев
-                    AvgAmount = g.Average(x => x.Amount)
+                    g.Key.Category, AvgAmount = g.Average(x => x.Amount)
                 })
                 .ToList();
 
-            // Генерируем прогноз
             foreach (var cat in expensesByCat)
             {
-                // Допустим, прогноз на +2-3% от среднего (или оставляем то же значение)
-                // Реальную логику настраиваете сами
                 var forecastNext = Math.Round(cat.AvgAmount * 1.02m, 2); 
 
                 CategoryForecastWarnings.Add(new CategoryWarningItem(
@@ -668,7 +642,6 @@ namespace Montera.ViewModels
             var nextMonthStart = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(1);
             var nextMonthEnd = nextMonthStart.AddMonths(1);
 
-            // Предположим, что в поле Type = "Обязательный" (Rent, Credit и т.д.)
             var mandatoryList = _db.GetAllExpenses()
                 .Where(e => e.IsRegularMonthly
                             && e.Deadline >= nextMonthStart 
@@ -735,14 +708,12 @@ namespace Montera.ViewModels
             };
             var lastMonth = DateTime.Today.AddMonths(-1);
 
-            // Считаем сумму за последний месяц по этим категориям
             var totalFood = _db.GetAllExpenses()
                 .Where(e => e.Deadline >= lastMonth
                             && e.UserId == CurrentUserId
                             && foodKeywords.Contains(e.Category.ToLower()))
                 .Sum(e => e.Amount);
 
-            // Допустим, считаем "средний лимит" 5000
             decimal limit = 5000m;
             if (totalFood > limit * 1.25m)
             {
@@ -760,11 +731,9 @@ namespace Montera.ViewModels
             var thisMonth = DateTime.Today.Month;
             var lastYear = DateTime.Today.Year - 1;
 
-            // Берём тот же месяц, но год назад
             var fromDate = new DateTime(lastYear, thisMonth, 1);
             var toDate = fromDate.AddMonths(1);
 
-            // Ищем «крупные» траты в том месяце
             var pastExpenses = _db.GetAllExpenses()
                 .Where(e => e.Deadline >= fromDate && e.Deadline < toDate && e.UserId == CurrentUserId)
                 .OrderByDescending(e => e.Amount)
@@ -772,8 +741,7 @@ namespace Montera.ViewModels
 
             if (pastExpenses.Any())
             {
-                var maxExpense = pastExpenses.First(); // берём самую большую
-                // Можем предупредить
+                var maxExpense = pastExpenses.First();
                 CategoryForecastWarnings.Add(new CategoryWarningItem(
                     message: $"В {fromDate:MMMM yyyy} (год назад) у вас были " +
                              $"непредвиденные траты в категории \"{maxExpense.Category}\" на сумму {maxExpense.Amount:C}. " +
@@ -786,7 +754,6 @@ namespace Montera.ViewModels
         
         private void CheckRebudgetingForGoals(decimal reduceAmount = 2000m)
         {
-            // Массив строк для развлечений
             var funKeywords = new[]
             {
                 "развлечения",
@@ -831,7 +798,6 @@ namespace Montera.ViewModels
                 "подарки"
             };
 
-            // Сколько в среднем user тратит на эти категории (скажем, за последний месяц)
             var lastMonth = DateTime.Today.AddMonths(-1);
             var totalFun = _db.GetAllExpenses()
                 .Where(e => e.Deadline >= lastMonth
@@ -841,7 +807,6 @@ namespace Montera.ViewModels
 
             if (totalFun >= reduceAmount)
             {
-                // Если пользователь урежет...
                 CategoryForecastWarnings.Add(new CategoryWarningItem(
                     message: $"Если снизить расходы на \"Развлечения\" на {reduceAmount:C}, " +
                              "вы сможете больше откладывать и достигнете своих целей быстрее!",

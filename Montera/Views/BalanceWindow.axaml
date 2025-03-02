@@ -27,7 +27,7 @@
 
     <TextBlock Text="Управление балансом"
                HorizontalAlignment="Center"
-               FontFamily="Nunito"
+               FontFamily="{StaticResource PoppinsFont}"
                FontWeight="Bold"
                FontSize="24"
                Margin="0 20 0 10" />

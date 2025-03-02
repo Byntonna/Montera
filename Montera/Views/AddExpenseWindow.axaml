@@ -36,14 +36,14 @@
             <!-- Приветствие и заголовок -->
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Center"
-                        Spacing="12"
-                        Margin="0 0 0 20">
-                <Image Source="/Assets/welcome_logo.png" Width="50" Height="50" Stretch="Uniform" />
+                        Spacing="5"
+                        Margin="0 0 15 20">
+                <Image Source="/Assets/welcome_logo.png" Width="75" Height="75" RenderOptions.BitmapInterpolationMode="MediumQuality" Stretch="Uniform" />
                 <TextBlock Text="Добавить расход"
                            FontSize="26"
                            FontWeight="Bold"
                            VerticalAlignment="Center"
-                           FontFamily="Nunito" />
+                           FontFamily="{StaticResource PoppinsFont}" />
             </StackPanel>
 
             <Border CornerRadius="25"
@@ -112,7 +112,7 @@
                        FontSize="24"
                        FontWeight="Bold"
                        HorizontalAlignment="Center"
-                       FontFamily="Nunito" />
+                       FontFamily="{StaticResource PoppinsFont}" />
             <Border CornerRadius="25"
                     Background="#4D000000"
                     Padding="20"

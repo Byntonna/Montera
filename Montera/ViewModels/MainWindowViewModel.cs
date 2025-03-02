@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Reflection;
 using System.Resources;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -39,6 +40,8 @@ public partial class MainWindowViewModel : ViewModelBase
         _db = _serviceProvider.GetRequiredService<LiteDbData>();
         _currentPage = _serviceProvider.GetRequiredService<HomePageViewModel>();
 
+        SelectedItem = Items.FirstOrDefault(item => item.ModelType == typeof(HomePageViewModel));
+
         if (CurrentPage is HomePageViewModel homePageVm)
         {
             CurrentUserId = homePageVm.CurrentUserId;
@@ -48,7 +51,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private static readonly Lazy<ObservableCollection<Bitmap>> LazyLogoCollection =
         new(() =>
         [
-            new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo.png"))),
+            new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo_compact.png"))),
             new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo_compact.png")))
         ]);
     private static ObservableCollection<Bitmap> LogoCollection => LazyLogoCollection.Value;

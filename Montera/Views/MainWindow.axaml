@@ -28,7 +28,12 @@
                 <Grid RowDefinitions="*, Auto" Margin="15 40">
                     <!-- Основной контент -->
                     <StackPanel Spacing="10" Orientation="Vertical" Grid.Row="0">
-                        <Image Source="{Binding Logo}" Height="50" HorizontalAlignment="Center" Margin="0 0 0 30"/>
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0 0 0 30">
+                            <Image Source="{Binding Logo}" Height="65" RenderOptions.BitmapInterpolationMode="MediumQuality" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Montera" FontSize="24" FontWeight="SemiBold"
+                                       FontFamily="{StaticResource PoppinsFont}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
                         <Separator Background="#3F3F3F" Margin="0 0 0 40"/>
                         <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
                             <ListBox.Styles>
@@ -60,9 +65,9 @@
                                     </Setter>
                                     
                                     <Setter Property="Background">
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                            <GradientStop Color="#A591E5" Offset="0.3" />
-                                            <GradientStop Color="#816DC2" Offset="0.8" />
+                                        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                                            <GradientStop Color="#EB4F77" Offset="0.0"/>
+                                            <GradientStop Color="#EB9F78" Offset="1.0"/>
                                         </LinearGradientBrush>
                                     </Setter>
                                 </Style>
@@ -78,9 +83,9 @@
                                     </Setter>
                                     
                                     <Setter Property="Background">
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                            <GradientStop Color="#816DC2" Offset="0.2" />
-                                            <GradientStop Color="#A591E5" Offset="1" />
+                                        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                                            <GradientStop Color="#FF4F76" Offset="0.0"/>
+                                            <GradientStop Color="#FFB27D" Offset="1.0"/>
                                         </LinearGradientBrush>
                                     </Setter>
                                     <Setter Property="Foreground" Value="#FFFFFF"/>

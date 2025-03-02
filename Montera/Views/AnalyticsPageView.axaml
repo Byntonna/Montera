@@ -11,21 +11,19 @@
     <ScrollViewer Padding="0">
         <StackPanel Spacing="20">
             
-            <!-- Заголовок -->
             <TextBlock Text="Аналитика" 
                        FontSize="32" 
                        FontWeight="Bold"
+                       FontFamily="{StaticResource PoppinsFont}"
                        Margin="0 30 0 40"/>
                 
             <StackPanel Orientation="Vertical" Spacing="15">
-
-        <!-- Заголовок блока -->
+                
         <TextBlock Text="Общий обзор" 
                    FontSize="24" 
                    FontWeight="Medium" 
-                   Foreground="#C2AEFF" />
-    
-        <!-- Основной блок с тёмным фоном -->
+                   Foreground="#9E80C7" />
+        
         <Border Background="#2A2A2A" 
                 CornerRadius="25" 
                 Padding="15"
@@ -34,20 +32,16 @@
                 Margin="0 5 0 0"
                 BorderThickness="1"
                 BorderBrush="#3F3F3F">
-            <!-- StackPanel или Grid для вертикального расположения -->
             <StackPanel Orientation="Vertical" Spacing="10" HorizontalAlignment="Center">
-    
-                <!-- Подзаголовок -->
+                
                 <TextBlock Text="Баланс за период" 
                            Foreground="White"
                            FontSize="16" 
                            FontWeight="Medium"
                            HorizontalAlignment="Center" />
                 <Separator Background="#383838"/>
-    
-                <!-- Сетка на 2 столбца (Начальный / Текущий) и 2 строки (заголовки / значения) -->
+                
                 <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
-                    <!-- Начальный -->
                     <TextBlock Text="Текущий"
                                Foreground="Gray"
                                HorizontalAlignment="Center" 
@@ -64,8 +58,7 @@
                                Padding="0 0 40 0"
                                Margin="0 5 0 0"
                                TextAlignment="Left"/>
-    
-                    <!-- Текущий -->
+                    
                     <TextBlock Text="С учетом расходов и доходов"
                                Foreground="Gray"
                                HorizontalAlignment="Center"
@@ -95,7 +88,7 @@
             <TextBlock Text="Динамика баланса"
                        FontSize="24" 
                        FontWeight="Medium" 
-                       Foreground="#C2AEFF"/>
+                       Foreground="#9E80C7"/>
             <avalonia:CartesianChart Series="{Binding BalanceSeries}"
                                      Width="400" Height="200"
                                      XAxes="{Binding XAxes}"
@@ -107,7 +100,7 @@
                     <TextBlock Text="Доходы"
                                 FontSize="24" 
                                 FontWeight="Medium" 
-                                Foreground="#C2AEFF"/>
+                                Foreground="#9E80C7"/>
                     <avalonia:CartesianChart Series="{Binding IncomeSeries}"
                                              XAxes="{Binding XAxes}"
                                              YAxes="{Binding XAxesBalance}"
@@ -119,7 +112,7 @@
                     <TextBlock Text="Расходы"
                                FontSize="24"
                                FontWeight="Medium"
-                               Foreground="#C2AEFF"/>
+                               Foreground="#9E80C7"/>
                     <avalonia:CartesianChart Series="{Binding ExpenseSeries}"
                                              XAxes="{Binding XAxesExpenses}"
                                              YAxes="{Binding XAxesBalance}"
@@ -131,7 +124,7 @@
             <TextBlock Text="Прогноз"
                        FontSize="24" 
                        FontWeight="Medium" 
-                       Foreground="#C2AEFF"/>
+                       Foreground="#9E80C7"/>
             
             <StackPanel Orientation="Horizontal" Spacing="20">
                 <Border Background="#2A2A2A" 
@@ -207,7 +200,7 @@
             <TextBlock Text="Прогноз на следующие месяцы"
                        FontSize="24"
                        FontWeight="Medium"
-                       Foreground="#C2AEFF"/>
+                       Foreground="#9E80C7"/>
             <avalonia:CartesianChart Series="{Binding ForecastSeries}"
                                      XAxes="{Binding XAxesForecast}"
                                      YAxes="{Binding YAxesForecast}"
@@ -218,7 +211,7 @@
             <TextBlock Text="Прогноз категорий"
                        FontSize="24"
                        FontWeight="Medium"
-                       Foreground="#C2AEFF"/>
+                       Foreground="#9E80C7"/>
             <Border Background="#2A2A2A" 
                     CornerRadius="25" 
                     Padding="15"
@@ -237,18 +230,15 @@
                                     MaxWidth="800"
                                     BorderThickness="1"
                                     BorderBrush="{Binding Color}">
-
-                                <!-- Grid из 2 столбцов: колонка 0 (иконка), колонка 1 (текст) -->
+                                
                                 <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Top">
-                    
-                                    <!-- Иконка предупреждения -->
+                                    
                                     <Image Source="{Binding ForecastWarningIcon}"
                                            Grid.Column="0"
                                            Width="36" Height="36"
                                            Margin="0 0 10 0"
                                            VerticalAlignment="Top" />
-
-                                    <!-- Текст предупреждения -->
+                                    
                                     <TextBlock Text="{Binding Message}"
                                                Grid.Column="1"
                                                Foreground="#fffcff"
@@ -269,7 +259,7 @@
             <TextBlock Text="Советы о целях"
                        FontSize="24"
                        FontWeight="Medium"
-                       Foreground="#C2AEFF"/>
+                       Foreground="#9E80C7"/>
             
             <Border Background="#2A2A2A" 
                     CornerRadius="25" 
@@ -283,7 +273,6 @@
                 <ItemsControl ItemsSource="{Binding AdviceItems}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <!-- Каждый AdviceItem -->
                             <Border Background="#2A2A2A"
                                     CornerRadius="15"
                                     Padding="15"

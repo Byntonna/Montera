@@ -29,7 +29,7 @@ public class HomePageViewModel : ViewModelBase
     public ObservableCollection<PieSeries<decimal>> Expenses { get; set; } = [];
     public ObservableCollection<PieSeries<decimal>> Incomes { get; set; } = [];
     private ObservableCollection<DataModel.Goal> Goals { get; } = [];
-    public ObjectId? CurrentUserId { get; set; }
+    public ObjectId? CurrentUserId { get; private set; }
     private string _isDeadlineRefresh;
     
 
@@ -189,7 +189,6 @@ public class HomePageViewModel : ViewModelBase
     
     private void LoadUserNameAndBalance()
     {
-        // 1) Считываем настройки (appsettings.json)
         var settings = AppSettingsManager.LoadSettings();
 
         DataModel.User? currentUser = null;
@@ -209,10 +208,7 @@ public class HomePageViewModel : ViewModelBase
         }
 
         // 3) Если всё ещё null (не найден или не было сохранено), берём первого
-        if (currentUser == null)
-        {
-            currentUser = _db.GetAllUsers().FirstOrDefault();
-        }
+        currentUser ??= _db.GetAllUsers().FirstOrDefault();
 
         // 4) Присваиваем данные
         if (currentUser != null)
@@ -489,7 +485,7 @@ public class HomePageViewModel : ViewModelBase
 public class DeadlineViewModel : INotifyPropertyChanged
 {
     private readonly LiteDbData _db;
-    public DataModel.Expense Expense { get; }
+    private DataModel.Expense Expense { get; }
     public bool IsDeadlineExpired
     {
         get
@@ -554,13 +550,7 @@ public class DeadlineViewModel : INotifyPropertyChanged
     }
 
 
-    public decimal DeadlineSum
-    {
-        get
-        {
-            return Expense.Amount;
-        }
-    }
+    public decimal DeadlineSum => Expense.Amount;
 
     public string DeadlineName => Expense.Name + " • " + Expense.Category;
 
@@ -590,8 +580,8 @@ public class BackgroundExpenseExpiredToGradientConverter : IValueConverter
     {
         var lightRed = Color.Parse("#EC5656");
         var darkRed = Color.Parse("#C03F3F");
-        var lightPurple = Color.Parse("#977DE9");
-        var darkPurple = Color.Parse("#7159BE");
+        var lightPurple = Color.Parse("#9E80C7");
+        var darkBlue = Color.Parse("#517DD8");
         if ((bool)(value ?? throw new ArgumentNullException(nameof(value))))
         {
             return new LinearGradientBrush
@@ -608,7 +598,7 @@ public class BackgroundExpenseExpiredToGradientConverter : IValueConverter
             GradientStops =
             [
                 new GradientStop { Color = lightPurple, Offset = 0.0 },
-                new GradientStop { Color = darkPurple, Offset = 1.0 }
+                new GradientStop { Color = darkBlue, Offset = 1.0 }
             ]
         };
     }

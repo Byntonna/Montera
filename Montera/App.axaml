@@ -25,6 +25,7 @@
              
     <Application.Resources>
         <FontFamily x:Key="InterFont">avares://Montera/Assets/Fonts#Inter</FontFamily>
+        <FontFamily x:Key="PoppinsFont">avares://Montera/Assets/Fonts#Poppins</FontFamily>
         
         <ControlTheme x:Key="SquareGradientButtonStyle" TargetType="Button">
             <Setter Property="Width" Value="45"/>
@@ -33,9 +34,9 @@
             <Setter Property="Padding" Value="12"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Background">
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#816DC2" Offset="0" />
-                    <GradientStop Color="#A591E5" Offset="1" />
+                <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                    <GradientStop Color="#FF4F76" Offset="0.0"/>
+                    <GradientStop Color="#FFB27D" Offset="1.0"/>
                 </LinearGradientBrush>
             </Setter>
             <Setter Property="Cursor" Value="Hand"/>
@@ -43,47 +44,63 @@
             <Setter Property="Transitions">
                 <Transitions>
                     <BrushTransition Property="Background" 
-                                     Duration="0:0:0.3" 
+                                     Duration="0:0:0.3"
                                      Easing="CircularEaseOut"/>
                 </Transitions>
             </Setter>
             
             <Style Selector="^:pointerover">
                 <Setter Property="Background">
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#6B5A9F" Offset="0" />
-                        <GradientStop Color="#8C7DBD" Offset="1" />
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#EB9F78" Offset="0.0"/>
+                        <GradientStop Color="#EB4F77" Offset="1.0"/>
                     </LinearGradientBrush>
                 </Setter>
             </Style>
         </ControlTheme>
         
         <ControlTheme x:Key="SquareSecondaryButtonStyle" TargetType="Button">
+            <!-- Основной вид -->
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="12"/>
             <Setter Property="Background" Value="#444444"/>
+            <Setter Property="BorderBrush" Value="#666666"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Transitions">
                 <Transitions>
-                    <BrushTransition Property="Background" 
-                                     Duration="0:0:0.3" 
-                                     Easing="CircularEaseOut"/>
+                    <BrushTransition Property="Background" Duration="0:0:0.3" Easing="CircularEaseOut"/>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.3" Easing="CircularEaseOut"/>
                 </Transitions>
             </Setter>
-            
+
+            <!-- При наведении курсора -->
             <Style Selector="^:pointerover">
                 <Setter Property="Background" Value="#1E1E1E"/>
+                <Setter Property="BorderBrush" Value="#888888"/>
+            </Style>
+
+            <!-- При нажатии -->
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="#333333"/>
+                <Setter Property="BorderBrush" Value="#AAAAAA"/>
+            </Style>
+
+            <!-- Для неактивного состояния -->
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.6"/>
             </Style>
         </ControlTheme>
+
         
         <ControlTheme x:Key="DeleteButtonStyle" TargetType="Button">
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="20 10"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Background">
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#DC5252" Offset="0" />
-                    <GradientStop Color="#C64646" Offset="1" />
+                <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                    <GradientStop Color="#517DD8" Offset="0.0"/>
+                    <GradientStop Color="#9E80C7" Offset="1.0"/>
                 </LinearGradientBrush>
             </Setter>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
@@ -100,15 +117,15 @@
             
             <Style Selector="^:pointerover">
                 <Setter Property="Background">
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#B64444" Offset="0" />
-                        <GradientStop Color="#A03B3B" Offset="1" />
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#886BB1" Offset="0.0"/>
+                        <GradientStop Color="#516AC2" Offset="1.0"/>
                     </LinearGradientBrush>
                 </Setter>
             </Style>
             
             <Style Selector="^:disabled">
-                <Setter Property="Background" Value="#8C5B5B"/>
+                <Setter Property="Background" Value="#8B2D2D76"/>
                 <Setter Property="Foreground" Value="#B3FFFFFF"/>
             </Style>
         </ControlTheme>
@@ -120,9 +137,9 @@
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Background">
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#816DC2" Offset="0" />
-                    <GradientStop Color="#A591E5" Offset="1" />
+                <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                    <GradientStop Color="#FF4F76" Offset="0.0"/>
+                    <GradientStop Color="#FFB27D" Offset="1.0"/>
                 </LinearGradientBrush>
             </Setter>
             <Setter Property="Cursor" Value="Hand"/>
@@ -135,9 +152,9 @@
             <!-- Стили при наведении -->
             <Style Selector="^:pointerover">
                 <Setter Property="Background">
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#6B5A9F" Offset="0" />
-                        <GradientStop Color="#8C7DBD" Offset="1" />
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#EB9F78" Offset="0.0"/>
+                        <GradientStop Color="#EB4F77" Offset="1.0"/>
                     </LinearGradientBrush>
                 </Setter>
             </Style>
@@ -145,9 +162,9 @@
             <!-- Стили для неактивного состояния -->
             <Style Selector="^:disabled">
                 <Setter Property="Background">
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#756E8A" Offset="0" />
-                        <GradientStop Color="#756E8A" Offset="1" />
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#CD98A4" Offset="0.0"/>
+                        <GradientStop Color="#9A816F" Offset="1.0"/>
                     </LinearGradientBrush>
                 </Setter>
                 <Setter Property="Foreground" Value="#B3FFFFFF"/>
@@ -164,9 +181,9 @@
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             
             <Setter Property="BorderBrush">
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#816DC2" Offset="0" />
-                    <GradientStop Color="#A591E5" Offset="1" />
+                <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                    <GradientStop Color="#FF4F76" Offset="0.0"/>
+                    <GradientStop Color="#FFB27D" Offset="1.0"/>
                 </LinearGradientBrush>
             </Setter>
             <Setter Property="Foreground" Value="White"/>
@@ -182,18 +199,18 @@
             
             <Style Selector="^:pointerover">
                 <Setter Property="Background">
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#816DC2" Offset="0" />
-                        <GradientStop Color="#A591E5" Offset="1" />
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#EB9F78" Offset="0.0"/>
+                        <GradientStop Color="#EB4F77" Offset="1.0"/>
                     </LinearGradientBrush>
                 </Setter>
             </Style>
             
             <Style Selector="^:disabled">
                 <Setter Property="BorderBrush">
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#756E8A" Offset="0" />
-                        <GradientStop Color="#756E8A" Offset="1" />
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#CD98A4" Offset="0.0"/>
+                        <GradientStop Color="#9A816F" Offset="1.0"/>
                     </LinearGradientBrush>
                 </Setter>
                 <Setter Property="Foreground" Value="#B3FFFFFF"/>
@@ -230,9 +247,9 @@
             
             <Style Selector="^:pointerover">
                 <Setter Property="Background">
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#6B5A9F" Offset="0" />
-                        <GradientStop Color="#8C7DBD" Offset="1" />
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#EB9F78" Offset="0.0"/>
+                        <GradientStop Color="#EB4F77" Offset="1.0"/>
                     </LinearGradientBrush>
                 </Setter>
             </Style>

@@ -137,7 +137,7 @@ public class BorderGoalReachedToColorConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        return (bool)value! ? Brushes.PaleGreen : Brushes.MediumPurple;
+        return (bool)value! ? Brushes.PaleGreen : Brushes.CornflowerBlue;
     }
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
@@ -152,8 +152,8 @@ public class GoalReachedToGradientConverter : IValueConverter
     {
         var lightGreen = Color.Parse("#90EE90");
         var darkGreen = Color.Parse("#71BE59");
-        var lightPurple = Color.Parse("#977DE9");
-        var darkPurple = Color.Parse("#7159BE");
+        var lightOrange = Color.Parse("#FFB27D");
+        var redColor = Color.Parse("#FF4F76");
         if ((bool)value!)
         {
             return new LinearGradientBrush
@@ -169,8 +169,8 @@ public class GoalReachedToGradientConverter : IValueConverter
             {
                 GradientStops =
                 [
-                    new GradientStop { Color = lightPurple, Offset = 0.0 },
-                    new GradientStop { Color = darkPurple, Offset = 1.0 }
+                    new GradientStop { Color = lightOrange, Offset = 0.0 },
+                    new GradientStop { Color = redColor, Offset = 1.0 }
                 ]
             };
     }

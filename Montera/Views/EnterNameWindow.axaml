@@ -30,7 +30,7 @@
             <!-- Приветствие с логотипом -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 20" Spacing="10">
                 <Image Source="/Assets/welcome_logo.png" Width="70" Height="70" Stretch="Uniform" />
-                <TextBlock Text="Добро пожаловать!" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" FontFamily="Nunito" Foreground="White" />
+                <TextBlock Text="Добро пожаловать!" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" FontFamily="{StaticResource PoppinsFont}" Foreground="White" />
             </StackPanel>
 
             <!-- Основная форма ввода -->

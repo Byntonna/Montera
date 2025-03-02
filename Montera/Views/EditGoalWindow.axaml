@@ -27,7 +27,7 @@
 
     <TextBlock Text="Редактировать цель"
                FontWeight="Bold"
-               FontFamily="Nunito"
+               FontFamily="{StaticResource PoppinsFont}"
                FontSize="24"
                HorizontalAlignment="Center"
                Margin="0 0 0 10"/>

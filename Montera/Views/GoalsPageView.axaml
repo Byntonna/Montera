@@ -8,13 +8,12 @@
              x:Class="Montera.Views.GoalsPageView">
     
     <StackPanel>
-        <TextBlock Text="Цели" FontSize="32" FontWeight="Bold" Margin="0 30 0 40"/>
+        <TextBlock Text="Цели" FontFamily="{StaticResource PoppinsFont}" FontSize="32" FontWeight="Bold" Margin="0 30 0 40"/>
 
         <TextBlock Text="Нечего отображать. Нажмите на кнопку чтобы добавить цель." FontSize="24" HorizontalAlignment="Center" Foreground="#838383" IsVisible="{Binding IsNothingToShow}"/>
         <!-- Список целей -->
         <ItemsControl ItemsSource="{Binding Goals}">
-
-            <!-- Задаём панель, которая будет оборачивать элементы на новую строку -->
+            
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel Orientation="Horizontal" />
@@ -23,7 +22,6 @@
             
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <!-- Обертка-кнопка, чтобы при клике вызывалась команда -->
                     <Button Padding="0"
                             Background="Transparent"
                             BorderBrush="Transparent"
@@ -32,29 +30,24 @@
                             Cursor="Hand"
                             Command="{Binding $parent[UserControl].((vm:GoalsPageViewModel)DataContext).EditGoalCommand}"
                             CommandParameter="{Binding}">
-
-                        <!-- Основной фон карточки -->
+                        
                         <Border CornerRadius="17" 
                                 Padding="16" 
                                 Background="#2A2A2A" 
                                 BorderThickness="1"
                                 BorderBrush="{Binding IsGoalReached, Converter={StaticResource BorderGoalReachedToColorConverter}}"
                                 Margin="8">
-
-                            <!-- Горизонтальное расположение: слева иконка, справа текст -->
+                            
                             <StackPanel Orientation="Horizontal" Spacing="16">
                                 
-                                <!-- Кружок-градиент с иконкой -->
                                 <Border CornerRadius="999"
                                         Height="48" Width="48"
                                         Padding="12"
                                         Background="{Binding IsGoalReached, Converter={StaticResource GoalReachedToGradientConverter}}">
                                     
-                                    <!-- Внутри - иконка 24x24 -->
                                     <Image Source="{Binding IconBitmap}" Width="24" Height="24"/>
                                 </Border>
                                 
-                                <!-- Стек с текстом (вертикально) -->
                                 <StackPanel Orientation="Vertical" Spacing="2">
                                     
                                     <!-- Название цели -->

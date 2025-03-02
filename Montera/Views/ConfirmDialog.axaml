@@ -27,9 +27,9 @@
         </ExperimentalAcrylicBorder>
         
         <StackPanel Orientation="Horizontal" Spacing="10" Margin="0  0 0 10" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Image Source="/Assets/delete_confirm_logo.png" Height="66" VerticalAlignment="Center"/>
+            <Image Source="/Assets/delete_confirm_logo.png" RenderOptions.BitmapInterpolationMode="MediumQuality" Height="66" VerticalAlignment="Center"/>
             <TextBlock Text="Вы уверены?"
-                       FontFamily="Nunito"
+                       FontFamily="{StaticResource PoppinsFont}"
                        FontSize="28"
                        FontWeight="ExtraBold"
                        Foreground="Salmon"

@@ -34,9 +34,9 @@
             </ExperimentalAcrylicBorder>
 
             <!-- Приветствие и заголовок -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0 0 0 20">
-                <Image Source="/Assets/welcome_logo.png" Width="50" Height="50" Stretch="Uniform" />
-                <TextBlock Text="Добавить доход" FontSize="26" FontWeight="Bold" VerticalAlignment="Center" FontFamily="Nunito" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0 0 15 20">
+                <Image Source="/Assets/welcome_logo.png" Width="75" Height="75" RenderOptions.BitmapInterpolationMode="MediumQuality" Stretch="Uniform" />
+                <TextBlock Text="Добавить доход" FontSize="26" FontWeight="Bold" VerticalAlignment="Center" FontFamily="{StaticResource PoppinsFont}" />
             </StackPanel>
 
             <Border CornerRadius="25" Background="#4D000000" Padding="20" Width="360" BorderBrush="#383838" BorderThickness="1">
@@ -71,7 +71,7 @@
 
             <Separator Margin="0 20" Background="#383838"/>
 
-            <TextBlock Text="Удалить доход" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" FontFamily="Nunito" />
+            <TextBlock Text="Удалить доход" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" FontFamily="{StaticResource PoppinsFont}" />
             <Border CornerRadius="25" Background="#4D000000" Padding="20" Width="360" BorderBrush="#383838" BorderThickness="1">
                 <StackPanel Spacing="15">
                     <TextBlock Text="Категория" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro"/>

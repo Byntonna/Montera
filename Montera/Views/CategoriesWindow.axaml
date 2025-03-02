@@ -32,7 +32,7 @@
             <TextBlock Text="Управление категориями" 
                        FontSize="24" 
                        FontWeight="Bold" 
-                       FontFamily="Nunito"
+                       FontFamily="{StaticResource PoppinsFont}"
                        Foreground="White"
                        HorizontalAlignment="Center"/>
 
@@ -41,7 +41,7 @@
                 <StackPanel Spacing="15">
                     <TextBlock Text="Добавить категорию" 
                                FontSize="20" 
-                               FontFamily="Nunito" 
+                               FontFamily="{StaticResource PoppinsFont}" 
                                FontWeight="SemiBold"
                                Margin="0 0 0 15"
                                HorizontalAlignment="Center"
@@ -84,7 +84,7 @@
                 <StackPanel Spacing="15">
                     <TextBlock Text="Удалить категорию" 
                                FontSize="20" 
-                               FontFamily="Nunito" 
+                               FontFamily="{StaticResource PoppinsFont}" 
                                FontWeight="SemiBold" 
                                Foreground="Gainsboro" 
                                HorizontalAlignment="Center"

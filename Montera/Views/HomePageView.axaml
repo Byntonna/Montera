@@ -10,9 +10,9 @@
   <ScrollViewer>
   <StackPanel Margin="0">
   <StackPanel Orientation="Horizontal" Margin="0,30,0,40">
-    <TextBlock Text="Добрый день, " FontSize="32" FontWeight="Bold"/>
-    <TextBlock Text="{Binding UserName}" FontSize="32" FontWeight="Bold" Foreground="#A490E4"/>
-    <TextBlock Text="!" FontSize="32" FontWeight="Bold" Foreground="#A490E4"/>
+    <TextBlock Text="Добрый день, " FontFamily="{StaticResource PoppinsFont}" FontSize="32" FontWeight="Bold"/>
+    <TextBlock Text="{Binding UserName}" FontFamily="{StaticResource PoppinsFont}" FontSize="32" FontWeight="Bold" Foreground="#517DD8"/>
+    <TextBlock Text="!" FontFamily="{StaticResource PoppinsFont}" FontSize="32" FontWeight="Bold" Foreground="#517DD8"/>
   </StackPanel>
   
   <Grid>
@@ -32,9 +32,9 @@
       <TextBlock Text="{Binding Balance, StringFormat='C'}"
                  FontSize="36" FontWeight="Bold" Margin="0,20">
         <TextBlock.Foreground>
-          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0" Color="#846FC5"/>
-            <GradientStop Offset="1" Color="#A490E4"/>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#FFAA97" Offset="0.0"/>
+            <GradientStop Color="#FFB27D" Offset="1.1"/>
           </LinearGradientBrush>
         </TextBlock.Foreground>
       </TextBlock>
@@ -55,7 +55,7 @@
       <TextBlock Text="{Binding TotalExpenses, StringFormat='C'}"
                  FontSize="42"
                  FontWeight="Bold"
-                 Foreground="#A490E4"
+                 Foreground="#FF879E"
                  Margin="0 15 0 0"/>
         </StackPanel>
       </Border>
@@ -72,7 +72,7 @@
         <TextBlock Text="{Binding TotalIncomes, StringFormat='C'}"
                  FontSize="42"
                  FontWeight="Bold"
-                 Foreground="#A490E4"
+                 Foreground="#FFC9B6"
                  Margin="0 15 0 0"/>
         </StackPanel>
       </Border>

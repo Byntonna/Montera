@@ -8,7 +8,7 @@
              x:Class="Montera.Views.HistoryPageView">
     <ScrollViewer>
         <StackPanel>
-            <TextBlock Text="История" FontSize="32" FontWeight="Bold" Margin="0 30 0 40"/>
+            <TextBlock Text="История" FontSize="32" FontFamily="{StaticResource PoppinsFont}" FontWeight="Bold" Margin="0 30 0 40"/>
             
             <Border CornerRadius="12"
             HorizontalAlignment="Left"
