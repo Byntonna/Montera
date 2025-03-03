@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using LiteDB;
 using Montera.Models;
+using Montera.ViewModels;
 
 namespace Montera.Data;
 
@@ -304,10 +305,9 @@ public class LiteDbData
     {
         lock (DbLock)
         {
-            if (File.Exists(_databasePath))
-            {
-                File.Delete(_databasePath);
-            }
+            if (!File.Exists(_databasePath)) return;
+            File.Delete(_databasePath);
+            AppSettingsManager.DeleteSettings();
         }
     }
 }

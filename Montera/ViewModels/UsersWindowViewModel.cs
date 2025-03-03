@@ -135,4 +135,10 @@ public static class AppSettingsManager
         return STJ.JsonSerializer.Deserialize<AppSettingsModel>(json)
                ?? new AppSettingsModel();
     }
+
+    public static void DeleteSettings()
+    {
+        if (File.Exists(SettingsFile))
+            File.Delete(SettingsFile);
+    }
 }
