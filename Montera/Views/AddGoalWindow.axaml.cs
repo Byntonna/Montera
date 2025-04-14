@@ -16,7 +16,7 @@ public partial class AddGoalWindow : Window
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
-            this.Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
+            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
         }
     }
 
@@ -45,7 +45,7 @@ public partial class AddGoalWindow : Window
 
     private void SaveOnClick(object? sender, RoutedEventArgs e)
     {
-        var addGoalWindowViewModel = (AddGoalWindowViewModel)this.DataContext!;
+        var addGoalWindowViewModel = (AddGoalWindowViewModel)DataContext!;
         var goalName = GoalName.Text;
         var goalAmount = GoalAmount.Text;
         

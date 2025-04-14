@@ -14,19 +14,17 @@
         ExtendClientAreaTitleBarHeightHint="-1"
         Title="Новый пользователь">
     <Panel>
-        <!-- Добавляем эффект размытия -->
-        <ExperimentalAcrylicBorder IsHitTestVisible="False">
-            <ExperimentalAcrylicBorder.Material>
-                <ExperimentalAcrylicMaterial
-                    BackgroundSource="Digger"
-                    TintColor="Black"
-                    TintOpacity="1"
-                    MaterialOpacity="0.8" />
-            </ExperimentalAcrylicBorder.Material>
-        </ExperimentalAcrylicBorder>
-
-        <!-- Основной контент -->
         <StackPanel Margin="20" Spacing="15">
+            <ExperimentalAcrylicBorder IsHitTestVisible="False">
+                <ExperimentalAcrylicBorder.Material>
+                    <ExperimentalAcrylicMaterial
+                        BackgroundSource="Digger"
+                        TintColor="Black"
+                        TintOpacity="1"
+                        MaterialOpacity="0.8" />
+                </ExperimentalAcrylicBorder.Material>
+            </ExperimentalAcrylicBorder>
+            
             <!-- Приветствие с логотипом -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 20" Spacing="10">
                 <Image Source="/Assets/welcome_logo.png" Width="70" Height="70" Stretch="Uniform" />

@@ -1,4 +1,6 @@
+using System.Runtime.InteropServices;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Montera.Data;
 using Montera.ViewModels;
 
@@ -13,5 +15,10 @@ public partial class UsersWindow : Window
         InitializeComponent();
         _db = db;
         DataContext = new UsersWindowViewModel(_db);
+        
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+        {
+            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
+        }
     }
 }

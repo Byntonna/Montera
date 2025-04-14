@@ -86,30 +86,14 @@ public partial class UsersWindowViewModel : ViewModelBase
     private void SelectUser()
     {
         if (SelectedUser is null) return;
-
-        // Можно записать в файл (JSON) или статический класс, см. ниже
+        
         var settings = AppSettingsManager.LoadSettings();
         settings.SelectedUserId = SelectedUser.Id.ToString();
         AppSettingsManager.SaveSettings(settings);
 
-        // Или сохранить в статический класс
-        // AppSettings.SelectedUserId = SelectedUser.Id;
-
-        RestartApplication();
-    }
-
-    private void RestartApplication()
-    {
-        var exePath = Process.GetCurrentProcess().MainModule?.FileName;
-        if (exePath != null)
-        {
-            Process.Start(exePath);
-            Environment.Exit(0);
-        }
+        RestartApplication.Restart();
     }
 }
-
-// Ниже — простая реализация классов, чтобы сохранить current user в json:
 
 public class AppSettingsModel
 {

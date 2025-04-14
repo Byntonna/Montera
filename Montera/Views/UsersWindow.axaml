@@ -8,22 +8,23 @@
         x:DataType="vm:UsersWindowViewModel"
         TransparencyLevelHint="AcrylicBlur"
         ExtendClientAreaToDecorationsHint="True"
+        Background="Transparent"
         Width="450"
         Height="600"
         WindowStartupLocation="CenterOwner"
         Title="UsersWindow">
     <Panel>
-        <ExperimentalAcrylicBorder IsHitTestVisible="False">
-            <ExperimentalAcrylicBorder.Material>
-                <ExperimentalAcrylicMaterial
-                    BackgroundSource="Digger"
-                    TintColor="Black"
-                    TintOpacity="1"
-                    MaterialOpacity="0.8" />
-            </ExperimentalAcrylicBorder.Material>
-        </ExperimentalAcrylicBorder>
-        
         <StackPanel Margin="20" Spacing="15">
+            <ExperimentalAcrylicBorder IsHitTestVisible="False">
+                <ExperimentalAcrylicBorder.Material>
+                    <ExperimentalAcrylicMaterial
+                        BackgroundSource="Digger"
+                        TintColor="Black"
+                        TintOpacity="1"
+                        MaterialOpacity="0.8" />
+                </ExperimentalAcrylicBorder.Material>
+            </ExperimentalAcrylicBorder>
+            
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
                         Margin="0, 30, 0, 20" Spacing="10">
                 <Image Source="/Assets/users_window.png" RenderOptions.BitmapInterpolationMode="MediumQuality" Width="87" Height="87" Stretch="Uniform" />

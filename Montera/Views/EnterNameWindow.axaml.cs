@@ -5,6 +5,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Montera.Data;
 using Montera.Models;
+using Montera.ViewModels;
 
 namespace Montera.Views;
 
@@ -19,20 +20,10 @@ public partial class EnterNameWindow : Window
         
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
-            this.Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
+            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
         }
 
         Closing += Window_Closing;
-    }
-    
-    private void RestartApplication()
-    {
-        var exePath = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
-        if (exePath != null)
-        {
-            System.Diagnostics.Process.Start(exePath); // Запуск нового экземпляра приложения
-            Environment.Exit(0); // Завершение текущего процесса
-        }
     }
 
     private static void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
@@ -53,7 +44,7 @@ public partial class EnterNameWindow : Window
                 Balance = startedBalance
             });
         
-            RestartApplication();
+            RestartApplication.Restart();
         }
     }
 }

@@ -13,7 +13,7 @@ public partial class EditGoalWindow : Window
         
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
-            this.Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
+            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
         }
     }
 

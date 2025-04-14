@@ -13,7 +13,7 @@ public partial class MainWindow : Window
 
         _db = new LiteDbData();
 
-        this.Opened += OnMainWindowOpened;
+        Opened += OnMainWindowOpened;
     }
 
     private async void OnMainWindowOpened(object? sender, EventArgs e)

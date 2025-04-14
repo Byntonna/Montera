@@ -14,19 +14,19 @@ public partial class AddIncomeWindow : Window
         
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
-            this.Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
+            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
         }
     }
     
     private void SaveOnClick(object? sender, RoutedEventArgs e)
     {
-        var addExpenseWindowViewModel = (AddIncomeWindowViewModel)this.DataContext!;
+        var addExpenseWindowViewModel = (AddIncomeWindowViewModel)DataContext!;
         addExpenseWindowViewModel.SaveOnClick();
     }
 
     private void DeleteOnClick(object? sender, RoutedEventArgs e)
     {
-        var addExpenseWindowViewModel = (AddIncomeWindowViewModel)this.DataContext!;
+        var addExpenseWindowViewModel = (AddIncomeWindowViewModel)DataContext!;
         addExpenseWindowViewModel.DeleteOnClick();
     }
 }
