@@ -32,7 +32,7 @@
                     TintOpacity="1"
                     MaterialOpacity="0.8" />
             </ExperimentalAcrylicBorder.Material>
-        </ExperimentalAcrylicBorder>
+            </ExperimentalAcrylicBorder>
             <!-- Приветствие и заголовок -->
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Center"
@@ -53,6 +53,12 @@
                     BorderBrush="#383838"
                     BorderThickness="1">
                 <StackPanel Spacing="15">
+                    <TextBlock Text="Название" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro"/>
+                    <TextBox HorizontalAlignment="Left" x:Name="ExpenseName"
+                             Width="300"
+                             Text="{Binding ExpenseName, UpdateSourceTrigger=PropertyChanged}"
+                             Padding="8" BorderThickness="1" CornerRadius="6" />
+                    
                     <TextBlock Text="Категория"
                                FontSize="16"
                                FontWeight="SemiBold"
@@ -67,12 +73,19 @@
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-
-                    <TextBlock Text="Название" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro"/>
-                    <TextBox HorizontalAlignment="Left" x:Name="ExpenseName"
-                             Width="300"
-                             Text="{Binding ExpenseName, UpdateSourceTrigger=PropertyChanged}"
-                             Padding="8" BorderThickness="1" CornerRadius="6" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Возможно, вы имели ввиду: " IsVisible="{Binding HasProbableCategory}"/>
+                        <Button Command="{Binding SelectProbableCategoryCommand}"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Padding="0"
+                                MaxWidth="120">
+                            <TextBlock Text="{Binding ProbableCategory}"
+                                       Foreground="LightGreen"
+                                       TextWrapping="Wrap" />
+                        </Button>
+                    </StackPanel>
 
                     <TextBlock Text="Дедлайн" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro"/>
                     <DatePicker Width="300"

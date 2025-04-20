@@ -490,7 +490,7 @@ public class DeadlineViewModel : INotifyPropertyChanged
     {
         get
         {
-            if (Expense.Deadline == null) return false;
+            if (Expense.Deadline == null || Expense.IsRegularMonthly || Expense.IsRegularWeekly) return false;
             
             var daysLeft = (Expense.Deadline.Value.Date - DateTime.Today).Days;
             return daysLeft < 0;
@@ -624,7 +624,7 @@ public class DeadlineIncomeViewModel : INotifyPropertyChanged
         {
             get
             {
-                if (Income.Deadline == null) return false;
+                if (Income.Deadline == null || Income.IsRegularMonthly || Income.IsRegularWeekly) return false;
                 var daysLeft = (Income.Deadline.Value.Date - DateTime.Today).Days;
                 return daysLeft < 0;
             }
