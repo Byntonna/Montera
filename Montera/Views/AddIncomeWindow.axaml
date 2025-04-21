@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:Montera.ViewModels"
+        xmlns:models="clr-namespace:Montera.Models"
         mc:Ignorable="d"
         d:DesignWidth="400"
         d:DesignHeight="600"
@@ -18,7 +19,7 @@
         Title="Добавить доход">
 
     <Window.Resources>
-        <vm:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+        <models:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
     </Window.Resources>
 
     <ScrollViewer>

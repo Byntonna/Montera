@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:Montera.ViewModels"
+        xmlns:models="clr-namespace:Montera.Models"
         mc:Ignorable="d"
         d:DesignWidth="400"
         d:DesignHeight="600"
@@ -18,7 +19,7 @@
         Title="Добавить расход">
 
     <Window.Resources>
-        <vm:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+        <models:EnumToBooleanConverter x:Key="EnumToBooleanConverter"/>
     </Window.Resources>
     
 
@@ -74,16 +75,18 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Возможно, вы имели ввиду: " IsVisible="{Binding HasProbableCategory}"/>
+                        <TextBlock Text="Ваша категория, возможно: "
+                                   TextWrapping="Wrap"
+                                   IsVisible="{Binding HasProbableCategory}"/>
                         <Button Command="{Binding SelectProbableCategoryCommand}"
                                 Background="Transparent"
                                 BorderThickness="0"
                                 Cursor="Hand"
-                                Padding="0"
-                                MaxWidth="120">
+                                MaxWidth="120"
+                                Padding="0">
                             <TextBlock Text="{Binding ProbableCategory}"
                                        Foreground="LightGreen"
-                                       TextWrapping="Wrap" />
+                                       TextWrapping="Wrap"/>
                         </Button>
                     </StackPanel>
 
@@ -93,10 +96,17 @@
                                 YearVisible="False" Margin="0,10" />
 
                     <StackPanel Spacing="8">
-                        <CheckBox Content="Сбрасывать каждый месяц"
-                                  IsChecked="{Binding SelectedResetFrequency, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Monthly}" />
-                        <CheckBox Content="Сбрасывать каждую неделю"
-                                  IsChecked="{Binding SelectedResetFrequency, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Weekly}" />
+                        <RadioButton Content="Сбрасывать каждый месяц"
+                                     GroupName="ResetFrequency"
+                                     IsChecked="{Binding SelectedResetFrequency,
+                               Converter={StaticResource EnumToBooleanConverter},
+                               ConverterParameter=Monthly}" />
+
+                        <RadioButton Content="Сбрасывать каждую неделю"
+                                     GroupName="ResetFrequency"
+                                     IsChecked="{Binding SelectedResetFrequency,
+                               Converter={StaticResource EnumToBooleanConverter},
+                               ConverterParameter=Weekly}" />
                     </StackPanel>
 
                     <TextBlock Text="Сумма" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" Margin="0 10 0 0"/>
@@ -110,8 +120,7 @@
                             Width="200" Height="42"
                             HorizontalAlignment="Center"
                             Theme="{StaticResource MainGradientButtonStyle}"
-                            Click="SaveOnClick"
-                            IsEnabled="{Binding CanSave}"/>
+                            Command="{Binding SaveCommand}" />
                     <TextBlock Text="{Binding ErrorMessage}"
                                Foreground="IndianRed"
                                FontSize="14"
@@ -166,8 +175,7 @@
                             Width="200" Height="42"
                             HorizontalAlignment="Center"
                             Theme="{StaticResource DeleteButtonStyle}"
-                            Click="DeleteOnClick"
-                            IsEnabled="{Binding CanDelete}"/>
+                            Command="{Binding DeleteCommand}" />
                     <TextBlock Text="{Binding DeleteErrorMessage}" Foreground="IndianRed" FontSize="14" HorizontalAlignment="Center" />
                 </StackPanel>
             </Border>

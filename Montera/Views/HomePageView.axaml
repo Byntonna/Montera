@@ -80,7 +80,7 @@
 
 
     <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Vertical">
-      <TextBlock Text="Запланированные расходы"
+      <TextBlock Text="Регулярные расходы"
                  FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
       
 
@@ -130,7 +130,7 @@
 
     <!-- Доходы (правая колонка, нижний ряд) -->
     <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical">
-      <TextBlock Text="Запланированные доходы"
+      <TextBlock Text="Регулярные доходы"
                  FontSize="20"
                  FontWeight="SemiBold"
                  HorizontalAlignment="Center"
