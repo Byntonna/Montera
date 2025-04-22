@@ -329,7 +329,7 @@ public class HomePageViewModel : ViewModelBase
     public void AddIncome()
     {
         var incomeWindow = new AddIncomeWindow();
-        var viewModel = new AddIncomeWindowViewModel(_db, LoadIncomes, CurrentUserId, LoadIncomeDeadlines);
+        var viewModel = new AddIncomeWindowViewModel(_db, LoadIncomes, LoadIncomeDeadlines, CurrentUserId);
         
         viewModel.SetWindow(incomeWindow);
         incomeWindow.DataContext = viewModel;

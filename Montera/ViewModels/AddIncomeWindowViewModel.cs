@@ -1,133 +1,57 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows.Input;
 using Avalonia.Controls;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using LiteDB;
 using Montera.Data;
 using Montera.Models;
 using Montera.Services;
-using CommunityToolkit.Mvvm.Input;
 
 namespace Montera.ViewModels
 {
-    public class AddIncomeWindowViewModel : ViewModelBase
+    public partial class AddIncomeWindowViewModel : ObservableObject
     {
         private Window? _window;
-
         private readonly LiteDbData _db;
         private readonly Action _updateChart;
         private readonly Action _updateIncome;
         private readonly CategoryAutoCategorizer _categorizer;
 
+        [ObservableProperty]
         private string _incomeName = string.Empty;
-        private decimal _incomeAmount;
-        private string _errorMessage = string.Empty;
-        private DataModel.Category? _selectedCategory;
-        private DataModel.Income? _selectedIncome;
-        private string _incomeAmountString = string.Empty;
-        private ObjectId? _currentUserId;
 
+        [ObservableProperty]
+        private string _incomeAmountString = string.Empty;
+
+        [ObservableProperty]
+        private DataModel.Category? _selectedCategory;
+
+        [ObservableProperty]
+        private DateTimeOffset? _selectedDeadline;
+
+        [ObservableProperty]
+        private string _categoryText = string.Empty;
+
+        [ObservableProperty]
         private string? _probableCategory;
 
-        public string? ProbableCategory
-        {
-            get => _probableCategory;
-            private set => SetProperty(ref _probableCategory, value);
-        }
+        [ObservableProperty]
+        private string _deleteErrorMessage = string.Empty;
+
+        private string _errorMessage = string.Empty;
+        private DataModel.Income? _selectedIncome;
+        private readonly ObjectId? _currentUserId;
+
+        public ObservableCollection<DataModel.Category> Categories { get; }
+        public ObservableCollection<DataModel.Income> FilteredIncomes { get; } = new();
+
+        public IRelayCommand SaveCommand { get; }
+        public IRelayCommand DeleteCommand { get; }
+        public IRelayCommand SelectProbableCategoryCommand { get; }
 
         public bool HasProbableCategory => !string.IsNullOrEmpty(ProbableCategory);
-
-        public ICommand SelectProbableCategoryCommand { get; }
-
-        public string IncomeAmountString
-        {
-            get => _incomeAmountString;
-            set
-            {
-                SetProperty(ref _incomeAmountString, value);
-                OnPropertyChanged(nameof(CanSave));
-            }
-        }
-
-        public DataModel.Category? SelectedCategory
-        {
-            get => _selectedCategory;
-            set
-            {
-                if (!SetProperty(ref _selectedCategory, value))
-                    return;
-
-                OnPropertyChanged(nameof(CanSave));
-                FilterIncomesByCategory();
-            }
-        }
-
-        public enum ResetFrequencyType
-        {
-            None,
-            Weekly,
-            Monthly
-        }
-
-        private ResetFrequencyType _selectedResetFrequency = ResetFrequencyType.None;
-        public ResetFrequencyType SelectedResetFrequency
-        {
-            get => _selectedResetFrequency;
-            set
-            {
-                if (_selectedResetFrequency == value) return;
-                _selectedResetFrequency = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private DateTimeOffset? _selectedDeadline;
-        public DateTimeOffset? SelectedDeadline
-        {
-            get => _selectedDeadline;
-            set
-            {
-                if (_selectedDeadline == value) return;
-                _selectedDeadline = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ObservableCollection<DataModel.Income> FilteredIncomes { get; set; } = new();
-
-        public DataModel.Income? SelectedIncome
-        {
-            get => _selectedIncome;
-            set
-            {
-                if (SetProperty(ref _selectedIncome, value))
-                {
-                    OnPropertyChanged(nameof(CanDelete));
-                }
-            }
-        }
-
-        public string IncomeName
-        {
-            get => _incomeName;
-            set
-            {
-                if (SetProperty(ref _incomeName, value))
-                {
-                    // Автокатегоризация по названию дохода
-                    ProbableCategory = _categorizer.GetProbableCategory(value);
-                    OnPropertyChanged(nameof(HasProbableCategory));
-                    OnPropertyChanged(nameof(CanSave));
-                }
-            }
-        }
-
-        public decimal IncomeAmount
-        {
-            get => _incomeAmount;
-            set => SetProperty(ref _incomeAmount, value);
-        }
 
         public string ErrorMessage
         {
@@ -135,31 +59,32 @@ namespace Montera.ViewModels
             set => SetProperty(ref _errorMessage, value);
         }
 
-        public string DeleteErrorMessage
+        private bool CanDelete => SelectedCategory != null && SelectedIncome != null;
+
+        public enum ResetFrequencyType { None, Weekly, Monthly }
+
+        private ResetFrequencyType _selectedResetFrequency = ResetFrequencyType.Monthly;
+        public ResetFrequencyType SelectedResetFrequency
         {
-            get => _errorMessage;
-            set => SetProperty(ref _errorMessage, value);
+            get => _selectedResetFrequency;
+            set => SetProperty(ref _selectedResetFrequency, value);
         }
 
-        public ObservableCollection<DataModel.Category> Categories { get; set; }
-
-        public bool CanSave
+        public DataModel.Income? SelectedIncome
         {
-            get
+            get => _selectedIncome;
+            set
             {
-                if (SelectedCategory == null || string.IsNullOrWhiteSpace(IncomeName))
-                    return false;
-                return decimal.TryParse(IncomeAmountString, out var amount) && amount > 0;
+                if (SetProperty(ref _selectedIncome, value))
+                    DeleteCommand.NotifyCanExecuteChanged();
             }
         }
-
-        public bool CanDelete => SelectedCategory != null && SelectedIncome != null;
 
         public AddIncomeWindowViewModel(
             LiteDbData db,
             Action updateChart,
-            ObjectId? currentUserId,
-            Action updateIncome)
+            Action updateIncome,
+            ObjectId? currentUserId)
         {
             _db = db;
             _updateChart = updateChart;
@@ -171,136 +96,149 @@ namespace Montera.ViewModels
                    .Where(c => c.UserId == (_currentUserId ?? ObjectId.Empty))
             );
 
-            // Инициализация автокатегорайзера
             _categorizer = new CategoryAutoCategorizer(
                 _db,
                 _currentUserId ?? ObjectId.Empty,
                 Categories
             );
 
-            // Команда выбора вероятной категории
-            SelectProbableCategoryCommand = new RelayCommand(SelectProbableCategory);
+            SelectProbableCategoryCommand = new RelayCommand(
+                SelectProbableCategory,
+                () => !string.IsNullOrEmpty(ProbableCategory)
+            );
+            SaveCommand = new RelayCommand(SaveOnClick, CanSave);
+            DeleteCommand = new RelayCommand(DeleteOnClick, () => CanDelete);
+
+            PropertyChanged += (_, _) =>
+            {
+                SaveCommand.NotifyCanExecuteChanged();
+                DeleteCommand.NotifyCanExecuteChanged();
+                SelectProbableCategoryCommand.NotifyCanExecuteChanged();
+            };
         }
 
-        public void SaveOnClick()
+        private bool CanSave()
         {
-            if (SelectedCategory != null && !string.IsNullOrWhiteSpace(IncomeName))
+            if (string.IsNullOrWhiteSpace(IncomeName) || SelectedCategory == null)
+                return false;
+
+            if (!decimal.TryParse(IncomeAmountString, out var sum) || sum <= 0)
+                return false;
+
+            return SelectedDeadline.HasValue;
+        }
+
+        partial void OnIncomeNameChanged(string oldValue, string newValue)
+            => ProbableCategory = _categorizer.GetProbableCategory(newValue);
+
+        partial void OnCategoryTextChanged(string oldValue, string newValue)
+            => ProbableCategory = _categorizer.GetProbableCategory(newValue);
+
+        partial void OnSelectedCategoryChanged(DataModel.Category? oldValue, DataModel.Category? newValue)
+            => FilterIncomesByCategory();
+
+        partial void OnProbableCategoryChanged(string oldValue, string newValue)
+            => OnPropertyChanged(nameof(HasProbableCategory));
+
+        private void SelectProbableCategory()
+        {
+            var name = ProbableCategory?.Trim();
+            if (string.IsNullOrEmpty(name)) return;
+
+            try
             {
-                if (string.IsNullOrWhiteSpace(IncomeAmountString)
-                    || !decimal.TryParse(IncomeAmountString, out var parsedAmount)
-                    || parsedAmount <= 0)
-                {
-                    ErrorMessage = "Некорректная сумма";
-                    return;
-                }
-
-                var income = new DataModel.Income
-                {
-                    UserId = _currentUserId,
-                    Name = IncomeName,
-                    Amount = parsedAmount,
-                    Category = SelectedCategory.Name,
-                    ColorHex = SelectedCategory.ColorHex,
-                    Deadline = SelectedDeadline.HasValue
-                        ? new DateTimeOffset(
-                              SelectedDeadline.Value.Date.AddDays(1).AddTicks(-1),
-                              TimeZoneInfo.Local.GetUtcOffset(SelectedDeadline.Value.Date)
-                          )
-                        : null
-                };
-
-                switch (SelectedResetFrequency)
-                {
-                    case ResetFrequencyType.Monthly:
-                        income.IsRegularMonthly = true;
-                        break;
-                    case ResetFrequencyType.Weekly:
-                        income.IsRegularWeekly = true;
-                        break;
-                    case ResetFrequencyType.None:
-                        break;
-                    default:
-                        throw new ArgumentOutOfRangeException();
-                }
-
-                _db.InsertIncome(income);
-                _db.InsertTransaction(new DataModel.Transaction
-                {
-                    UserId = _currentUserId ?? ObjectId.Empty,
-                    Date = DateTime.Now,
-                    Amount = parsedAmount,
-                    Category = SelectedCategory.Name,
-                    Type = "Доход",
-                    Description = "Добавлен доход"
-                });
-
-                _updateChart.Invoke();
-                _updateIncome.Invoke();
-                _window?.Close();
+                SelectedCategory = _categorizer.SelectOrCreate(name);
+                CategoryText = SelectedCategory.Name;
+                ProbableCategory = null;
             }
-            else if (SelectedCategory == null)
+            catch (ArgumentException)
             {
-                ErrorMessage = "Не выбрана категория";
-            }
-            else
-            {
-                ErrorMessage = "Название дохода не может быть пустым";
+                ErrorMessage = $"Невалидное имя категории: «{name}»";
             }
         }
 
-        public void DeleteOnClick()
+        private void SaveOnClick()
         {
-            if (SelectedIncome != null)
-            {
-                _db.DeleteIncome(SelectedIncome.Id);
-                if (SelectedCategory != null)
-                    _db.InsertTransaction(new DataModel.Transaction
-                    {
-                        UserId = _currentUserId ?? ObjectId.Empty,
-                        Date = DateTime.Now,
-                        Category = SelectedCategory.Name,
-                        Type = "Доход",
-                        Description = "Удален доход"
-                    });
+            ErrorMessage = string.Empty;
 
-                _updateChart.Invoke();
-                _updateIncome.Invoke();
-                _window?.Close();
+            if (!decimal.TryParse(IncomeAmountString, out var parsedAmount) || parsedAmount <= 0)
+            {
+                ErrorMessage = "Некорректная сумма";
+                return;
             }
-            else if (SelectedCategory != null)
-                DeleteErrorMessage = "Доход не выбран";
-            else
-                DeleteErrorMessage = "Категория не выбрана";
+
+            var income = new DataModel.Income
+            {
+                UserId = _currentUserId,
+                Name = IncomeName,
+                Amount = parsedAmount,
+                Category = SelectedCategory!.Name,
+                ColorHex = SelectedCategory!.ColorHex,
+                Deadline = SelectedDeadline.HasValue
+                    ? new DateTimeOffset(
+                        SelectedDeadline.Value.Date.AddDays(1).AddTicks(-1),
+                        TimeZoneInfo.Local.GetUtcOffset(SelectedDeadline.Value.Date))
+                    : null
+            };
+
+            switch (SelectedResetFrequency)
+            {
+                case ResetFrequencyType.Monthly:
+                    income.IsRegularMonthly = true;
+                    break;
+                case ResetFrequencyType.Weekly:
+                    income.IsRegularWeekly = true;
+                    break;
+            }
+
+            _db.InsertIncome(income);
+            _db.InsertTransaction(new DataModel.Transaction
+            {
+                UserId = _currentUserId ?? ObjectId.Empty,
+                Date = DateTime.Now,
+                Amount = parsedAmount,
+                Category = SelectedCategory.Name,
+                Type = "Доход",
+                Description = "Добавлен доход"
+            });
+
+            _updateChart.Invoke();
+            _updateIncome.Invoke();
+            _window?.Close();
+        }
+
+        private void DeleteOnClick()
+        {
+            if (SelectedIncome == null) return;
+
+            _db.DeleteIncome(SelectedIncome.Id);
+            _db.InsertTransaction(new DataModel.Transaction
+            {
+                UserId = _currentUserId ?? ObjectId.Empty,
+                Date = DateTime.Now,
+                Amount = SelectedIncome.Amount,
+                Category = SelectedCategory!.Name,
+                Type = "Доход",
+                Description = "Удален доход"
+            });
+
+            _updateChart.Invoke();
+            _updateIncome.Invoke();
+            _window?.Close();
         }
 
         private void FilterIncomesByCategory()
         {
             FilteredIncomes.Clear();
+            if (SelectedCategory == null) return;
 
-            if (SelectedCategory == null)
-                return;
-
-            var incomes = _db.GetAllIncomes()
-                .Where(exp => exp.Category == SelectedCategory.Name)
-                .ToList();
-
-            foreach (var income in incomes)
-                FilteredIncomes.Add(income);
-        }
-
-        private void SelectProbableCategory()
-        {
-            if (ProbableCategory == null)
-                return;
-
-            SelectedCategory = _categorizer.SelectOrCreate(ProbableCategory);
-            ProbableCategory = null;
-            OnPropertyChanged(nameof(HasProbableCategory));
+            var list = _db.GetAllIncomes()
+                          .Where(i => i.Category == SelectedCategory.Name);
+            foreach (var inc in list)
+                FilteredIncomes.Add(inc);
         }
 
         public void SetWindow(Window window)
-        {
-            _window = window;
-        }
+            => _window = window;
     }
 }
