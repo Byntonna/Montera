@@ -35,16 +35,29 @@ public partial class EnterNameWindow : Window
     {
         var name = this.FindControl<TextBox>("NameTextBox")?.Text;
         var text = this.FindControl<TextBox>("BalanceTextBox")?.Text;
-    
-        if (!string.IsNullOrWhiteSpace(name) && !string.IsNullOrWhiteSpace(text) && Decimal.TryParse(text, out decimal startedBalance))
+
+        if (string.IsNullOrWhiteSpace(name) ||
+            string.IsNullOrWhiteSpace(text) ||
+            !decimal.TryParse(text, out var startedBalance)) return;
+        var user = new DataModel.User
         {
-            _db.InsertUser(new DataModel.User()
-            {
-                Name = name,
-                Balance = startedBalance
-            });
-        
-            RestartApplication.Restart();
-        }
+            Name    = name,
+            Balance = startedBalance
+        };
+        _db.InsertUser(user);
+
+        _db.InsertTransaction(new DataModel.Transaction
+        {
+            UserId      = user.Id,
+            Date        = DateTime.Now,
+            Amount      = startedBalance,
+            Type        = "Доход",
+            Category    = "Начальный баланс",
+            Description = "Стартовый остаток"
+        });
+
+        AnalyticsPageViewModel.BalancePoints.Add((double)startedBalance);
+
+        RestartApplication.Restart();
     }
 }

@@ -273,6 +273,7 @@ public class HomePageViewModel : ViewModelBase
                     Type = "Расход",
                     Description = $"Автосписание: {exp.Name}"
                 });
+                
                 if (exp.IsRegularMonthly) exp.Deadline = exp.Deadline.Value.AddMonths(1);
                 else if (exp.IsRegularWeekly) exp.Deadline = exp.Deadline.Value.AddDays(7);
                 else exp.Deadline = null;

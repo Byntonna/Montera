@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using CommunityToolkit.Mvvm.Messaging;
 using LiteDB;
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
@@ -13,9 +15,12 @@ using SkiaSharp;
 
 namespace Montera.ViewModels
 {
+    
     public class AnalyticsPageViewModel : ViewModelBase
     {
         private readonly LiteDbData _db;
+        
+        public static ObservableCollection<double> BalancePoints { get; } = new();
         
         private decimal _currentBalance;
         private decimal _initialBalance;
@@ -202,6 +207,7 @@ namespace Montera.ViewModels
             var pastMonths = 6;
             int forecastMonths = 3;
             var currentDate = DateTime.Today;
+            WeakReferenceMessenger.Default.RegisterAll(this);
             
             var monthlyIncomes = _db.GetAllIncomes()
                 .Where(i => i.Deadline != null && i.Deadline.Value >= currentDate.AddMonths(-pastMonths) && i.UserId == CurrentUserId)
@@ -292,9 +298,11 @@ namespace Montera.ViewModels
                 expenseValues.Add(forecastExpense);
             }
 
+            BalancePoints.Clear();
             double runningBalance = 0;
             var transactions = _db.GetAllTransactions()
-                .Where(t => t.UserId == CurrentUserId)
+                .Where(t => t.UserId == CurrentUserId &&
+                            t.Type is "Доход" or "Расход")
                 .OrderBy(t => t.Date) 
                 .ToList();
             var groupedIncomes = db.GetAllIncomes()
@@ -309,16 +317,13 @@ namespace Montera.ViewModels
                 .Select(g => new { Category = g.Key, Amount = g.Sum(x => x.Amount) })
                 .OrderBy(x => x.Category)
                 .ToList();
-            
-            var balancePoints = new List<double>();
 
-            foreach (var transaction in transactions.OrderBy(t => t.Date))
+            foreach (var transaction in transactions)
             {
-                if (transaction.Type == "Баланс")
-                {
-                    runningBalance += (double)transaction.Amount;
-                    balancePoints.Add(runningBalance);
-                }
+                runningBalance += transaction.Type == "Доход"
+                        ?  (double)transaction.Amount
+                        : -(double)transaction.Amount;
+                BalancePoints.Add(runningBalance);
             }
             
             var categories = groupedIncomes.Select(x => x.Category).ToArray();
@@ -495,7 +500,7 @@ namespace Montera.ViewModels
             [
                 new LineSeries<double>
                 {
-                    Values = balancePoints,
+                    Values = BalancePoints,
                     LineSmoothness = 1,
                     GeometrySize = 8,
                     Stroke = new SolidColorPaint

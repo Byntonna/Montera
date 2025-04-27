@@ -90,10 +90,9 @@
                        FontWeight="Medium" 
                        Foreground="#9E80C7"/>
             <avalonia:CartesianChart Series="{Binding BalanceSeries}"
-                                     Width="400" Height="200"
+                                     Width="600" Height="300"
                                      XAxes="{Binding XAxes}"
                                      YAxes="{Binding XAxesBalance}"
-                                     
                                      HorizontalAlignment="Left"/>
             <StackPanel Orientation="Horizontal">
                 <StackPanel Orientation="Vertical" Spacing="30">
