@@ -1,10 +1,10 @@
-﻿using System;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Montera.Data;
+using Montera.ViewModels;
 
 namespace Montera.Views;
 
@@ -38,12 +38,7 @@ public partial class ConfirmDialog : Window
     {
         _db.DeleteDatabase();
 
-        var exePath = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
-        if (exePath != null)
-        {
-            System.Diagnostics.Process.Start(exePath);
-            Environment.Exit(0);
-        }
+        RestartApplication.Restart();
 
         _allowClose = true;
         Close(true);

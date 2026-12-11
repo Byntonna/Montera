@@ -40,6 +40,7 @@ public class AddIncomeWindowViewModel : ViewModelBase
         set
         {
             if (!SetProperty(ref _selectedCategory, value)) return;
+            SelectedIncome = null;
             OnPropertyChanged(nameof(CanSave));
             FilterIncomesByCategory();
         }
@@ -64,7 +65,11 @@ public class AddIncomeWindowViewModel : ViewModelBase
         }
     }
 
-    public bool CanDelete => SelectedCategory != null && SelectedIncome != null;
+    public bool CanDelete => _currentUserId is not null &&
+                             SelectedCategory is not null &&
+                             SelectedIncome is not null &&
+                             SelectedIncome.UserId == _currentUserId &&
+                             SelectedIncome.Category == SelectedCategory.Name;
 
     private ResetFrequencyType _selectedResetFrequency = ResetFrequencyType.None;
     public ResetFrequencyType SelectedResetFrequency
@@ -208,9 +213,9 @@ public class AddIncomeWindowViewModel : ViewModelBase
     
     public void DeleteOnClick()
     {
-        if (SelectedIncome != null)
+        if (CanDelete)
         {
-            _db.DeleteIncome(SelectedIncome.Id);
+            _db.DeleteIncome(SelectedIncome!.Id);
             if (SelectedCategory != null)
                 _db.InsertTransaction(new DataModel.Transaction
                 {
@@ -225,7 +230,7 @@ public class AddIncomeWindowViewModel : ViewModelBase
             _updateIncome.Invoke();
             _window?.Close();
         }
-        else if (SelectedCategory != null && SelectedIncome == null) DeleteErrorMessage = "Доход не выбран";
+        else if (SelectedCategory != null) DeleteErrorMessage = "Доход не выбран";
         else DeleteErrorMessage = "Категория не выбрана";
     }
 
@@ -234,7 +239,7 @@ public class AddIncomeWindowViewModel : ViewModelBase
         FilteredIncomes.Clear();
 
         if (SelectedCategory == null) return;
-        var incomes = _db.GetAllIncomes().Where(exp => exp.Category == SelectedCategory.Name).ToList();
+        var incomes = _db.GetAllIncomes().Where(entry => entry.UserId == _currentUserId && entry.Category == SelectedCategory.Name).ToList();
 
         foreach (var income in incomes)
         {

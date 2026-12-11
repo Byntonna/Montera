@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Threading;
+using System.IO;
+using System.Linq;
 
 namespace Montera.ViewModels;
 
@@ -8,40 +9,31 @@ public static class RestartApplication
 {
     public static void Restart()
     {
-        var exePath = Process.GetCurrentProcess().MainModule?.FileName;
-        if (exePath == null) return;
+        var executable = Environment.ProcessPath;
+        if (executable is null) return;
+
+        var startInfo = new ProcessStartInfo(executable)
+        {
+            UseShellExecute = false,
+            WorkingDirectory = Environment.CurrentDirectory
+        };
+
+        var arguments = Environment.GetCommandLineArgs();
+        if (string.Equals(Path.GetFileNameWithoutExtension(executable), "dotnet", StringComparison.OrdinalIgnoreCase))
+            startInfo.ArgumentList.Add(arguments[0]);
+
+        foreach (var argument in arguments.Skip(1))
+            startInfo.ArgumentList.Add(argument);
+
         try
         {
-            if (OperatingSystem.IsWindows())
-            {
-                Process.Start(exePath);
-            }
-            else if (OperatingSystem.IsLinux())
-            {
-                var startInfo = new ProcessStartInfo
-                {
-                    FileName = exePath,
-                    UseShellExecute = true
-                };
-                Process.Start(startInfo);
-            }
-            else if (OperatingSystem.IsMacOS())
-            {
-                var startInfo = new ProcessStartInfo
-                {
-                    FileName = "open",
-                    Arguments = $"-n \"{exePath}\"",
-                    UseShellExecute = true
-                };
-                Process.Start(startInfo);
-            }
-
-            Thread.Sleep(500);
-            Environment.Exit(0);
+            using var process = Process.Start(startInfo);
+            if (process is not null)
+                Environment.Exit(0);
         }
         catch (Exception ex)
         {
-            Console.WriteLine($@"Error when restarting application: {ex.Message}");
+            Console.Error.WriteLine($"Error when restarting application: {ex.Message}");
         }
     }
 }

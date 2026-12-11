@@ -1,4 +1,3 @@
-using System;
 using Avalonia.Controls;
 using Montera.Data;
 
@@ -13,22 +12,12 @@ public partial class MainWindow : Window
 
         _db = new LiteDbData();
 
-        Opened += OnMainWindowOpened;
+        Opened += (_, _) => ShowFirstUserDialog();
     }
 
-    private async void OnMainWindowOpened(object? sender, EventArgs e)
+    public void ShowFirstUserDialog()
     {
         if (_db.IsUsersEmpty())
-        {
-            
-            var enterNameWindow = new EnterNameWindow(_db);
-            enterNameWindow.ShowDialog(this);
-        }
-    } 
-
-    // private void Button_Users(object? sender, RoutedEventArgs e)
-    // {
-    //     var usersWindow = new UsersWindow();
-    //     usersWindow.Show();
-    // }
+            _ = new EnterNameWindow(_db).ShowDialog(this);
+    }
 }
