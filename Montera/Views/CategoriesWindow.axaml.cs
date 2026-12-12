@@ -1,10 +1,9 @@
 ﻿using System.Diagnostics;
+using Avalonia.Media;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Media;
 using Avalonia.Threading;
 using LiteDB;
 using Montera.Data;
@@ -25,11 +24,6 @@ public partial class CategoriesWindow : Window
         CurrentUserId = currentUserId;
         _viewModel = new CategoriesWindowViewModel(db, CurrentUserId);
         DataContext = _viewModel;
-        
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-        {
-            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
-        }
     }
 
     private static string ToHex(Color color)

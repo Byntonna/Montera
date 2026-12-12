@@ -1,7 +1,5 @@
-﻿using System.Runtime.InteropServices;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Media;
 using LiteDB;
 using Montera.ViewModels;
 
@@ -13,11 +11,6 @@ public partial class AddExpenseWindow : Window
     public AddExpenseWindow()
     {
         InitializeComponent();
-        
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-        {
-            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
-        }
     }
 
     private void SaveOnClick(object? sender, RoutedEventArgs e)

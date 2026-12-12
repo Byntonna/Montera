@@ -13,8 +13,7 @@ public class AddIncomeWindowViewModel : ViewModelBase
     private Window? _window;
     
     private readonly LiteDbData _db;
-    private readonly Action _updateChart;
-    private readonly Action _updateIncome;
+    private readonly Action _refresh;
 
     private string _incomeName = string.Empty;
     private decimal _incomeAmount;
@@ -83,8 +82,8 @@ public class AddIncomeWindowViewModel : ViewModelBase
         }
     }
     
-    private DateTimeOffset? _selectedDeadline;
-    public DateTimeOffset? SelectedDeadline
+    private DateTime? _selectedDeadline;
+    public DateTime? SelectedDeadline
     {
         get => _selectedDeadline;
         set
@@ -138,12 +137,11 @@ public class AddIncomeWindowViewModel : ViewModelBase
     }
     public ObservableCollection<DataModel.Category> Categories { get; set; }
     
-    public AddIncomeWindowViewModel(LiteDbData db, Action updateChart, ObjectId? currentUserId, Action updateIncome)
+    public AddIncomeWindowViewModel(LiteDbData db, Action refresh, ObjectId? currentUserId)
     {
         _db = db;
-        _updateChart = updateChart;
+        _refresh = refresh;
         _currentUserId = currentUserId;
-        _updateIncome = updateIncome;
         Categories = new ObservableCollection<DataModel.Category>(
             _db.GetAllCategories().Where(c => c.UserId == (_currentUserId ?? ObjectId.Empty))
         );
@@ -197,8 +195,7 @@ public class AddIncomeWindowViewModel : ViewModelBase
                 Description = "Добавлен доход"
             });
 
-            _updateChart.Invoke();
-            _updateIncome.Invoke();
+            _refresh.Invoke();
             _window?.Close();
         }
         else if (SelectedCategory == null)
@@ -226,8 +223,7 @@ public class AddIncomeWindowViewModel : ViewModelBase
                     Description = "Удален доход"
                 });
 
-            _updateChart.Invoke();
-            _updateIncome.Invoke();
+            _refresh.Invoke();
             _window?.Close();
         }
         else if (SelectedCategory != null) DeleteErrorMessage = "Доход не выбран";

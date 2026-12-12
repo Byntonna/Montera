@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Reflection;
 using System.Resources;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LiteDB;
@@ -32,7 +29,10 @@ public partial class MainWindowViewModel : ViewModelBase
     public ObjectId? CurrentUserId { get; private set; }
 
 
-    [ObservableProperty] private Bitmap _logo = LogoCollection[0];
+    public string Profile { get; private set; }
+    public string Initial => Profile.Length > 0 ? Profile[..1].ToUpper() : "М";
+    public void ShowHistory() => SelectedItem = Items[1];
+    public void ShowGoals() => SelectedItem = Items[2];
 
     public MainWindowViewModel(IServiceProvider serviceProvider)
     {
@@ -41,17 +41,10 @@ public partial class MainWindowViewModel : ViewModelBase
         var homePage = _serviceProvider.GetRequiredService<HomePageViewModel>();
         _currentPage = homePage;
         CurrentUserId = homePage.CurrentUserId;
+        Profile = homePage.UserName ?? "Профиль";
         _selectedItem = Items[0];
     }
     
-    private static readonly Lazy<ObservableCollection<Bitmap>> LazyLogoCollection =
-        new(() =>
-        [
-            new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo_compact.png"))),
-            new Bitmap(AssetLoader.Open(new Uri("avares://Montera/Assets/logo_compact.png")))
-        ]);
-    private static ObservableCollection<Bitmap> LogoCollection => LazyLogoCollection.Value;
-
     partial void OnSelectedItemChanged(ListItemTemplate? value)
     {
         if (value is null)
@@ -69,7 +62,12 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             CurrentPage = (ViewModelBase)_serviceProvider.GetRequiredService(value.ModelType);
             if (CurrentPage is HomePageViewModel homePage)
+            {
                 CurrentUserId = homePage.CurrentUserId;
+                Profile = homePage.UserName ?? "Профиль";
+                OnPropertyChanged(nameof(Profile));
+                OnPropertyChanged(nameof(Initial));
+            }
         }
     }
     
@@ -85,7 +83,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private void TriggerPane()
     {
         IsPaneOpen = !IsPaneOpen;
-        Logo = IsPaneOpen ? LogoCollection[0] : LogoCollection[1];
+
     }
 
     public void OpenCategoriesCommand()
@@ -113,8 +111,10 @@ public partial class MainWindowViewModel : ViewModelBase
         if (AppSettingsManager.ResolveCurrentUser(_db)?.Id == CurrentUserId)
             return;
 
-        SelectedItem = null;
-        SelectedItem = Items[0];
+        if (SelectedItem == Items[0])
+            OnSelectedItemChanged(Items[0]);
+        else
+            SelectedItem = Items[0];
         mainWindow.ShowFirstUserDialog();
     }
 
@@ -144,10 +144,16 @@ public class ListItemTemplate
 
         Label = ResourceManager.GetString($"navigation{itemName}Text") ?? itemName;
 
-        ImageLink = new Bitmap(AssetLoader.Open(new Uri($"avares://Montera/Assets/{itemName.ToLower()}_icon.png")));
+        Icon = Avalonia.Media.Geometry.Parse(itemName switch
+        {
+            "Home" => "M2 2H9V9H2Z M14 2H21V9H14Z M2 14H9V21H2Z M14 14H21V21H14Z",
+            "History" => "M3 10A9 9 0 1 1 4 17 M2 5V11H8 M12 6V12L16 14",
+            "Goals" => "M21 12A9 9 0 1 1 12 3 M17 12A5 5 0 1 1 12 7 M12 12L21 3 M17 3V7H21",
+            _ => "M3 21H22 M5 17V10H8V17Z M12 17V3H15V17Z M19 17V7H22V17Z"
+        });
     }
     
     public string Label { get; set; }
-    public Bitmap ImageLink { get; set; }
+    public Avalonia.Media.Geometry Icon { get; set; }
     public Type ModelType { get; set; }
 }

@@ -1,5 +1,8 @@
 using System;
 using Avalonia;
+using Avalonia.Platform;
+using LiveChartsCore.SkiaSharpView;
+using SkiaSharp;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using System.Linq;
@@ -19,6 +22,8 @@ public class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+        LiveChartsSkiaSharp.DefaultSKTypeface = SKTypeface.FromStream(
+            AssetLoader.Open(new Uri("avares://Montera/Assets/Fonts/Inter-Regular.ttf")));
     }
 
     public override void OnFrameworkInitializationCompleted()

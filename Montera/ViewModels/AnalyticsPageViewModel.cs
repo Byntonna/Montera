@@ -23,10 +23,10 @@ namespace Montera.ViewModels
         private decimal _averageExpense;
         private decimal _projectedSavings;
         private string _projectedSavingsText;
-        private readonly SKColor _colorPaints = SKColor.Parse("#78FFFFFF");
-        private readonly SolidColorBrush _greenColor = new(Color.Parse("#98FB98"));
-        private readonly SolidColorBrush _blueColor = new(Color.Parse("#9EC6E8"));
-        private readonly SolidColorBrush _redColor = new(Color.Parse("#FF6B6B"));
+        private readonly SKColor _colorPaints = SKColor.Parse("#62796F");
+        private readonly SolidColorBrush _greenColor = new(Color.Parse("#11886C"));
+        private readonly SolidColorBrush _blueColor = new(Color.Parse("#4979A2"));
+        private readonly SolidColorBrush _redColor = new(Color.Parse("#D3573B"));
         private SolidColorBrush _adviceAndWarningsColor;
         // private List<string> _adviceAndWarnings = [];
         private List<AdviceItem> _adviceItems = [];
@@ -75,7 +75,7 @@ namespace Montera.ViewModels
         public SolidColorPaint LegendTextPaint { get; set; } = 
             new SolidColorPaint 
             { 
-                Color = SKColor.Parse("#E0E0E0")
+                Color = SKColor.Parse("#52665E")
             };
         
         private List<CategoryWarningItem> _categoryForecastWarnings = [];
@@ -401,14 +401,14 @@ namespace Montera.ViewModels
                 {
                     Values = incomeValues,
                     Name = "Доходы",
-                    Stroke = new SolidColorPaint(SKColor.Parse("#98FB98")),
+                    Stroke = new SolidColorPaint(SKColor.Parse("#11886C")),
                     GeometrySize = 6,
                 },
                 new LineSeries<double>
                 {
                     Values = expenseValues,
                     Name = "Расходы",
-                    Stroke = new SolidColorPaint(SKColor.Parse("#FF6B6B")),
+                    Stroke = new SolidColorPaint(SKColor.Parse("#D3573B")),
                     GeometrySize = 6,
                 }
             ];
@@ -418,13 +418,13 @@ namespace Montera.ViewModels
                 new Axis
                 {
                     Name = "Месяцы",
-                    NamePaint = new SolidColorPaint(SKColor.Parse("#E0E0E0")) { StrokeThickness = 2 },
+                    NamePaint = new SolidColorPaint(SKColor.Parse("#52665E")) { StrokeThickness = 2 },
         
                     Labels = labels,
                     LabelsRotation = 0,
-                    LabelsPaint = new SolidColorPaint(SKColor.Parse("#E0E0E0")),
+                    LabelsPaint = new SolidColorPaint(SKColor.Parse("#52665E")),
                     TextSize = 14,
-                    SeparatorsPaint = new SolidColorPaint(SKColor.Parse("#444444")) { StrokeThickness = 1 }
+                    SeparatorsPaint = new SolidColorPaint(SKColor.Parse("#E0EAE5")) { StrokeThickness = 1 }
                 }
             ];
             
@@ -433,12 +433,12 @@ namespace Montera.ViewModels
                 new Axis
                 {
                     Name = "Сумма",
-                    NamePaint = new SolidColorPaint(SKColor.Parse("#E0E0E0")) { StrokeThickness = 2 },
+                    NamePaint = new SolidColorPaint(SKColor.Parse("#52665E")) { StrokeThickness = 2 },
 
-                    LabelsPaint = new SolidColorPaint(SKColor.Parse("#E0E0E0")),
+                    LabelsPaint = new SolidColorPaint(SKColor.Parse("#52665E")),
                     TextSize = 14,
 
-                    SeparatorsPaint = new SolidColorPaint(SKColor.Parse("#444444")) { StrokeThickness = 1 }
+                    SeparatorsPaint = new SolidColorPaint(SKColor.Parse("#E0EAE5")) { StrokeThickness = 1 }
                 }
             ];
             
@@ -451,11 +451,11 @@ namespace Montera.ViewModels
                     GeometrySize = 8,
                     Stroke = new SolidColorPaint
                     {
-                        Color = SKColor.Parse("#FFB27D"),
+                        Color = SKColor.Parse("#179673"),
                         StrokeCap = SKStrokeCap.Round,
                         StrokeThickness = 6,
                     },
-                    GeometryStroke = new SolidColorPaint(SKColor.Parse("#FF4F76"))
+                    GeometryStroke = new SolidColorPaint(SKColor.Parse("#08775E"))
                     {
                         StrokeThickness = 6,
                     },
@@ -470,7 +470,7 @@ namespace Montera.ViewModels
                     Values = values,
                     Padding = 8,
                     MaxBarWidth = 70,
-                    Fill = new SolidColorPaint(SKColor.Parse("#9E80C7"))
+                    Fill = new SolidColorPaint(SKColor.Parse("#199B78"))
                 }
             ];
             
@@ -481,7 +481,7 @@ namespace Montera.ViewModels
                     Values = valuesExpense,
                     Padding = 8,
                     MaxBarWidth = 70,
-                    Fill = new SolidColorPaint(SKColor.Parse("#517DD8"))
+                    Fill = new SolidColorPaint(SKColor.Parse("#F18D70"))
                 }
             ];
 
@@ -525,7 +525,7 @@ namespace Montera.ViewModels
                     LabelsPaint = new SolidColorPaint(_colorPaints),
                     NamePaint = new SolidColorPaint(_colorPaints),
 
-                    SeparatorsPaint = new SolidColorPaint(_colorPaints) 
+                    SeparatorsPaint = new SolidColorPaint(SKColor.Parse("#DFE8E3"))
                     { 
                         StrokeThickness = 1
                     }
@@ -586,8 +586,8 @@ namespace Montera.ViewModels
                 var percentage = (difference / incomes) * 100;
                 
                 return percentage >= 0 
-                    ? new SolidColorBrush(Color.Parse("#77D671")) 
-                    : new SolidColorBrush(Color.Parse("#EC5656"));
+                    ? _greenColor
+                    : _redColor;
             }
         }
         

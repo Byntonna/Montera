@@ -6,51 +6,39 @@
         mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="600"
         x:Class="Montera.Views.UsersWindow"
         x:DataType="vm:UsersWindowViewModel"
-        TransparencyLevelHint="AcrylicBlur"
-        ExtendClientAreaToDecorationsHint="True"
-        Background="Transparent"
+        Background="#F4F7F6"
         Width="450"
         Height="600"
         WindowStartupLocation="CenterOwner"
-        Title="UsersWindow">
+        Title="Профили">
     <Panel>
         <StackPanel Margin="20" Spacing="15">
-            <ExperimentalAcrylicBorder IsHitTestVisible="False">
-                <ExperimentalAcrylicBorder.Material>
-                    <ExperimentalAcrylicMaterial
-                        BackgroundSource="Digger"
-                        TintColor="Black"
-                        TintOpacity="1"
-                        MaterialOpacity="0.8" />
-                </ExperimentalAcrylicBorder.Material>
-            </ExperimentalAcrylicBorder>
-            
+
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
                         Margin="0, 30, 0, 20" Spacing="10">
-                <Image Source="/Assets/users_window.png" RenderOptions.BitmapInterpolationMode="MediumQuality" Width="87" Height="87" Stretch="Uniform" />
-                <TextBlock Text="Выбор пользователя" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" FontFamily="{StaticResource PoppinsFont}"/>
+                <TextBlock Text="Профили" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" FontFamily="{StaticResource InterFont}"/>
             </StackPanel>
-            
-            <Border CornerRadius="25"
+
+            <Border CornerRadius="16"
                     Padding="20"
-                    Width="340"
-                    BorderBrush="#383838"
-                    Background="#303030"
+                    Width="380"
+                    BorderBrush="#DFE8E3"
+                    Background="White"
                     BorderThickness="1" >
                 <StackPanel Spacing="15">
-                    <ListBox ItemsSource="{Binding Users}"
+                    <ListBox MaxHeight="260" ItemsSource="{Binding Users}"
                              SelectedItem="{Binding SelectedUser}"
                              Background="Transparent">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border CornerRadius="10" Padding="20 10" Background="#222222"
-                                        BorderBrush="#262626" BorderThickness="1">
-                                    <TextBlock Text="{Binding Name}" FontSize="16"/>
+                                <Border CornerRadius="10" Padding="20 10" Background="White"
+                                        BorderBrush="#DFE8E3" BorderThickness="1">
+                                    <TextBlock Text="{Binding Name}" FontSize="14"/>
                                 </Border>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-                    
+
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock VerticalAlignment="Center" Text="Имя:"/>
                         <TextBox HorizontalAlignment="Left" Padding="8" BorderThickness="1" CornerRadius="6" Width="100" Text="{Binding NewUserName}" />
@@ -59,15 +47,15 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-                        <Button Command="{Binding AddUserCommand}" Theme="{StaticResource SquareSecondaryButtonStyle}">
-                            <Image Source="/Assets/user_add.png" Width="24" Height="24"/>
+                        <Button Command="{Binding AddUserCommand}" Theme="{StaticResource ProfileButton}">
+                            <TextBlock Text="Создать"/>
                         </Button>
-                        <Button Command="{Binding DeleteUserCommand}" Theme="{StaticResource SquareSecondaryButtonStyle}">
-                            <Image Source="/Assets/user_remove.png" Width="24" Height="24"/>
+                        <Button Command="{Binding DeleteUserCommand}" Theme="{StaticResource DeleteButtonStyle}">
+                            <TextBlock Text="Удалить"/>
                         </Button>
                         <Button Content="Выбрать"
-                                Foreground="Gainsboro"
-                                Theme="{StaticResource SquareSecondaryButtonStyle}"
+                                Foreground="White"
+                                Theme="{StaticResource ProfileButton}"
                                 Command="{Binding SelectUserCommand}"
                                 VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                 Width="120"/>

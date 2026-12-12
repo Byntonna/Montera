@@ -8,33 +8,21 @@
         x:DataType="vm:BalanceWindowViewModel"
         Width="400"
         Height="450"
-        TransparencyLevelHint="AcrylicBlur"
-        Background="Transparent"
+        Background="#F4F7F6"
         WindowStartupLocation="CenterOwner"
-        ExtendClientAreaToDecorationsHint="True"
-        Icon="/Assets/avalonia-logo.ico"
         Title="Управление балансом">
         <StackPanel Margin="25" Spacing="15" HorizontalAlignment="Center">
-    <ExperimentalAcrylicBorder IsHitTestVisible="False">
-        <ExperimentalAcrylicBorder.Material>
-            <ExperimentalAcrylicMaterial
-                BackgroundSource="Digger"
-                TintColor="Black"
-                TintOpacity="1"
-                MaterialOpacity="0.8" />
-        </ExperimentalAcrylicBorder.Material>
-    </ExperimentalAcrylicBorder>
 
     <TextBlock Text="Управление балансом"
                HorizontalAlignment="Center"
-               FontFamily="{StaticResource PoppinsFont}"
+               FontFamily="{StaticResource InterFont}"
                FontWeight="Bold"
                FontSize="24"
                Margin="0 20 0 10" />
 
-    <Border CornerRadius="20" Background="#4D000000" Padding="20" Width="320" BorderBrush="#383838" BorderThickness="1">
+    <Border CornerRadius="20" Background="White" Padding="20" Width="320" BorderBrush="#DFE8E3" BorderThickness="1">
         <StackPanel Spacing="12">
-            <TextBlock Text="Введите сумму:" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
+            <TextBlock Text="Введите сумму:" FontSize="14" FontWeight="SemiBold" Foreground="#375248" />
             <TextBox Text="{Binding AmountString, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                      HorizontalAlignment="Stretch"
                      Padding="8"
@@ -42,8 +30,8 @@
                      CornerRadius="6" />
 
             <StackPanel Orientation="Horizontal" Spacing="5">
-                <TextBlock Text="Комментарий:" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
-                <TextBlock Text="(Опционально)" FontSize="16" FontWeight="Light" Foreground="Gainsboro" Opacity="80"/>
+                <TextBlock Text="Комментарий:" FontSize="14" FontWeight="SemiBold" Foreground="#375248" />
+                <TextBlock Text="(Опционально)" FontSize="14" FontWeight="Light" Foreground="#375248" Opacity="80"/>
             </StackPanel>
             <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
                      HorizontalAlignment="Stretch"
@@ -52,14 +40,14 @@
                      CornerRadius="6" />
 
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,15,0,10">
-                <Button Theme="{StaticResource MainGradientButtonStyle}"
+                <Button Theme="{StaticResource PrimaryButton}"
                         Content="Добавить"
                         Command="{Binding AddCommand}"
                         Width="130"
                         Height="40"
                         CornerRadius="10" />
 
-                <Button Theme="{StaticResource SecondGradientButtonStyle}"
+                <Button Theme="{StaticResource SecondaryButton}"
                         Content="Вычесть"
                         Command="{Binding SubtractCommand}"
                         Width="130"

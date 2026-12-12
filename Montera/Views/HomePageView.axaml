@@ -7,327 +7,203 @@
              mc:Ignorable="d" d:DesignWidth="1010" d:DesignHeight="1000"
              x:DataType="vm:HomePageViewModel"
              x:Class="Montera.Views.HomePageView">
-  <ScrollViewer>
-  <StackPanel Margin="0">
-  <StackPanel Orientation="Horizontal" Margin="0,30,0,40">
-    <TextBlock Text="Добрый день, " FontFamily="{StaticResource PoppinsFont}" FontSize="32" FontWeight="Bold"/>
-    <TextBlock Text="{Binding UserName}" FontFamily="{StaticResource PoppinsFont}" FontSize="32" FontWeight="Bold" Foreground="#517DD8"/>
-    <TextBlock Text="!" FontFamily="{StaticResource PoppinsFont}" FontSize="32" FontWeight="Bold" Foreground="#517DD8"/>
-  </StackPanel>
-  
-  <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto"/>
-      <RowDefinition Height="Auto"/>
-    </Grid.RowDefinitions>
-
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="Auto"/>
-      <ColumnDefinition Width="*"/>
-    </Grid.ColumnDefinitions>
-
-
-    <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Left">
-      <TextBlock Text="Баланс: " FontSize="20" FontWeight="SemiBold"/>
-      <TextBlock Text="{Binding Balance, StringFormat='C'}"
-                 FontSize="36" FontWeight="Bold" Margin="0,20">
-        <TextBlock.Foreground>
-          <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-            <GradientStop Color="#FFAA97" Offset="0.0"/>
-            <GradientStop Color="#FFB27D" Offset="1.1"/>
-          </LinearGradientBrush>
-        </TextBlock.Foreground>
-      </TextBlock>
-      <Button Theme="{StaticResource SquareGradientButtonStyle}" Command="{Binding EditBalance}"
-              HorizontalAlignment="Left"
-              Margin="0 0 0 50">
-        <Image Source="/Assets/pencil_icon.png" Height="20"/>
-      </Button>
-      
-      <Border Background="#2A2A2A" Padding="20 15"
-              CornerRadius="25"
-              BorderThickness="1"
-              BorderBrush="#3F3F3F">
-        <StackPanel>
-      <TextBlock Text="Сумма расходов:"
-                 FontSize="20"
-                 FontWeight="SemiBold"/>
-      <TextBlock Text="{Binding TotalExpenses, StringFormat='C'}"
-                 FontSize="42"
-                 FontWeight="Bold"
-                 Foreground="#FF879E"
-                 Margin="0 15 0 0"/>
-        </StackPanel>
-      </Border>
-      
-      <Border Background="#2A2A2A" Padding="20 15"
-              CornerRadius="25"
-              Margin="0 30 0 0"
-              BorderThickness="1"
-              BorderBrush="#3F3F3F">
-        <StackPanel>
-        <TextBlock Text="Сумма доходов:"
-                   FontSize="20"
-                   FontWeight="SemiBold"/>
-        <TextBlock Text="{Binding TotalIncomes, StringFormat='C'}"
-                 FontSize="42"
-                 FontWeight="Bold"
-                 Foreground="#FFC9B6"
-                 Margin="0 15 0 0"/>
-        </StackPanel>
-      </Border>
-    </StackPanel>
-
-
-    <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Vertical">
-      <TextBlock Text="Запланированные расходы"
-                 FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-      
-
-      <Grid>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto"/>
-          <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-        
-        <TextBlock Grid.Row="0"
-                   Text="Нечего отображать"
-                   FontSize="24"
-                   FontWeight="SemiBold"
-                   Foreground="#757575"
-                   HorizontalAlignment="Center"
-                   Margin="0,50"
-                   IsVisible="{Binding IsVisibleNoExpenses}"/>
-        
-        <Border Grid.Row="0" Background="#2A2A2A" Padding="20 15"
-                CornerRadius="25"
-                BorderThickness="1"
-                BorderBrush="#3F3F3F"
-                MaxWidth="400"
-                MaxHeight="250"
-                Margin="0 20 0 0"
-                IsVisible="{Binding IsVisibleExpenses}">
-        <lvc:PieChart Series="{Binding Expenses}"
-                      MinHeight="230"
-                      MinWidth="400"
-                      LegendTextPaint="{Binding LegendTextPaint}"
-                      TooltipBackgroundPaint="{Binding TooltipBackgroundPaint}"
-                      TooltipTextPaint="{Binding TooltipTextPaint}"
-                      LegendPosition="Right"
-                      LegendTextSize="16"
-                      IsVisible="{Binding IsVisibleExpenses}"/>
-        </Border>
-      </Grid>
-
-      <Button Theme="{StaticResource SquareGradientButtonStyle}"
-              Command="{Binding AddExpense}"
-              HorizontalAlignment="Center"
-              VerticalAlignment="Top"
-              Margin="0,20">
-        <Image Source="/Assets/pencil_icon.png" Height="20"/>
-      </Button>
-    </StackPanel>
-
-    <!-- Доходы (правая колонка, нижний ряд) -->
-    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical">
-      <TextBlock Text="Запланированные доходы"
-                 FontSize="20"
-                 FontWeight="SemiBold"
-                 HorizontalAlignment="Center"
-                 Margin="0,0,0,10"/>
-      <Grid>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto"/>
-          <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0"
-                   Text="Нечего отображать"
-                   FontSize="24"
-                   FontWeight="SemiBold"
-                   Foreground="#757575"
-                   HorizontalAlignment="Center"
-                   Margin="0,50"
-                   IsVisible="{Binding IsVisibleNoIncomes}"/>
-        <Border Grid.Row="0" Background="#2A2A2A" Padding="20 15"
-                CornerRadius="25"
-                BorderThickness="1"
-                BorderBrush="#3F3F3F"
-                MaxWidth="400"
-                MaxHeight="250"
-                Margin="0 20 0 0"
-                IsVisible="{Binding IsVisibleIncomes}">
-        <lvc:PieChart Series="{Binding Incomes}"
-                      MinHeight="230"
-                      MinWidth="400"
-                      LegendTextPaint="{Binding LegendTextPaint}"
-                      TooltipBackgroundPaint="{Binding TooltipBackgroundPaint}"
-                      TooltipTextPaint="{Binding TooltipTextPaint}"
-                      LegendPosition="Right"
-                      LegendTextSize="16"
-                      IsVisible="{Binding IsVisibleIncomes}"/>
-        </Border>
-      </Grid>
-      <Button Theme="{StaticResource SquareGradientButtonStyle}"
-              Command="{Binding AddIncome}"
-              HorizontalAlignment="Center"
-              VerticalAlignment="Top"
-              Margin="0,20,0,0">
-        <Image Source="/Assets/pencil_icon.png" Height="20"/>
-      </Button>
-    </StackPanel>
-  </Grid>
-    
-    
-    <TextBlock Text="Ближайшие расходы"
-               FontSize="20"
-               FontWeight="SemiBold"
-               Margin="0 20"/>
-    
-    <ItemsControl ItemsSource="{Binding Deadlines}">
-      
-      <ItemsControl.ItemsPanel>
-        <ItemsPanelTemplate>
-          <WrapPanel Orientation="Horizontal" />
-        </ItemsPanelTemplate>
-      </ItemsControl.ItemsPanel>
-            
-      <ItemsControl.ItemTemplate>
-        <DataTemplate>
-          
-          <Button Padding="0"
-                  Background="Transparent"
-                  BorderBrush="Transparent"
-                  BorderThickness="0"
-                  CornerRadius="25"
-                  CommandParameter="{Binding}">
-            <Border CornerRadius="17" 
-                    Padding="16" 
-                    Background="#2A2A2A" 
-                    BorderThickness="1"
-                    BorderBrush="{Binding IsDeadlineExpired, Converter={StaticResource BorderExpenseExpiredToColorConverter}}"
-                    Margin="8">
-              <StackPanel Orientation="Horizontal" Spacing="16">
-                
-                <Border CornerRadius="999"
-                        Height="48" Width="48"
-                        Padding="12"
-                        Background="{Binding IsDeadlineExpired, Converter={StaticResource BackgroundExpenseExpiredToGradientConverter}}">
-                  <Image Source="/Assets/goal_icon.png" Width="24" Height="24"/>
-                </Border>
-                
-                <StackPanel Orientation="Vertical">
-                  <TextBlock Text="{Binding DeadlineName}"
-                             FontSize="16"
-                             Foreground="White"
-                             Margin="0 5"/>
-                  <TextBlock Text="{Binding DeadlineInfo}"
-                             FontWeight="SemiBold"
-                             FontSize="18"
-                             Foreground="{Binding IsDeadlineExpired, Converter={StaticResource BackgroundExpenseExpiredToGradientConverter}}"
-                             TextWrapping="Wrap"/>
-                  
-                  <StackPanel Orientation="Horizontal" Spacing="5">
-                    <TextBlock Text="{Binding DeadlineSum, StringFormat='C'}"
-                                                 FontWeight="Light"
-                                                 FontSize="14"
-                                                 Margin="0 5"
-                                                 Foreground="#c2c2c2"
-                                                 TextWrapping="Wrap"/>
-                    <TextBlock Text="{Binding IsDeadlineRefresh}"
-                               FontWeight="Regular"
-                               FontSize="14"
-                               Margin="0 5"
-                               Foreground="#c2c2c2"
-                               TextWrapping="Wrap"/>
-                  </StackPanel>
+    <UserControl.Styles>
+        <Style Selector="RadioButton">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="Tab" Padding="12 6" CornerRadius="8" Background="Transparent">
+                        <ContentPresenter Content="{TemplateBinding Content}" FontSize="13" Foreground="#526860"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton:checked /template/ Border#Tab">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BoxShadow" Value="0 1 4 0 #180A3828"/>
+        </Style>
+    </UserControl.Styles>
+    <ScrollViewer Margin="0 0 -22 0" Padding="0 0 22 0">
+        <StackPanel Spacing="20" Margin="0 24 0 20">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <StackPanel Spacing="3">
+                    <TextBlock Classes="heading" Text="Обзор"/>
+                    <TextBlock Classes="note" Text="{Binding Today}"/>
                 </StackPanel>
-              </StackPanel>
+                <Button Grid.Column="1" Theme="{StaticResource SecondaryButton}" Command="{Binding AddIncome}" Height="44" Margin="0 0 12 0">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <Path Data="M1 8H15M8 1V15" Stroke="#146B54" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"/>
+                        <TextBlock Text="Доход"/>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="2" Theme="{StaticResource PrimaryButton}" Command="{Binding AddExpense}" Height="44">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <Path Data="M1 8H15M8 1V15" Stroke="White" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"/>
+                        <TextBlock Text="Расход"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <Border CornerRadius="20" Height="210" RenderOptions.BitmapInterpolationMode="HighQuality">
+                <Border.Background>
+                    <ImageBrush Source="/Assets/Summit.png" Stretch="UniformToFill"/>
+                </Border.Background>
+                <Grid>
+                    <StackPanel Margin="30 24" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="Текущий баланс" Foreground="#E0F4EC" FontSize="16" VerticalAlignment="Center"/>
+                            <Button Command="{Binding EditBalance}" ToolTip.Tip="Изменить баланс" Padding="6" Background="#22FFFFFF" CornerRadius="13" BorderThickness="0">
+                                <Path Data="M1 10L10 1L13 4L4 13L1 13Z M8 3L11 6" Stroke="White" StrokeThickness="1.5" StrokeJoin="Round" Width="14" Height="14"/>
+                            </Button>
+                        </StackPanel>
+                        <Viewbox MaxWidth="440" Height="60" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                            <TextBlock Text="{Binding Balance, StringFormat='{}{0:#,0.##} ₽'}" FontSize="44" FontWeight="Bold" Foreground="White"/>
+                        </Viewbox>
+                        <StackPanel Orientation="Horizontal" Spacing="24" Margin="0 21 0 0">
+                            <StackPanel Orientation="Horizontal" Spacing="11">
+                                <Border Background="#295C50" Width="38" Height="38" CornerRadius="19">
+                                    <Path Data="M6 6L18 18M7 18H18V7" Width="24" Height="24" Stroke="#A0EDBE" StrokeThickness="2" StrokeLineCap="Round"/>
+                                </Border>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="Доходы" FontSize="13" Foreground="#CDE2DB"/>
+                                    <TextBlock Text="{Binding TotalIncomes, StringFormat='{}{0:#,0.##} ₽'}" Foreground="White" FontSize="19" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <Border Width="1" Margin="0 4" Background="#4AFFFFFF"/>
+                            <StackPanel Orientation="Horizontal" Spacing="11">
+                                <Border Background="#45584A" Width="38" Height="38" CornerRadius="19">
+                                    <Path Data="M6 18L18 6M7 6H18V17" Width="24" Height="24" Stroke="#FFBB94" StrokeThickness="2" StrokeLineCap="Round"/>
+                                </Border>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="Расходы" FontSize="13" Foreground="#CDE2DB"/>
+                                    <TextBlock Text="{Binding TotalExpenses, StringFormat='{}{0:#,0.##} ₽'}" Foreground="White" FontSize="19" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
             </Border>
-          </Button>
-        </DataTemplate>
-      </ItemsControl.ItemTemplate>
-    </ItemsControl>
-    <TextBlock Text="Дедлайнов нет"
-               HorizontalAlignment="Center"
-               Margin="0 30"
-               FontSize="24"
-               FontWeight="SemiBold"
-               Foreground="#757575"
-               IsVisible="{Binding IsVisibleNoDeadlines}"/>
-    
-    <Separator Background="#3f3f3f" 
-               Height="1" 
-               HorizontalAlignment="Stretch" 
-               Margin="0,20" />
-    
-    <TextBlock Text="Ближайшие доходы"
-               FontSize="20"
-               FontWeight="SemiBold"
-               Margin="0 20"/>
-    
-    <ItemsControl ItemsSource="{Binding IncomeDeadlines}">
-      
-      <ItemsControl.ItemsPanel>
-        <ItemsPanelTemplate>
-          <WrapPanel Orientation="Horizontal" />
-        </ItemsPanelTemplate>
-      </ItemsControl.ItemsPanel>
-            
-      <ItemsControl.ItemTemplate>
-        <DataTemplate>
-          
-          <Button Padding="0"
-                  Background="Transparent"
-                  BorderBrush="Transparent"
-                  BorderThickness="0"
-                  CornerRadius="25"
-                  CommandParameter="{Binding}">
-            <Border CornerRadius="17" 
-                    Padding="16" 
-                    Background="#2A2A2A" 
-                    BorderThickness="1"
-                    BorderBrush="{Binding IsDeadlineExpired, Converter={StaticResource BorderExpenseExpiredToColorConverter}}"
-                    Margin="8">
-              <StackPanel Orientation="Horizontal" Spacing="16">
-                
-                <Border CornerRadius="999"
-                        Height="48" Width="48"
-                        Padding="12"
-                        Background="{Binding IsDeadlineExpired, Converter={StaticResource BackgroundExpenseExpiredToGradientConverter}}">
-                  <Image Source="/Assets/goal_icon.png" Width="24" Height="24"/>
+            <Grid ColumnDefinitions="57*,20,43*" RowDefinitions="292,20,Auto">
+                <Border Classes="card">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Classes="title" Text="По категориям"/>
+                            <Border Grid.Column="1" Background="#EFF4F2" Padding="3" CornerRadius="10">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Content="Расходы" IsChecked="{Binding !ShowIncome, Mode=TwoWay}"/>
+                                    <RadioButton Content="Доходы" IsChecked="{Binding ShowIncome, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <Grid Grid.Row="1" ColumnDefinitions="42*,18,58*" Margin="0 15 0 0">
+                            <Viewbox Stretch="Uniform">
+                                <Grid Width="210" Height="200">
+                                    <Ellipse Stroke="#EFF4F1" StrokeThickness="22" Width="150" Height="150" IsVisible="{Binding !Groups.Count}"/>
+                                    <lvc:PieChart Series="{Binding Series}" IsVisible="{Binding !!Groups.Count}"/>
+                                    <StackPanel VerticalAlignment="Center" IsHitTestVisible="False" Spacing="4">
+                                        <TextBlock Classes="note" Text="Всего" HorizontalAlignment="Center"/>
+                                        <Viewbox MaxWidth="103" Height="24" StretchDirection="DownOnly">
+                                            <TextBlock Text="{Binding Total, StringFormat='{}{0:#,0.##} ₽'}" FontWeight="Bold" FontSize="18"/>
+                                        </Viewbox>
+                                    </StackPanel>
+                                </Grid>
+                            </Viewbox>
+                            <TextBlock Grid.Column="2" Text="Добавьте первую запись, чтобы увидеть разбивку по категориям" TextWrapping="Wrap" Classes="note" VerticalAlignment="Center" IsVisible="{Binding !Groups.Count}"/>
+                            <ScrollViewer Grid.Column="2" VerticalAlignment="Center">
+                                <ItemsControl ItemsSource="{Binding Groups}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid ColumnDefinitions="20,*,Auto" Height="38" ToolTip.Tip="{Binding Details}" Margin="0 0 6 0">
+                                                <Ellipse Width="10" Height="10" Fill="{Binding Color}" HorizontalAlignment="Left"/>
+                                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Grid.Column="2" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Amount, StringFormat='{}{0:#,0.##} ₽'}"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </Grid>
                 </Border>
-                
-                <StackPanel Orientation="Vertical">
-                  <TextBlock Text="{Binding DeadlineName}"
-                             FontSize="16"
-                             Foreground="White"
-                             Margin="0 5"/>
-                  <TextBlock Text="{Binding DeadlineInfo}"
-                             FontWeight="SemiBold"
-                             FontSize="18"
-                             Foreground="{Binding IsDeadlineExpired, Converter={StaticResource BackgroundExpenseExpiredToGradientConverter}}"
-                             TextWrapping="Wrap"/>
-                  <TextBlock Text="{Binding DeadlineSum, StringFormat='C'}"
-                             FontWeight="Light"
-                             FontSize="14"
-                             Margin="0 5"
-                             Foreground="#c2c2c2"
-                             TextWrapping="Wrap"/>
-                </StackPanel>
-              </StackPanel>
-            </Border>
-          </Button>
-        </DataTemplate>
-      </ItemsControl.ItemTemplate>
-    </ItemsControl>
-    <TextBlock Text="Нет ближайших доходов"
-               HorizontalAlignment="Center"
-               Margin="0 30"
-               FontSize="24"
-               FontWeight="SemiBold"
-               Foreground="#757575"
-               IsVisible="{Binding IsVisibleNoIncomeDeadlines}"/>
-  </StackPanel>
-    
-  </ScrollViewer>
+                <Border Classes="card" Grid.Column="2">
+                    <Grid RowDefinitions="34,*">
+                        <TextBlock Classes="title" Text="Ближайшие события"/>
+                        <Path HorizontalAlignment="Right" VerticalAlignment="Center" Data="M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7" Width="24" Height="24" Stroke="#678179" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round"/>
+                        <TextBlock Grid.Row="1" Text="Здесь появятся доходы и расходы с указанной датой" Classes="note" VerticalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding !Schedule.Count}"/>
+                        <ScrollViewer Grid.Row="1" Margin="0 11 0 0">
+                            <ItemsControl ItemsSource="{Binding Schedule}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Height="66" ColumnDefinitions="48,*,Auto" ToolTip.Tip="{Binding Details}" Margin="0 0 5 0">
+                                            <Border Height="50" CornerRadius="12" Background="{Binding Tint}">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Day}" FontWeight="SemiBold" FontSize="17" HorizontalAlignment="Center"/>
+                                                    <TextBlock Classes="note" Text="{Binding Month}" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="13 0" VerticalAlignment="Center" Spacing="4">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Caption}" Classes="note" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding Sum}" Foreground="{Binding Ink}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="15"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+                <Border Classes="card" Grid.Row="2">
+                    <StackPanel Spacing="10">
+                        <Grid>
+                            <TextBlock Classes="title" Text="Последние операции"/>
+                            <Button Classes="flat" Content="Все операции  →" HorizontalAlignment="Right" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ShowHistory}"/>
+                        </Grid>
+                        <TextBlock Text="Операций пока нет" Classes="note" IsVisible="{Binding !Recent.Count}"/>
+                        <ItemsControl ItemsSource="{Binding Recent}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto,Auto" Height="50">
+                                        <Border HorizontalAlignment="Left" Height="36" Width="36" CornerRadius="18" Background="{Binding Tint}">
+                                            <Path Width="24" Height="24" Stroke="{Binding Ink}" StrokeLineCap="Round" StrokeThickness="1.8" Data="{Binding Arrow}"/>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center" Spacing="3" Margin="48 0 0 0">
+                                            <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Description}" Classes="note" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Date, StringFormat='{}{0:dd MMM}'}" Classes="note" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" MinWidth="100" TextAlignment="Right" Foreground="{Binding Ink}" Text="{Binding Sum}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Border Classes="card" Grid.Row="2" Grid.Column="2">
+                    <StackPanel Spacing="12">
+                        <Grid>
+                            <TextBlock Classes="title" Text="Мои цели"/>
+                            <Button Classes="flat" Content="Все цели  →" HorizontalAlignment="Right" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ShowGoals}"/>
+                        </Grid>
+                        <TextBlock Text="Создайте цель и следите за накоплениями" TextWrapping="Wrap" Classes="note" IsVisible="{Binding !Goals.Count}"/>
+                        <ItemsControl ItemsSource="{Binding Goals}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Spacing="8" Margin="0 5 0 17">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Achieved, StringFormat='{}{0:P0}'}" Foreground="#08775E" FontWeight="SemiBold"/>
+                                        </Grid>
+                                        <ProgressBar Height="7" CornerRadius="4" Foreground="#199B78" Background="#EAF1EE" Maximum="1" Value="{Binding Achieved, Mode=OneWay}"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Classes="note" Text="{Binding Balance, StringFormat='{}{0:#,0.##} ₽'}"/>
+                                            <TextBlock Classes="note" Text="{Binding Amount, StringFormat=' из {0:#,0.##} ₽'}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

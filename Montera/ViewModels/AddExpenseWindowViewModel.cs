@@ -16,15 +16,14 @@ public class AddExpenseWindowViewModel : ViewModelBase
     private Window? _window;
     
     private readonly LiteDbData _db;
-    private readonly Action _updateChart;
-    private readonly Action _updateExpense;
+    private readonly Action _refresh;
     
     private string _expenseName = string.Empty;
     private decimal _expenseAmount;
     private string _errorMessage = string.Empty;
     private DataModel.Category? _selectedCategory;
     private DataModel.Expense? _selectedExpense;
-    private DateTimeOffset? _selectedDeadline;
+    private DateTime? _selectedDeadline;
     private bool _isRegular;
     private ObjectId? _currentUserId;
     private string _expenseAmountString = string.Empty;
@@ -92,7 +91,7 @@ public class AddExpenseWindowViewModel : ViewModelBase
     }
 
     
-    public DateTimeOffset? SelectedDeadline
+    public DateTime? SelectedDeadline
     {
         get => _selectedDeadline;
         set
@@ -159,11 +158,10 @@ public class AddExpenseWindowViewModel : ViewModelBase
     }
     public ObservableCollection<DataModel.Category> Categories { get; set; }
     
-    public AddExpenseWindowViewModel(LiteDbData db, Action updateChart, Action updateExpense, ObjectId? currentUserId)
+    public AddExpenseWindowViewModel(LiteDbData db, Action refresh, ObjectId? currentUserId)
     {
         _db = db;
-        _updateChart = updateChart;
-        _updateExpense = updateExpense;
+        _refresh = refresh;
         _currentUserId = currentUserId;
         Categories = new ObservableCollection<DataModel.Category>(
             _db.GetAllCategories().Where(c => c.UserId == (_currentUserId ?? ObjectId.Empty))
@@ -227,8 +225,7 @@ public class AddExpenseWindowViewModel : ViewModelBase
             Description = "Добавлен расход"
         });
 
-        _updateChart.Invoke();
-        _updateExpense.Invoke();
+        _refresh.Invoke();
         _window?.Close();
     }
     
@@ -246,8 +243,7 @@ public class AddExpenseWindowViewModel : ViewModelBase
                 Description = "Удален расход"
             });
             
-            _updateChart.Invoke();
-            _updateExpense.Invoke();
+            _refresh.Invoke();
             _window?.Close();
         }
         else if (SelectedCategory != null) DeleteErrorMessage = "Расход не выбран";
