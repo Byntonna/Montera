@@ -64,16 +64,11 @@ public class AddExpenseWindowViewModel : ViewModelBase
         }
     }
     
-    public bool CanDelete
-    {
-        get
-        {
-            if (SelectedCategory == null || SelectedExpense == null)
-                return false;
-
-            return true;
-        }
-    }
+    public bool CanDelete => _currentUserId is not null &&
+                             SelectedCategory is not null &&
+                             SelectedExpense is not null &&
+                             SelectedExpense.UserId == _currentUserId &&
+                             SelectedExpense.Category == SelectedCategory.Name;
     
     public enum ResetFrequencyType
     {
@@ -114,10 +109,9 @@ public class AddExpenseWindowViewModel : ViewModelBase
         get => _selectedCategory;
         set
         {
-            if (SetProperty(ref _selectedCategory, value))
-            {
-                OnPropertyChanged(nameof(CanSave));
-            }
+            if (!SetProperty(ref _selectedCategory, value)) return;
+            SelectedExpense = null;
+            OnPropertyChanged(nameof(CanSave));
             FilterExpensesByCategory();
         }
     }
@@ -240,9 +234,9 @@ public class AddExpenseWindowViewModel : ViewModelBase
     
     public void DeleteOnClick()
     {
-        if (SelectedExpense != null)
+        if (CanDelete)
         {
-            _db.DeleteExpense(SelectedExpense.Id);
+            _db.DeleteExpense(SelectedExpense!.Id);
             _db.InsertTransaction(new DataModel.Transaction
             {
                 UserId = _currentUserId ?? ObjectId.Empty,
@@ -256,7 +250,7 @@ public class AddExpenseWindowViewModel : ViewModelBase
             _updateExpense.Invoke();
             _window?.Close();
         }
-        else if (SelectedCategory != null && SelectedExpense == null) DeleteErrorMessage = "Расход не выбран";
+        else if (SelectedCategory != null) DeleteErrorMessage = "Расход не выбран";
         else DeleteErrorMessage = "Категория не выбрана";
     }
 
@@ -265,7 +259,7 @@ public class AddExpenseWindowViewModel : ViewModelBase
         FilteredExpenses.Clear();
 
         if (SelectedCategory == null) return;
-        var expenses = _db.GetAllExpenses().Where(exp => exp.Category == SelectedCategory.Name).ToList();
+        var expenses = _db.GetAllExpenses().Where(entry => entry.UserId == _currentUserId && entry.Category == SelectedCategory.Name).ToList();
 
         foreach (var expense in expenses)
         {

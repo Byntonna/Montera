@@ -38,14 +38,10 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         _serviceProvider = serviceProvider;
         _db = _serviceProvider.GetRequiredService<LiteDbData>();
-        _currentPage = _serviceProvider.GetRequiredService<HomePageViewModel>();
-
-        SelectedItem = Items.FirstOrDefault(item => item.ModelType == typeof(HomePageViewModel));
-
-        if (CurrentPage is HomePageViewModel homePageVm)
-        {
-            CurrentUserId = homePageVm.CurrentUserId;
-        }
+        var homePage = _serviceProvider.GetRequiredService<HomePageViewModel>();
+        _currentPage = homePage;
+        CurrentUserId = homePage.CurrentUserId;
+        _selectedItem = Items[0];
     }
     
     private static readonly Lazy<ObservableCollection<Bitmap>> LazyLogoCollection =
@@ -72,6 +68,8 @@ public partial class MainWindowViewModel : ViewModelBase
         else
         {
             CurrentPage = (ViewModelBase)_serviceProvider.GetRequiredService(value.ModelType);
+            if (CurrentPage is HomePageViewModel homePage)
+                CurrentUserId = homePage.CurrentUserId;
         }
     }
     
@@ -92,6 +90,8 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public void OpenCategoriesCommand()
     {
+        if (CurrentUserId is null) return;
+
         var categoryWindow = new CategoriesWindow(_db, CurrentUserId);
         
         categoryWindow.ShowDialog(
@@ -101,16 +101,21 @@ public partial class MainWindowViewModel : ViewModelBase
         );
     }
 
-    public void OpenUsersWindowCommand()
+    public async void OpenUsersWindowCommand()
     {
-        // var openUsersWindowViewModel = new UsersWindowViewModel(_db);
-        var usersWindow = new UsersWindow(_db);
-        usersWindow.ShowDialog(
-            (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop
-                ? desktop.MainWindow
-                : null)!
-        );
+        if (Avalonia.Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop
+            || desktop.MainWindow is not MainWindow mainWindow)
+            return;
 
+        var usersWindow = new UsersWindow(_db);
+        await usersWindow.ShowDialog(mainWindow);
+
+        if (AppSettingsManager.ResolveCurrentUser(_db)?.Id == CurrentUserId)
+            return;
+
+        SelectedItem = null;
+        SelectedItem = Items[0];
+        mainWindow.ShowFirstUserDialog();
     }
 
     public void ReloadCommand()

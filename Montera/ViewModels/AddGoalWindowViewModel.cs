@@ -48,7 +48,7 @@ public class AddGoalWindowViewModel(LiteDbData db, Action updateChart, ObjectId?
             return;
         }
         
-        if (!decimal.TryParse(goalAmount, out var amount))
+        if (!decimal.TryParse(goalAmount, out var amount) || amount <= 0)
         {
             ErrorMessage = true;
             return;

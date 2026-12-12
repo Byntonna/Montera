@@ -43,25 +43,26 @@
                      CornerRadius="6" />
 
             <TextBlock Text="Сумма" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
-            <TextBox Text="{Binding Balance, UpdateSourceTrigger=PropertyChanged}" 
+            <TextBox Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}"
                      MinWidth="250" 
                      HorizontalAlignment="Center" 
                      Padding="8" 
                      BorderThickness="1" 
-                     CornerRadius="6" 
-                     KeyDown="OnKeyDownOnlyNumbers" />
+                     CornerRadius="6" />
 
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="10 15 10 10">
                 <Button Theme="{StaticResource SecondGradientButtonStyle}"
                         Content="Добавить" 
                         Command="{Binding SumUpChanges}"
+                        IsEnabled="{Binding CanAdd}"
                         Width="120" 
                         Height="40" 
                         CornerRadius="10" />
 
                 <Button Theme="{StaticResource SecondGradientButtonStyle}"
                         Content="Вычесть" 
-                        Command="{Binding SubtractChanges}" 
+                        Command="{Binding SubtractChanges}"
+                        IsEnabled="{Binding CanSubtract}"
                         Width="120" 
                         Height="40" 
                         CornerRadius="10" />

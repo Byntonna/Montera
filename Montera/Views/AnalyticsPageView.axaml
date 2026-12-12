@@ -91,8 +91,8 @@
                        Foreground="#9E80C7"/>
             <avalonia:CartesianChart Series="{Binding BalanceSeries}"
                                      Width="400" Height="200"
-                                     XAxes="{Binding XAxes}"
-                                     YAxes="{Binding XAxesBalance}"
+                                     XAxes="{Binding XAxesBalance}"
+                                     YAxes="{Binding YAxesSummary}"
                                      
                                      HorizontalAlignment="Left"/>
             <StackPanel Orientation="Horizontal">
@@ -103,7 +103,7 @@
                                 Foreground="#9E80C7"/>
                     <avalonia:CartesianChart Series="{Binding IncomeSeries}"
                                              XAxes="{Binding XAxes}"
-                                             YAxes="{Binding XAxesBalance}"
+                                             YAxes="{Binding YAxesSummary}"
                                              Width="400" Height="250"
                                              HorizontalAlignment="Left"/>
                 </StackPanel>
@@ -115,7 +115,7 @@
                                Foreground="#9E80C7"/>
                     <avalonia:CartesianChart Series="{Binding ExpenseSeries}"
                                              XAxes="{Binding XAxesExpenses}"
-                                             YAxes="{Binding XAxesBalance}"
+                                             YAxes="{Binding YAxesSummary}"
                                              Width="400" Height="250"
                                              HorizontalAlignment="Left"/>
                 </StackPanel>

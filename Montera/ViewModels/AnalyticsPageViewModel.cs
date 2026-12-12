@@ -69,6 +69,7 @@ namespace Montera.ViewModels
         public Axis[] XAxes { get; set; }
         public Axis[] XAxesExpenses { get; set; }
         public Axis[] XAxesBalance { get; set; }
+        public Axis[] YAxesSummary { get; set; }
         public Axis[] XAxesForecast { get; set; }
         
         public SolidColorPaint LegendTextPaint { get; set; } = 
@@ -169,61 +170,45 @@ namespace Montera.ViewModels
             }
         }
         
-        private void LoadCurrentUserId()
-        {
-            var settings = AppSettingsManager.LoadSettings();
-            ObjectId? userId = null;
-            try
-            {
-                userId = new ObjectId(settings.SelectedUserId);
-            }
-            catch
-            {
-                // ignored
-            }
-
-            CurrentUserId = userId ?? _db.GetAllUsers().FirstOrDefault()?.Id; 
-        }
-        
         public AnalyticsPageViewModel(LiteDbData db)
         {
             _db = db;
-            LoadCurrentUserId();
-            var currentBalance = _db.GetCurrentBalance(CurrentUserId);
+            var currentUser = AppSettingsManager.ResolveCurrentUser(db);
+            CurrentUserId = currentUser?.Id;
+            var currentBalance = currentUser?.Balance ?? 0;
             var totalIncomes = _db.GetAllIncomes()
-                .Where(i => i.UserId == CurrentUserId)
+                .Where(i => CurrentUserId is not null && i.UserId == CurrentUserId)
                 .ToList();
             var totalExpenses = _db.GetAllExpenses()
                 .Where(e => e.UserId == CurrentUserId)
                 .ToList();
             var goals = _db.GetAllGoals()
-                .Where(g => g.UserId == CurrentUserId)
+                .Where(g => CurrentUserId is not null && g.UserId == CurrentUserId)
                 .ToList();
-            var pastMonths = 6;
-            int forecastMonths = 3;
-            var currentDate = DateTime.Today;
-            
-            var monthlyIncomes = _db.GetAllIncomes()
-                .Where(i => i.Deadline != null && i.Deadline.Value >= currentDate.AddMonths(-pastMonths) && i.UserId == CurrentUserId)
-                .GroupBy(i => new DateTime(i.Deadline!.Value.Year, i.Deadline.Value.Month, 1))
-                .Select(g => new { Month = g.Key, Amount = g.Sum(i => i.Amount) })
-                .OrderBy(g => g.Month)
-                .ToList();
+            const int historyMonths = 6;
+            const int forecastMonths = 3;
+            var today = DateTime.Today;
+            var currentMonth = new DateTime(today.Year, today.Month, 1);
+            var firstMonth = currentMonth.AddMonths(1 - historyMonths);
+            var forecastStart = currentMonth.AddMonths(1);
+            var months = Enumerable.Range(0, historyMonths + forecastMonths)
+                .Select(firstMonth.AddMonths)
+                .ToArray();
 
+            var monthlyIncomes = totalIncomes
+                .Where(i => i.Deadline.HasValue)
+                .GroupBy(i => MonthOf(i.Deadline!.Value))
+                .ToDictionary(g => g.Key, g => g.Sum(i => i.Amount));
+            var monthlyExpenses = totalExpenses
+                .Where(e => e.Deadline.HasValue)
+                .GroupBy(e => MonthOf(e.Deadline!.Value))
+                .ToDictionary(g => g.Key, g => g.Sum(e => e.Amount));
 
-            var monthlyExpenses = _db.GetAllExpenses()
-                .Where(e => e.Deadline != null
-                            && e.Deadline.Value >= currentDate.AddMonths(-pastMonths) && e.UserId == CurrentUserId)
-                .GroupBy(e => new DateTime(e.Deadline!.Value.Year, e.Deadline.Value.Month, 1))
-                .Select(g => new { Month = g.Key, Amount = g.Sum(e => e.Amount) })
-                .OrderBy(g => g.Month)
-                .ToList();
-
-            var monthlyExpensesByCat = _db.GetAllExpenses()
-                .Where(e => e.Deadline != null && e.Deadline.Value >= currentDate.AddMonths(-pastMonths) && e.UserId == CurrentUserId)
+            var monthlyExpensesByCat = totalExpenses
+                .Where(e => e.Deadline is { } deadline && deadline.Date >= firstMonth && deadline.Date < forecastStart)
                 .GroupBy(e => new
                 {
-                    e.Category, Month = new DateTime(e.Deadline!.Value.Year, e.Deadline.Value.Month, 1)
+                    e.Category, Month = MonthOf(e.Deadline!.Value)
                 })
                 .Select(g => new 
                 {
@@ -266,61 +251,32 @@ namespace Montera.ViewModels
                 }
             }
             
-            double ForecastNextValue(List<double> values, int window = 3)
-            {
-                if (values.Count == 0) 
-                    return 0;
+            var incomeValues = BuildForecast(months, monthlyIncomes, forecastStart);
+            var expenseValues = BuildForecast(months, monthlyExpenses, forecastStart);
 
-                var skipIndex = Math.Max(0, values.Count - window);
-                var subList = values.Skip(skipIndex).ToList();
-    
-                if (subList.Count == 0)
-                    return 0;
-
-                return subList.Average();
-            }
-
-            var incomeValues = monthlyIncomes.Select(x => (double)x.Amount).ToList();
-            var expenseValues = monthlyExpenses.Select(x => (double)x.Amount).ToList();
-
-            for (int i = 1; i <= forecastMonths; i++)
-            {
-                var forecastIncome = Math.Floor(ForecastNextValue(incomeValues));
-                var forecastExpense = Math.Floor(ForecastNextValue(expenseValues));
-
-                incomeValues.Add(forecastIncome);
-                expenseValues.Add(forecastExpense);
-            }
-
-            double runningBalance = 0;
-            var transactions = _db.GetAllTransactions()
-                .Where(t => t.UserId == CurrentUserId)
-                .OrderBy(t => t.Date) 
+            var balanceChanges = _db.GetAllTransactions()
+                .Where(t => t.UserId == CurrentUserId && t.Type == "Баланс")
+                .OrderBy(t => t.Date)
                 .ToList();
-            var groupedIncomes = db.GetAllIncomes()
-                .Where(i => i.UserId == CurrentUserId)
+            var groupedIncomes = totalIncomes
                 .GroupBy(income => income.Category)
                 .Select(g => new { Category = g.Key, Amount = g.Sum(x => x.Amount) })
                 .OrderBy(x => x.Category)
                 .ToList();
-            var groupedExpenses = db.GetAllExpenses()
-                .Where(i => i.UserId == CurrentUserId)
+            var groupedExpenses = totalExpenses
                 .GroupBy(income => income.Category)
                 .Select(g => new { Category = g.Key, Amount = g.Sum(x => x.Amount) })
                 .OrderBy(x => x.Category)
                 .ToList();
             
-            var balancePoints = new List<double>();
-
-            foreach (var transaction in transactions.OrderBy(t => t.Date))
+            var runningBalance = currentBalance - balanceChanges.Sum(change => change.Amount);
+            var balancePoints = new List<double> { (double)runningBalance };
+            foreach (var change in balanceChanges)
             {
-                if (transaction.Type == "Баланс")
-                {
-                    runningBalance += (double)transaction.Amount;
-                    balancePoints.Add(runningBalance);
-                }
+                runningBalance += change.Amount;
+                balancePoints.Add((double)runningBalance);
             }
-            
+
             var categories = groupedIncomes.Select(x => x.Category).ToArray();
             var categoriesExpense = groupedExpenses.Select(x => x.Category).ToArray();
             var values = groupedIncomes.Select(x => (double)x.Amount).ToArray();
@@ -352,13 +308,8 @@ namespace Montera.ViewModels
             ProjectedSavingsText = expenseSum > incomeSum ? "Прогнозируемый убыток" : "Прогнозируемая экономия";
             ProjectedSavings = AverageIncome - AverageExpense;
             
-            var allMonths = monthlyIncomes.Select(x => x.Month)
-                .Concat(Enumerable.Range(1, forecastMonths).Select(i => currentDate.AddMonths(i)))
-                .OrderBy(d => d)
-                .ToArray();
+            var labels = months.Select(month => month.ToString("MMM yyyy")).ToArray();
 
-            var labels = allMonths.Select(date => date.ToString("MMM yyyy")).ToArray();
-            
             foreach (var goal in goals)
             {
                 decimal remain = goal.Amount - goal.Balance;
@@ -560,9 +511,20 @@ namespace Montera.ViewModels
             [
                 new Axis
                 {
+                    Labels = new[] { "Старт" }.Concat(balanceChanges.Select(change => change.Date.ToString("dd.MM.yy"))).ToArray(),
+                    MinStep = 1,
+                    ForceStepToMin = true,
+                    LabelsPaint = new SolidColorPaint(_colorPaints)
+                }
+            ];
+
+            YAxesSummary =
+            [
+                new Axis
+                {
                     LabelsPaint = new SolidColorPaint(_colorPaints),
                     NamePaint = new SolidColorPaint(_colorPaints),
-                    
+
                     SeparatorsPaint = new SolidColorPaint(_colorPaints) 
                     { 
                         StrokeThickness = 1
@@ -572,11 +534,30 @@ namespace Montera.ViewModels
             
         }
 
+        private static DateTime MonthOf(DateTimeOffset date) => new(date.Year, date.Month, 1);
+
+        private static double[] BuildForecast(
+            IEnumerable<DateTime> months, IReadOnlyDictionary<DateTime, decimal> totals, DateTime forecastStart)
+        {
+            var amounts = new List<decimal>();
+            foreach (var month in months)
+            {
+                if (totals.TryGetValue(month, out var plannedAmount))
+                    amounts.Add(plannedAmount);
+                else if (month < forecastStart)
+                    amounts.Add(0);
+                else
+                    amounts.Add(Math.Round(amounts.TakeLast(3).Average(), 2));
+            }
+
+            return amounts.Select(amount => (double)amount).ToArray();
+        }
+
         public string SavingsPercentageText
         {
             get
             {
-                var incomes = _db.GetAllIncomes().Where(i => i.UserId == CurrentUserId).Sum(i => i.Amount) + _db.GetCurrentBalance(CurrentUserId);
+                var incomes = _db.GetAllIncomes().Where(i => CurrentUserId is not null && i.UserId == CurrentUserId).Sum(i => i.Amount) + CurrentBalance;
                 var expenses = _db.GetAllExpenses().Where(i => i.UserId == CurrentUserId).Sum(i => i.Amount);
                 
                 if (incomes == 0) return "0";
@@ -592,7 +573,7 @@ namespace Montera.ViewModels
         {
             get
             {
-                var incomes = _db.GetAllIncomes().Where(i => i.UserId == CurrentUserId).Sum(i => i.Amount) + _db.GetCurrentBalance(CurrentUserId);
+                var incomes = _db.GetAllIncomes().Where(i => CurrentUserId is not null && i.UserId == CurrentUserId).Sum(i => i.Amount) + CurrentBalance;
                 var expenses = _db.GetAllExpenses().Where(i => i.UserId == CurrentUserId).Sum(i => i.Amount);
                 
                 if (incomes == 0)
