@@ -41,7 +41,25 @@
                     </DataGrid.Columns>
                     </DataGrid>
                 </Border>
-            <Button Theme="{StaticResource DeleteButtonStyle}" Command="{Binding ClearHistory}" Content="Очистить историю" HorizontalAlignment="Left" Margin="0 30 0 0"/>
+            <StackPanel Orientation="Horizontal" Margin="0 30 0 0" Spacing="10">
+                <Button Theme="{StaticResource DeleteButtonStyle}" Command="{Binding ClearHistory}" Content="Очистить историю" HorizontalAlignment="Left"/>
+                <Button Theme="{StaticResource SecondGradientButtonStyle}"
+                        Command="{Binding ExportHistory}"
+                        HorizontalAlignment="Left">
+
+                    <!-- Содержимое кнопки -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <!-- Картинка слева -->
+                        <Image Source="/Assets/icon_export.png"
+                               Width="20" Height="20"/>
+
+                        <!-- Текст -->
+                        <TextBlock Text="Экспорт в .csv"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            
             <TextBlock Text="❗При очистке истории, графики во вкладке&#10;аналитики будут сброшены!"
                        Margin="0 15"
                        FontSize="14"

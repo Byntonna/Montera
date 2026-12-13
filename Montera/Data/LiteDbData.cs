@@ -272,11 +272,25 @@ public class LiteDbData
         expenses.Delete(id);
     }
     
+    public void UpdateExpense(DataModel.Expense expense)
+    {
+        using var db = new LiteDatabase(_databasePath);
+        var expenses = db.GetCollection<DataModel.Expense>("expenses");
+        expenses.Update(expense);
+    }
+    
     public void InsertIncome(DataModel.Income income)
     {
         using var db = new LiteDatabase(_databasePath);
-        var expenses = db.GetCollection<DataModel.Income>("incomes");
-        expenses.Insert(income);
+        var incomes = db.GetCollection<DataModel.Income>("incomes");
+        incomes.Insert(income);
+    }
+    
+    public void UpdateIncome(DataModel.Income income)
+    {
+        using var db = new LiteDatabase(_databasePath);
+        var incomes = db.GetCollection<DataModel.Income>("incomes");
+        incomes.Update(income);
     }
     
     public List<DataModel.Income> GetAllIncomes()

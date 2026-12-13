@@ -80,7 +80,7 @@
 
 
     <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Vertical">
-      <TextBlock Text="Запланированные расходы"
+      <TextBlock Text="Регулярные расходы"
                  FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
       
 
@@ -114,7 +114,7 @@
                       TooltipBackgroundPaint="{Binding TooltipBackgroundPaint}"
                       TooltipTextPaint="{Binding TooltipTextPaint}"
                       LegendPosition="Right"
-                      LegendTextSize="16"
+                      LegendTextSize="14"
                       IsVisible="{Binding IsVisibleExpenses}"/>
         </Border>
       </Grid>
@@ -130,7 +130,7 @@
 
     <!-- Доходы (правая колонка, нижний ряд) -->
     <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical">
-      <TextBlock Text="Запланированные доходы"
+      <TextBlock Text="Регулярные доходы"
                  FontSize="20"
                  FontWeight="SemiBold"
                  HorizontalAlignment="Center"
@@ -163,7 +163,7 @@
                       TooltipBackgroundPaint="{Binding TooltipBackgroundPaint}"
                       TooltipTextPaint="{Binding TooltipTextPaint}"
                       LegendPosition="Right"
-                      LegendTextSize="16"
+                      LegendTextSize="14"
                       IsVisible="{Binding IsVisibleIncomes}"/>
         </Border>
       </Grid>
@@ -247,7 +247,7 @@
         </DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>
-    <TextBlock Text="Дедлайнов нет"
+    <TextBlock Text="Нет ближайших расходов"
                HorizontalAlignment="Center"
                Margin="0 30"
                FontSize="24"

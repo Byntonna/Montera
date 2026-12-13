@@ -184,8 +184,11 @@ public class HomePageViewModel : ViewModelBase
         LoadGoals();
         LoadDeadlines();
         LoadIncomeDeadlines();
+
+        ProcessDeadlines(0);
+        ProcessDeadlines(1);
     }
-    
+
     private void LoadUserNameAndBalance()
     {
         var currentUser = AppSettingsManager.ResolveCurrentUser(_db);
@@ -215,6 +218,69 @@ public class HomePageViewModel : ViewModelBase
         Balance = user?.Balance ?? 0;
     }
 
+    private void ProcessDeadlines(int number)
+    {
+        if (CurrentUserId == null) return;
+        var userId = CurrentUserId;
+        var today  = DateTime.Today;
+
+        if (number == 0)
+        {
+            var due = _db.GetAllExpenses()
+                .Where(e => e.UserId == userId && e.Deadline.HasValue && e.Deadline.Value.Date < today)
+                .ToList();
+            foreach (var exp in due)
+            {
+                var bal = _db.GetCurrentBalance(userId);
+                _db.UpdateBalance(bal - exp.Amount, userId);
+                _db.InsertTransaction(new DataModel.Transaction
+                {
+                    UserId = userId,
+                    Date = DateTime.Now,
+                    Amount = exp.Amount,
+                    Category = exp.Category,
+                    Type = "Расход",
+                    Description = $"Автосписание: {exp.Name}"
+                });
+
+                if (exp.IsRegularMonthly) exp.Deadline = exp.Deadline?.AddMonths(1);
+                else if (exp.IsRegularWeekly) exp.Deadline = exp.Deadline?.AddDays(7);
+                else exp.Deadline = null;
+                _db.UpdateExpense(exp);
+            }
+        }
+        else
+        {
+            var due = _db.GetAllIncomes()
+                .Where(i => i.UserId == userId && i.Deadline.HasValue && i.Deadline.Value.Date < today)
+                .ToList();
+            foreach (var inc in due)
+            {
+                var bal = _db.GetCurrentBalance(userId);
+                _db.UpdateBalance(bal + inc.Amount, userId);
+                _db.InsertTransaction(new DataModel.Transaction
+                {
+                    UserId = userId,
+                    Date = DateTime.Now,
+                    Amount = inc.Amount,
+                    Category = inc.Category,
+                    Type = "Доход",
+                    Description = $"Автоначисление: {inc.Name}"
+                });
+                if (inc.IsRegularMonthly) inc.Deadline = inc.Deadline?.AddMonths(1);
+                else if (inc.IsRegularWeekly) inc.Deadline = inc.Deadline?.AddDays(7);
+                else inc.Deadline = null;
+                _db.UpdateIncome(inc);
+            }
+        }
+
+        LoadBalance();
+        LoadExpenses();
+        LoadIncomes();
+        LoadDeadlines();
+        LoadIncomeDeadlines();
+    }
+
     public void AddExpense()
     {
         var expenseWindow = new AddExpenseWindow();
@@ -233,7 +299,7 @@ public class HomePageViewModel : ViewModelBase
     public void AddIncome()
     {
         var incomeWindow = new AddIncomeWindow();
-        var viewModel = new AddIncomeWindowViewModel(_db, LoadIncomes, CurrentUserId, LoadIncomeDeadlines);
+        var viewModel = new AddIncomeWindowViewModel(_db, LoadIncomes, LoadIncomeDeadlines, CurrentUserId);
         
         viewModel.SetWindow(incomeWindow);
         incomeWindow.DataContext = viewModel;

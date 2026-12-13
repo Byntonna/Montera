@@ -17,16 +17,4 @@ public partial class AddIncomeWindow : Window
             Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
         }
     }
-    
-    private void SaveOnClick(object? sender, RoutedEventArgs e)
-    {
-        var addExpenseWindowViewModel = (AddIncomeWindowViewModel)DataContext!;
-        addExpenseWindowViewModel.SaveOnClick();
-    }
-
-    private void DeleteOnClick(object? sender, RoutedEventArgs e)
-    {
-        var addExpenseWindowViewModel = (AddIncomeWindowViewModel)DataContext!;
-        addExpenseWindowViewModel.DeleteOnClick();
-    }
 }

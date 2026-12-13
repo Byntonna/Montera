@@ -1,241 +1,227 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System.Linq;
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Data.Converters;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using LiteDB;
 using Montera.Data;
 using Montera.Models;
+using Montera.Services;
 
-namespace Montera.ViewModels;
-
-public class AddExpenseWindowViewModel : ViewModelBase
+namespace Montera.ViewModels
 {
-    private Window? _window;
-    
-    private readonly LiteDbData _db;
-    private readonly Action _updateChart;
-    private readonly Action _updateExpense;
-    
-    private string _expenseName = string.Empty;
-    private decimal _expenseAmount;
-    private string _errorMessage = string.Empty;
-    private DataModel.Category? _selectedCategory;
-    private DataModel.Expense? _selectedExpense;
-    private DateTimeOffset? _selectedDeadline;
-    private bool _isRegular;
-    private ObjectId? _currentUserId;
-    private string _expenseAmountString = string.Empty;
+    public partial class AddExpenseWindowViewModel : ObservableObject
+    {
+        private Window? _window;
+        private readonly LiteDbData _db;
+        private readonly Action _updateChart;
+        private readonly Action _updateExpense;
+        private readonly CategoryAutoCategorizer _categorizer;
 
-    public string ExpenseAmountString
-    {
-        get => _expenseAmountString;
-        set
+        [ObservableProperty]
+        private string _expenseName = string.Empty;
+
+        [ObservableProperty]
+        private string _expenseAmountString = string.Empty;
+
+        [ObservableProperty]
+        private DataModel.Category? _selectedCategory;
+
+        [ObservableProperty]
+        private DateTimeOffset? _selectedDeadline;
+        
+        [ObservableProperty]
+        private string _categoryText = string.Empty;
+        
+        [ObservableProperty]
+        private string? _probableCategory;
+
+        [ObservableProperty]
+        private string _deleteErrorMessage = string.Empty;
+
+        private string _errorMessage = string.Empty;
+        private DataModel.Expense? _selectedExpense;
+        private readonly ObjectId? _currentUserId;
+
+        public ObservableCollection<DataModel.Category> Categories { get; }
+        public ObservableCollection<DataModel.Expense> FilteredExpenses { get; } = [];
+
+        public IRelayCommand SaveCommand { get; }
+        public IRelayCommand DeleteCommand { get; }
+        public IRelayCommand SelectProbableCategoryCommand { get; }
+
+        public bool HasProbableCategory => !string.IsNullOrEmpty(ProbableCategory);
+        public string ErrorMessage
         {
-            if (SetProperty(ref _expenseAmountString, value))
+            get => _errorMessage;
+            set => SetProperty(ref _errorMessage, value);
+        }
+
+        private bool CanDelete => _currentUserId is not null &&
+                                  SelectedCategory is not null &&
+                                  SelectedExpense is not null &&
+                                  SelectedExpense.UserId == _currentUserId &&
+                                  SelectedExpense.Category == SelectedCategory.Name;
+
+        public enum ResetFrequencyType { None, Weekly, Monthly }
+        private ResetFrequencyType _selectedResetFrequency = ResetFrequencyType.Monthly;
+        public ResetFrequencyType SelectedResetFrequency
+        {
+            get => _selectedResetFrequency;
+            set => SetProperty(ref _selectedResetFrequency, value);
+        }
+
+        public DataModel.Expense? SelectedExpense
+        {
+            get => _selectedExpense;
+            set
             {
-                OnPropertyChanged(nameof(CanSave));
+                if (SetProperty(ref _selectedExpense, value))
+                    DeleteCommand.NotifyCanExecuteChanged();
             }
         }
-    }
-    public bool IsRegular
-    {
-        get => _isRegular;
-        set
+
+        public AddExpenseWindowViewModel(
+            LiteDbData db,
+            Action updateChart,
+            Action updateExpense,
+            ObjectId? currentUserId)
         {
-            if (_isRegular != value)
+            _db = db;
+            _updateChart = updateChart;
+            _updateExpense = updateExpense;
+            _currentUserId = currentUserId;
+
+            Categories = new ObservableCollection<DataModel.Category>(
+                _db.GetAllCategories().Where(c => c.UserId == (_currentUserId ?? ObjectId.Empty))
+            );
+
+            _categorizer = new CategoryAutoCategorizer(
+                _db,
+                _currentUserId ?? ObjectId.Empty,
+                Categories
+            );
+
+            SelectProbableCategoryCommand = new RelayCommand(SelectProbableCategory, () => !string.IsNullOrEmpty(ProbableCategory));
+            SaveCommand = new RelayCommand(SaveOnClick, CanSave);
+            DeleteCommand = new RelayCommand(DeleteOnClick, () => CanDelete);
+
+            PropertyChanged += (_, _) =>
             {
-                _isRegular = value;
-                OnPropertyChanged();
-            }
+                SaveCommand.NotifyCanExecuteChanged();
+                DeleteCommand.NotifyCanExecuteChanged();
+                SelectProbableCategoryCommand.NotifyCanExecuteChanged();
+            };
         }
-    }
-    
-    public bool CanSave
-    {
-        get
+
+        private bool CanSave()
         {
-            if (SelectedCategory == null || string.IsNullOrWhiteSpace(ExpenseName))
+            if (string.IsNullOrWhiteSpace(ExpenseName) || SelectedCategory == null)
                 return false;
 
-            return decimal.TryParse(ExpenseAmountString, out var amount) && amount > 0;
-        }
-    }
-    
-    public bool CanDelete => _currentUserId is not null &&
-                             SelectedCategory is not null &&
-                             SelectedExpense is not null &&
-                             SelectedExpense.UserId == _currentUserId &&
-                             SelectedExpense.Category == SelectedCategory.Name;
-    
-    public enum ResetFrequencyType
-    {
-        None,
-        Weekly,
-        Monthly
-    }
-    
-    private ResetFrequencyType _selectedResetFrequency = ResetFrequencyType.None;
-    public ResetFrequencyType SelectedResetFrequency
-    {
-        get => _selectedResetFrequency;
-        set
-        {
-            if (_selectedResetFrequency != value)
-            {
-                _selectedResetFrequency = value;
-                OnPropertyChanged();
-            }
-        }
-    }
+            if (!decimal.TryParse(ExpenseAmountString, out var sum) || sum <= 0)
+                return false;
 
-    
-    public DateTimeOffset? SelectedDeadline
-    {
-        get => _selectedDeadline;
-        set
-        {
-            if (_selectedDeadline != value)
-            {
-                _selectedDeadline = value;
-                OnPropertyChanged();
-            }
+            return _currentUserId is not null && SelectedCategory.UserId == _currentUserId;
         }
-    }
-    public DataModel.Category? SelectedCategory
-    {
-        get => _selectedCategory;
-        set
+
+        partial void OnExpenseNameChanged(string? oldValue, string newValue)
         {
-            if (!SetProperty(ref _selectedCategory, value)) return;
-            SelectedExpense = null;
-            OnPropertyChanged(nameof(CanSave));
+            ProbableCategory = _categorizer.GetProbableCategory(newValue);
+        }
+
+        partial void OnCategoryTextChanged(string? oldValue, string newValue)
+        {
+            ProbableCategory = _categorizer.GetProbableCategory(newValue);
+        }
+        partial void OnSelectedCategoryChanged(DataModel.Category? oldValue, DataModel.Category? newValue)
+        {
             FilterExpensesByCategory();
         }
-    }
-    
-    public ObservableCollection<DataModel.Expense> FilteredExpenses { get; set; } = new();
 
-    public DataModel.Expense? SelectedExpense
-    {
-        get => _selectedExpense;
-        set
+        partial void OnProbableCategoryChanged(string? oldValue, string? newValue)
         {
-            if (SetProperty(ref _selectedExpense, value))
+            OnPropertyChanged(nameof(HasProbableCategory));
+        }
+
+        private void SelectProbableCategory()
+        {
+            var name = ProbableCategory?.Trim();
+            if (string.IsNullOrEmpty(name))
+                return;
+
+            try
             {
-                OnPropertyChanged(nameof(CanDelete));
+                SelectedCategory = _categorizer.SelectOrCreate(name);
+                CategoryText = SelectedCategory?.Name ?? name;
+                ProbableCategory = null;
+            }
+            catch (ArgumentException)
+            {
+                ErrorMessage = $"Невалидное имя категории: «{name}»";
             }
         }
-    }
 
-    public string ExpenseName
-    {
-        get => _expenseName;
-        set
+
+        private void SaveOnClick()
         {
-            if (SetProperty(ref _expenseName, value))
+            ErrorMessage = string.Empty;
+
+            if (!decimal.TryParse(ExpenseAmountString, out var parsedAmount) || parsedAmount <= 0)
             {
-                OnPropertyChanged(nameof(CanSave));
+                ErrorMessage = "Некорректная сумма";
+                return;
             }
-        }
-    }
-    public decimal ExpenseAmount
-    {
-        get => _expenseAmount;
-        set => SetProperty(ref _expenseAmount, value);
-    }
-    public string ErrorMessage
-    {
-        get => _errorMessage;
-        set => SetProperty(ref _errorMessage, value);
-    }
 
-    public string DeleteErrorMessage
-    {
-        get => _errorMessage;
-        set => SetProperty(ref _errorMessage, value);
-    }
-    public ObservableCollection<DataModel.Category> Categories { get; set; }
-    
-    public AddExpenseWindowViewModel(LiteDbData db, Action updateChart, Action updateExpense, ObjectId? currentUserId)
-    {
-        _db = db;
-        _updateChart = updateChart;
-        _updateExpense = updateExpense;
-        _currentUserId = currentUserId;
-        Categories = new ObservableCollection<DataModel.Category>(
-            _db.GetAllCategories().Where(c => c.UserId == (_currentUserId ?? ObjectId.Empty))
-        );
-    }
+            var expense = new DataModel.Expense
+            {
+                UserId = _currentUserId ?? ObjectId.Empty,
+                Name = ExpenseName,
+                Amount = parsedAmount,
+                Category = SelectedCategory!.Name,
+                ColorHex = SelectedCategory!.ColorHex,
+                Deadline = SelectedDeadline.HasValue
+                    ? new DateTimeOffset(
+                        SelectedDeadline.Value.Date.AddDays(1).AddTicks(-1),
+                        TimeZoneInfo.Local.GetUtcOffset(SelectedDeadline.Value.Date))
+                    : null
+            };
 
-    public void SaveOnClick()
-    {
-        // Проверяем, что выбрана категория и название расхода не пустое
-        if (SelectedCategory == null)
-        {
-            ErrorMessage = "Не выбрана категория";
-            return;
-        }
-        if (string.IsNullOrWhiteSpace(ExpenseName))
-        {
-            ErrorMessage = "Название расхода не может быть пустым";
-            return;
-        }
-        if (!decimal.TryParse(ExpenseAmountString, out var parsedAmount) || parsedAmount <= 0)
-        {
-            ErrorMessage = "Некорректная сумма";
-            return;
+            switch (SelectedResetFrequency)
+            {
+                case ResetFrequencyType.Monthly:
+                    expense.IsRegularMonthly = true;
+                    break;
+                case ResetFrequencyType.Weekly:
+                    expense.IsRegularWeekly = true;
+                    break;
+                case ResetFrequencyType.None:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+
+            _db.InsertExpense(expense);
+            _db.InsertTransaction(new DataModel.Transaction
+            {
+                UserId = _currentUserId ?? ObjectId.Empty,
+                Date = DateTime.Now,
+                Amount = parsedAmount,
+                Category = SelectedCategory!.Name,
+                Type = "Расход",
+                Description = "Добавлен расход"
+            });
+
+            _updateChart.Invoke();
+            _updateExpense.Invoke();
+            _window?.Close();
         }
 
-        var expense = new DataModel.Expense
+        private void DeleteOnClick()
         {
-            UserId = _currentUserId ?? ObjectId.Empty,
-            Name = ExpenseName,
-            Amount = parsedAmount,
-            Category = SelectedCategory.Name,
-            ColorHex = SelectedCategory.ColorHex,
-            Deadline = SelectedDeadline.HasValue
-                ? new DateTimeOffset(SelectedDeadline.Value.Date.AddDays(1).AddTicks(-1), TimeZoneInfo.Local.GetUtcOffset(SelectedDeadline.Value.Date))
-                : null
-        };
+            if (!CanDelete) return;
 
-        switch (SelectedResetFrequency)
-        {
-            case ResetFrequencyType.Monthly:
-                expense.IsRegularMonthly = true;
-                break;
-            case ResetFrequencyType.Weekly:
-                expense.IsRegularWeekly = true;
-                break;
-            case ResetFrequencyType.None:
-                break;
-            default:
-                throw new ArgumentOutOfRangeException();
-        }
-    
-        _db.InsertExpense(expense);
-    
-        _db.InsertTransaction(new DataModel.Transaction
-        {
-            UserId = _currentUserId ?? ObjectId.Empty,
-            Date = DateTime.Now,
-            Amount = parsedAmount,
-            Category = SelectedCategory.Name,
-            Type = "Расход",
-            Description = "Добавлен расход"
-        });
-
-        _updateChart.Invoke();
-        _updateExpense.Invoke();
-        _window?.Close();
-    }
-    
-    public void DeleteOnClick()
-    {
-        if (CanDelete)
-        {
             _db.DeleteExpense(SelectedExpense!.Id);
             _db.InsertTransaction(new DataModel.Transaction
             {
@@ -245,56 +231,25 @@ public class AddExpenseWindowViewModel : ViewModelBase
                 Type = "Расход",
                 Description = "Удален расход"
             });
-            
+
             _updateChart.Invoke();
             _updateExpense.Invoke();
             _window?.Close();
         }
-        else if (SelectedCategory != null) DeleteErrorMessage = "Расход не выбран";
-        else DeleteErrorMessage = "Категория не выбрана";
-    }
 
-    private void FilterExpensesByCategory()
-    {
-        FilteredExpenses.Clear();
-
-        if (SelectedCategory == null) return;
-        var expenses = _db.GetAllExpenses().Where(entry => entry.UserId == _currentUserId && entry.Category == SelectedCategory.Name).ToList();
-
-        foreach (var expense in expenses)
+        private void FilterExpensesByCategory()
         {
-            FilteredExpenses.Add(expense);
+            SelectedExpense = null;
+            FilteredExpenses.Clear();
+            if (SelectedCategory == null) return;
+            var list = _db.GetAllExpenses().Where(e => _currentUserId is not null && e.UserId == _currentUserId && e.Category == SelectedCategory.Name);
+            foreach (var exp in list)
+                FilteredExpenses.Add(exp);
         }
-    }
-    
-    public void SetWindow(Window window)
-    {
-        _window = window;
-    }
-}
 
-public class EnumToBooleanConverter : IValueConverter
-{
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        if (value == null || parameter == null)
-            return false;
-
-        var enumValue = value.ToString();
-        var targetValue = parameter.ToString();
-        return enumValue?.Equals(targetValue, StringComparison.InvariantCultureIgnoreCase);
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        if (parameter == null)
-            return AvaloniaProperty.UnsetValue;
-
-        bool useValue = (bool)value!;
-        if (useValue)
+        public void SetWindow(Window window)
         {
-            return Enum.Parse(targetType, parameter.ToString()!);
+            _window = window;
         }
-        return AvaloniaProperty.UnsetValue;
     }
 }
