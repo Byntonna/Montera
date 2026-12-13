@@ -255,8 +255,13 @@ namespace Montera.ViewModels
             var expenseValues = BuildForecast(months, monthlyExpenses, forecastStart);
 
             var balanceChanges = _db.GetAllTransactions()
-                .Where(t => t.UserId == CurrentUserId && t.Type == "Баланс")
+                .Where(t => t.UserId == CurrentUserId &&
+                            (t.Type == "Баланс" || (t.Type is "Расход" or "Доход" &&
+                             (t.Category == "Корректировка баланса" ||
+                             t.Description?.StartsWith("Автосписание: ") == true ||
+                             t.Description?.StartsWith("Автоначисление: ") == true))))
                 .OrderBy(t => t.Date)
+                .Select(t => new { t.Date, Amount = t.Type == "Расход" ? -t.Amount : t.Amount })
                 .ToList();
             var groupedIncomes = totalIncomes
                 .GroupBy(income => income.Category)
@@ -268,7 +273,7 @@ namespace Montera.ViewModels
                 .Select(g => new { Category = g.Key, Amount = g.Sum(x => x.Amount) })
                 .OrderBy(x => x.Category)
                 .ToList();
-            
+
             var runningBalance = currentBalance - balanceChanges.Sum(change => change.Amount);
             var balancePoints = new List<double> { (double)runningBalance };
             foreach (var change in balanceChanges)

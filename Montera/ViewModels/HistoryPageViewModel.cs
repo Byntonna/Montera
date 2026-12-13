@@ -4,6 +4,12 @@ using System.Linq;
 using LiteDB;
 using Montera.Data;
 using Montera.Models;
+using Avalonia;
+using Avalonia.Platform.Storage;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using Avalonia.Controls.ApplicationLifetimes;
 
 namespace Montera.ViewModels;
 
@@ -77,6 +83,56 @@ public class HistoryPageViewModel : ViewModelBase
         {
             Transactions.Remove(tx);
             _db.DeleteTransaction(tx.Id);
+        }
+    }
+
+    public async void ExportHistory()
+    {
+        var mainWindow = (Application.Current?.ApplicationLifetime
+            as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+        if (mainWindow is null) return;
+
+        var file = await mainWindow.StorageProvider.SaveFilePickerAsync(
+            new FilePickerSaveOptions
+            {
+                Title             = "Сохранить историю операций",
+                SuggestedFileName = $"transactions_{DateTime.Now:yyyyMMdd_HHmmss}.csv",
+                DefaultExtension  = "csv",
+                FileTypeChoices   =
+                [
+                    new FilePickerFileType("CSV файл") { Patterns = ["*.csv"] }
+                ]
+            });
+
+        if (file is null) return;
+
+        await using var stream  = await file.OpenWriteAsync();
+        await using var writer        = new StreamWriter(stream, new UTF8Encoding(true));
+
+        await writer.WriteLineAsync("Дата;Сумма;Категория;Тип;Описание");
+
+        foreach (var tx in Transactions)
+        {
+            var cells = new[]
+            {
+                tx.Date.ToString("dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture),
+                tx.Amount.ToString("C", CultureInfo.CurrentCulture),
+                Escape(tx.Category),
+                Escape(tx.Type),
+                Escape(tx.Description)
+            };
+
+            await writer.WriteLineAsync(string.Join(";", cells));
+        }
+
+        return;
+
+        static string Escape(string? value)
+        {
+            if (string.IsNullOrEmpty(value)) return string.Empty;
+
+            var needsQuotes = value.Contains(';') || value.Contains('"') || value.Contains('\n');
+            return !needsQuotes ? value : $"\"{value.Replace("\"", "\"\"")}\"";
         }
     }
 }

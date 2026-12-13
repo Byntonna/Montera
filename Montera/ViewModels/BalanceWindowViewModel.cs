@@ -153,13 +153,16 @@ public class BalanceWindowViewModel : ReactiveObject
 
     private void AddTransactionLog(string description, decimal amount)
     {
+        var type = amount >= 0 ? "Доход" : "Расход";
+
         _db.InsertTransaction(new DataModel.Transaction
         {
-            UserId = _currentUserId,
+            UserId      = _currentUserId,
             Description = description,
-            Amount = amount,
-            Type = "Баланс",
-            Date = DateTime.Now
+            Amount      = Math.Abs(amount),
+            Type        = type,
+            Category    = "Корректировка баланса",
+            Date        = DateTime.Now
         });
     }
 }

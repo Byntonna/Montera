@@ -7,7 +7,11 @@
              x:DataType="vm:HistoryPageViewModel"
              x:Class="Montera.Views.HistoryPageView">
     <Grid Margin="0 28" RowDefinitions="Auto,*,Auto">
-        <TextBlock Classes="heading" Text="История операций" Margin="0 0 0 20"/>
+        <Grid ColumnDefinitions="*,Auto" Margin="0 0 0 20">
+            <TextBlock Classes="heading" Text="История операций"/>
+            <Button Grid.Column="1" Theme="{StaticResource SecondaryButton}" Content="Экспорт в CSV"
+                    Command="{Binding ExportHistory}" IsEnabled="{Binding !!Transactions.Count}"/>
+        </Grid>
         <Border Grid.Row="1" Classes="card" Padding="12">
             <Grid>
                 <DataGrid ItemsSource="{Binding Transactions}" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal"

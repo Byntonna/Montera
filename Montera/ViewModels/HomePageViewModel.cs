@@ -48,7 +48,58 @@ public class HomePageViewModel : ViewModelBase
         var user = AppSettingsManager.ResolveCurrentUser(db);
         CurrentUserId = user?.Id;
         UserName = user?.Name;
+        if (CurrentUserId is not null)
+            ProcessDeadlines(CurrentUserId);
         Refresh();
+    }
+
+    private void ProcessDeadlines(ObjectId userId)
+    {
+        var today = DateTime.Today;
+        var expenses = _db.GetAllExpenses()
+            .Where(e => e.UserId == userId && e.Deadline.HasValue && e.Deadline.Value.Date < today)
+            .ToList();
+        foreach (var exp in expenses)
+        {
+            var bal = _db.GetCurrentBalance(userId);
+            _db.UpdateBalance(bal - exp.Amount, userId);
+            _db.InsertTransaction(new DataModel.Transaction
+            {
+                UserId = userId,
+                Date = DateTime.Now,
+                Amount = exp.Amount,
+                Category = exp.Category,
+                Type = "Расход",
+                Description = $"Автосписание: {exp.Name}"
+            });
+
+            if (exp.IsRegularMonthly) exp.Deadline = exp.Deadline?.AddMonths(1);
+            else if (exp.IsRegularWeekly) exp.Deadline = exp.Deadline?.AddDays(7);
+            else exp.Deadline = null;
+            _db.UpdateExpense(exp);
+        }
+
+        var incomes = _db.GetAllIncomes()
+            .Where(i => i.UserId == userId && i.Deadline.HasValue && i.Deadline.Value.Date < today)
+            .ToList();
+        foreach (var inc in incomes)
+        {
+            var bal = _db.GetCurrentBalance(userId);
+            _db.UpdateBalance(bal + inc.Amount, userId);
+            _db.InsertTransaction(new DataModel.Transaction
+            {
+                UserId = userId,
+                Date = DateTime.Now,
+                Amount = inc.Amount,
+                Category = inc.Category,
+                Type = "Доход",
+                Description = $"Автоначисление: {inc.Name}"
+            });
+            if (inc.IsRegularMonthly) inc.Deadline = inc.Deadline?.AddMonths(1);
+            else if (inc.IsRegularWeekly) inc.Deadline = inc.Deadline?.AddDays(7);
+            else inc.Deadline = null;
+            _db.UpdateIncome(inc);
+        }
     }
 
     private record Entry(string Name, string Category, string Color, decimal Amount, bool Income,

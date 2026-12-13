@@ -29,20 +29,30 @@ public partial class EnterNameWindow : Window
         var name = this.FindControl<TextBox>("NameTextBox")?.Text;
         var text = this.FindControl<TextBox>("BalanceTextBox")?.Text;
     
-        if (!string.IsNullOrWhiteSpace(name) && !string.IsNullOrWhiteSpace(text) && Decimal.TryParse(text, out decimal startedBalance))
-        {
-            _db.InsertUser(new DataModel.User()
-            {
-                Name = name,
-                Balance = startedBalance
-            });
-        
-            RestartApplication.Restart();
-        }
-        else
+        if (string.IsNullOrWhiteSpace(name) || !decimal.TryParse(text, out var startedBalance))
         {
             Validation.Text = "Укажите имя и начальный баланс числом.";
             Validation.IsVisible = true;
+            return;
         }
+
+        var user = new DataModel.User
+        {
+            Name    = name,
+            Balance = startedBalance
+        };
+        _db.InsertUser(user);
+
+        _db.InsertTransaction(new DataModel.Transaction
+        {
+            UserId      = user.Id,
+            Date        = DateTime.Now,
+            Amount      = startedBalance,
+            Type        = "Доход",
+            Category    = "Начальный баланс",
+            Description = "Стартовый остаток"
+        });
+
+        RestartApplication.Restart();
     }
 }

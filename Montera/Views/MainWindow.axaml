@@ -81,6 +81,11 @@
                 </Grid>
             </Border>
         </SplitView.Pane>
-        <ContentControl Content="{Binding CurrentPage}" Margin="32 0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        <TransitioningContentControl Content="{Binding CurrentPage}" Margin="32 0"
+                                     HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <TransitioningContentControl.PageTransition>
+                <CrossFade Duration="0:0:0.2"/>
+            </TransitioningContentControl.PageTransition>
+        </TransitioningContentControl>
     </SplitView>
 </Window>

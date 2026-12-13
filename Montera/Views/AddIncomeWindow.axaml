@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="clr-namespace:Montera.Models"
         xmlns:vm="clr-namespace:Montera.ViewModels"
         mc:Ignorable="d"
         d:DesignWidth="400"
@@ -15,7 +16,7 @@
         Title="Доход">
 
     <Window.Resources>
-        <vm:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+        <models:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
     </Window.Resources>
 
     <ScrollViewer>
@@ -32,13 +33,16 @@
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
-            <TextBlock Classes="note" TextWrapping="Wrap" Text="Сначала создайте категорию в разделе «Категории» бокового меню." IsVisible="{Binding !Categories.Count}"/>
+            <TextBlock Classes="note" TextWrapping="Wrap" Text="Введите название для подсказки или создайте категорию в боковом меню." IsVisible="{Binding !Categories.Count}"/>
             <TabControl>
                 <TabItem Header="Добавить">
                     <Border Classes="card" Padding="18">
                         <StackPanel Spacing="11">
                             <TextBlock Text="Название" FontWeight="SemiBold"/>
                             <TextBox Text="{Binding IncomeName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Button Theme="{StaticResource SecondaryButton}" IsVisible="{Binding HasProbableCategory}"
+                                    Command="{Binding SelectProbableCategoryCommand}"
+                                    Content="{Binding ProbableCategory, StringFormat='Выбрать категорию «{0}»'}"/>
                             <TextBlock Text="Сумма, ₽" FontWeight="SemiBold"/>
                             <TextBox Text="{Binding IncomeAmountString, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             <TextBlock Text="Дата события · необязательно" FontWeight="SemiBold"/>
@@ -48,7 +52,7 @@
                                 <RadioButton Content="Еженедельно" Margin="0 0 12 0" IsChecked="{Binding SelectedResetFrequency, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Weekly}"/>
                                 <RadioButton Content="Ежемесячно" IsChecked="{Binding SelectedResetFrequency, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Monthly}"/>
                             </WrapPanel>
-                            <Button Content="Сохранить" HorizontalAlignment="Stretch" Theme="{StaticResource PrimaryButton}" Click="SaveOnClick" IsEnabled="{Binding CanSave}"/>
+                            <Button Content="Сохранить" HorizontalAlignment="Stretch" Theme="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}"/>
                             <TextBlock Text="{Binding ErrorMessage}" Foreground="#AC4034" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
@@ -67,7 +71,7 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Button Content="Удалить запись" HorizontalAlignment="Stretch" Theme="{StaticResource DeleteButtonStyle}" Click="DeleteOnClick" IsEnabled="{Binding CanDelete}"/>
+                            <Button Content="Удалить запись" HorizontalAlignment="Stretch" Theme="{StaticResource DeleteButtonStyle}" Command="{Binding DeleteCommand}"/>
                             <TextBlock Text="{Binding DeleteErrorMessage}" Foreground="#AC4034" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
