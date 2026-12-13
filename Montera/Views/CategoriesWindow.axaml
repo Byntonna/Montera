@@ -6,87 +6,68 @@
         mc:Ignorable="d"
         x:Class="Montera.Views.CategoriesWindow"
         x:DataType="vm:CategoriesWindowViewModel"
-        TransparencyLevelHint="AcrylicBlur"
-        Background="Transparent"
+        Background="#F4F7F6"
         Width="470"
-        Height="550"
+        Height="660"
         WindowStartupLocation="CenterOwner"
-        Icon="/Assets/avalonia-logo.ico"
-        ExtendClientAreaToDecorationsHint="True"
         Title="Управление категориями">
 
     <ScrollViewer>
-        <StackPanel Margin="40" Spacing="20">
-            <!-- Фон с эффектом размытия -->
-            <ExperimentalAcrylicBorder IsHitTestVisible="False">
-                <ExperimentalAcrylicBorder.Material>
-                    <ExperimentalAcrylicMaterial
-                        BackgroundSource="Digger"
-                        TintColor="Black"
-                        TintOpacity="1"
-                        MaterialOpacity="0.8" />
-                </ExperimentalAcrylicBorder.Material>
-            </ExperimentalAcrylicBorder>
-
-            <!-- Заголовок окна -->
-            <TextBlock Text="Управление категориями" 
-                       FontSize="24" 
-                       FontWeight="Bold" 
-                       FontFamily="{StaticResource PoppinsFont}"
-                       Foreground="White"
+        <StackPanel Margin="32" Spacing="12">
+            <TextBlock Text="Управление категориями"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       FontFamily="{StaticResource InterFont}"
+                       Foreground="#1B3932"
                        HorizontalAlignment="Center"/>
-
-            <!-- Секция добавления категории -->
-            <Border CornerRadius="25" Background="#4D000000" Padding="20" BorderBrush="#383838" BorderThickness="1">
+            <Border CornerRadius="16" Background="White" Padding="20" BorderBrush="#DFE8E3" BorderThickness="1">
                 <StackPanel Spacing="15">
-                    <TextBlock Text="Добавить категорию" 
-                               FontSize="20" 
-                               FontFamily="{StaticResource PoppinsFont}" 
+                    <TextBlock Text="Добавить категорию"
+                               FontSize="20"
+                               FontFamily="{StaticResource InterFont}"
                                FontWeight="SemiBold"
                                Margin="0 0 0 15"
                                HorizontalAlignment="Center"
-                               Foreground="Gainsboro"/>
-                    
+                               Foreground="#375248"/>
+
                     <UniformGrid Columns="2" Rows="2" HorizontalAlignment="Left">
-                        <TextBlock Text="Название" VerticalAlignment="Center" Foreground="Gainsboro"/>
-                        <TextBox Name="CategoryName" Width="200" VerticalAlignment="Center" 
+                        <TextBlock Text="Название" VerticalAlignment="Center" Foreground="#375248"/>
+                        <TextBox Name="CategoryName" Width="166" VerticalAlignment="Center"
                                  Padding="8" BorderThickness="1" CornerRadius="6"/>
-                        <TextBlock Text="Цвет категории" VerticalAlignment="Center" Foreground="Gainsboro" Margin=" 0 10"/>
-                        <ColorPicker Name="ColorPicker" Width="200" Height="30" VerticalAlignment="Center" Margin=" 0 10"/>
+                        <TextBlock Text="Цвет категории" VerticalAlignment="Center" Foreground="#375248" Margin=" 0 10"/>
+                        <ColorPicker Name="ColorPicker" Color="#189C79" Width="166" Height="36" VerticalAlignment="Center" Margin=" 0 10"/>
                     </UniformGrid>
 
-                    <Button Content="Добавить категорию" 
+                    <Button Content="Добавить категорию"
                             Width="200"
-                            Height="42" 
-                            HorizontalAlignment="Center" 
-                            Theme="{StaticResource MainGradientButtonStyle}"
+                            Height="42"
+                            HorizontalAlignment="Center"
+                            Theme="{StaticResource PrimaryButton}"
                             Click="AddCategory"/>
 
                     <TextBlock x:Name="SuccessMessage"
-                               Text="Категория успешно добавлена!" 
-                               Foreground="PaleGreen" 
-                               FontSize="14" 
-                               HorizontalAlignment="Center" 
+                               Text="Категория успешно добавлена!"
+                               Foreground="#08775E"
+                               FontSize="14"
+                               HorizontalAlignment="Center"
                                IsVisible="False"/>
                     <TextBlock x:Name="ErrorMessage"
-                               Text="Ошибка добавления!" 
-                               Foreground="IndianRed" 
-                               FontSize="14" 
-                               HorizontalAlignment="Center" 
+                               Text="Ошибка добавления!"
+                               Foreground="IndianRed"
+                               FontSize="14"
+                               HorizontalAlignment="Center"
                                IsVisible="False"/>
                 </StackPanel>
             </Border>
 
-            <Separator Margin="0 20" Background="#383838"/>
-
-            <!-- Секция удаления категории -->
-            <Border CornerRadius="25" Background="#4D000000" Padding="20" BorderBrush="#383838" BorderThickness="1">
+            <Separator Margin="0 20" Background="#DFE8E3"/>
+            <Border CornerRadius="16" Background="White" Padding="20" BorderBrush="#DFE8E3" BorderThickness="1">
                 <StackPanel Spacing="15">
-                    <TextBlock Text="Удалить категорию" 
-                               FontSize="20" 
-                               FontFamily="{StaticResource PoppinsFont}" 
-                               FontWeight="SemiBold" 
-                               Foreground="Gainsboro" 
+                    <TextBlock Text="Удалить категорию"
+                               FontSize="20"
+                               FontFamily="{StaticResource InterFont}"
+                               FontWeight="SemiBold"
+                               Foreground="#375248"
                                HorizontalAlignment="Center"
                                Margin="0 0 0 10"/>
 
@@ -98,24 +79,24 @@
                               HorizontalAlignment="Center">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Name}" Foreground="White"/>
+                                <TextBlock Text="{Binding Name}" Foreground="#1B3932"/>
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
 
-                    <Button Content="Удалить категорию" 
-                            Width="180" 
-                            Height="42" 
-                            HorizontalAlignment="Center" 
+                    <Button Content="Удалить категорию"
+                            Width="180"
+                            Height="42"
+                            HorizontalAlignment="Center"
                             Theme="{StaticResource DeleteButtonStyle}"
                             Click="DeleteCategory"
                             Margin="0 10 0 0"/>
 
                     <TextBlock x:Name="DeleteSuccessMessage"
-                               Text="Категория успешно удалена!" 
-                               Foreground="PaleGreen" 
+                               Text="Категория успешно удалена!"
+                               Foreground="#08775E"
                                FontSize="14"
-                               HorizontalAlignment="Center" 
+                               HorizontalAlignment="Center"
                                IsVisible="False"/>
                 </StackPanel>
             </Border>

@@ -1,6 +1,4 @@
-﻿using System.Runtime.InteropServices;
-using Avalonia.Controls;
-using Avalonia.Media;
+﻿using Avalonia.Controls;
 
 namespace Montera.Views;
 
@@ -9,10 +7,5 @@ public partial class BalanceWindow : Window
     public BalanceWindow()
     {
         InitializeComponent();
-        
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-        {
-            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
-        }
     }
 }

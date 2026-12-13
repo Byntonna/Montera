@@ -15,8 +15,7 @@ namespace Montera.ViewModels
     {
         private Window? _window;
         private readonly LiteDbData _db;
-        private readonly Action _updateChart;
-        private readonly Action _updateExpense;
+        private readonly Action _refresh;
         private readonly CategoryAutoCategorizer _categorizer;
 
         [ObservableProperty]
@@ -29,11 +28,11 @@ namespace Montera.ViewModels
         private DataModel.Category? _selectedCategory;
 
         [ObservableProperty]
-        private DateTimeOffset? _selectedDeadline;
-        
+        private DateTime? _selectedDeadline;
+
         [ObservableProperty]
         private string _categoryText = string.Empty;
-        
+
         [ObservableProperty]
         private string? _probableCategory;
 
@@ -65,7 +64,7 @@ namespace Montera.ViewModels
                                   SelectedExpense.Category == SelectedCategory.Name;
 
         public enum ResetFrequencyType { None, Weekly, Monthly }
-        private ResetFrequencyType _selectedResetFrequency = ResetFrequencyType.Monthly;
+        private ResetFrequencyType _selectedResetFrequency = ResetFrequencyType.None;
         public ResetFrequencyType SelectedResetFrequency
         {
             get => _selectedResetFrequency;
@@ -84,13 +83,11 @@ namespace Montera.ViewModels
 
         public AddExpenseWindowViewModel(
             LiteDbData db,
-            Action updateChart,
-            Action updateExpense,
+            Action refresh,
             ObjectId? currentUserId)
         {
             _db = db;
-            _updateChart = updateChart;
-            _updateExpense = updateExpense;
+            _refresh = refresh;
             _currentUserId = currentUserId;
 
             Categories = new ObservableCollection<DataModel.Category>(
@@ -213,8 +210,7 @@ namespace Montera.ViewModels
                 Description = "Добавлен расход"
             });
 
-            _updateChart.Invoke();
-            _updateExpense.Invoke();
+            _refresh.Invoke();
             _window?.Close();
         }
 
@@ -232,8 +228,7 @@ namespace Montera.ViewModels
                 Description = "Удален расход"
             });
 
-            _updateChart.Invoke();
-            _updateExpense.Invoke();
+            _refresh.Invoke();
             _window?.Close();
         }
 

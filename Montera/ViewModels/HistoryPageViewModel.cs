@@ -88,10 +88,10 @@ public class HistoryPageViewModel : ViewModelBase
 
     public async void ExportHistory()
     {
-        var mainWindow = (Application.Current?.ApplicationLifetime 
+        var mainWindow = (Application.Current?.ApplicationLifetime
             as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
         if (mainWindow is null) return;
-    
+
         var file = await mainWindow.StorageProvider.SaveFilePickerAsync(
             new FilePickerSaveOptions
             {
@@ -103,14 +103,14 @@ public class HistoryPageViewModel : ViewModelBase
                     new FilePickerFileType("CSV файл") { Patterns = ["*.csv"] }
                 ]
             });
-    
+
         if (file is null) return;
-    
+
         await using var stream  = await file.OpenWriteAsync();
         await using var writer        = new StreamWriter(stream, new UTF8Encoding(true));
-    
+
         await writer.WriteLineAsync("Дата;Сумма;Категория;Тип;Описание");
-    
+
         foreach (var tx in Transactions)
         {
             var cells = new[]
@@ -121,7 +121,7 @@ public class HistoryPageViewModel : ViewModelBase
                 Escape(tx.Type),
                 Escape(tx.Description)
             };
-    
+
             await writer.WriteLineAsync(string.Join(";", cells));
         }
 
@@ -130,7 +130,7 @@ public class HistoryPageViewModel : ViewModelBase
         static string Escape(string? value)
         {
             if (string.IsNullOrEmpty(value)) return string.Empty;
-    
+
             var needsQuotes = value.Contains(';') || value.Contains('"') || value.Contains('\n');
             return !needsQuotes ? value : $"\"{value.Replace("\"", "\"\"")}\"";
         }

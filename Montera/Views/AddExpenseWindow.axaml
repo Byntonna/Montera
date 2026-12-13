@@ -2,183 +2,82 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:vm="clr-namespace:Montera.ViewModels"
         xmlns:models="clr-namespace:Montera.Models"
+        xmlns:vm="clr-namespace:Montera.ViewModels"
         mc:Ignorable="d"
         d:DesignWidth="400"
-        d:DesignHeight="600"
+        d:DesignHeight="620"
         x:Class="Montera.Views.AddExpenseWindow"
         x:DataType="vm:AddExpenseWindowViewModel"
-        TransparencyLevelHint="AcrylicBlur"
-        Background="Transparent"
-        Width="420"
-        Height="600"
+        Background="#F4F7F6"
+        Width="450"
+        Height="620"
         WindowStartupLocation="CenterOwner"
-        ExtendClientAreaToDecorationsHint="True"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="Добавить расход">
+        Title="Расход">
 
     <Window.Resources>
-        <models:EnumToBooleanConverter x:Key="EnumToBooleanConverter"/>
+        <models:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
     </Window.Resources>
-    
+
 
     <ScrollViewer>
-        <StackPanel Margin="30" Spacing="20" HorizontalAlignment="Center">
-            <ExperimentalAcrylicBorder IsHitTestVisible="False">
-            <ExperimentalAcrylicBorder.Material>
-                <ExperimentalAcrylicMaterial
-                    BackgroundSource="Digger"
-                    TintColor="Black"
-                    TintOpacity="1"
-                    MaterialOpacity="0.8" />
-            </ExperimentalAcrylicBorder.Material>
-            </ExperimentalAcrylicBorder>
-            <!-- Приветствие и заголовок -->
-            <StackPanel Orientation="Horizontal"
-                        HorizontalAlignment="Center"
-                        Spacing="5"
-                        Margin="0 0 15 20">
-                <Image Source="/Assets/welcome_logo.png" Width="75" Height="75" RenderOptions.BitmapInterpolationMode="MediumQuality" Stretch="Uniform" />
-                <TextBlock Text="Добавить расход"
-                           FontSize="26"
-                           FontWeight="Bold"
-                           VerticalAlignment="Center"
-                           FontFamily="{StaticResource PoppinsFont}" />
-            </StackPanel>
-
-            <Border CornerRadius="25"
-                    Background="#4D000000"
-                    Padding="20"
-                    Width="360"
-                    BorderBrush="#383838"
-                    BorderThickness="1">
-                <StackPanel Spacing="15">
-                    <TextBlock Text="Название" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro"/>
-                    <TextBox HorizontalAlignment="Left" x:Name="ExpenseName"
-                             Width="300"
-                             Text="{Binding ExpenseName, UpdateSourceTrigger=PropertyChanged}"
-                             Padding="8" BorderThickness="1" CornerRadius="6" />
-                    
-                    <TextBlock Text="Категория"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               Foreground="Gainsboro"/>
-                    <ComboBox x:Name="CategoriesComboBox" Width="300"
-                              SelectedItem="{Binding SelectedCategory}"
-                              ItemsSource="{Binding Categories}"
-                              Margin="0 10">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Name}" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Ваша категория, возможно: "
-                                   TextWrapping="Wrap"
-                                   IsVisible="{Binding HasProbableCategory}"/>
-                        <Button Command="{Binding SelectProbableCategoryCommand}"
-                                Background="Transparent"
-                                BorderThickness="0"
-                                Cursor="Hand"
-                                MaxWidth="120"
-                                Padding="0">
-                            <TextBlock Text="{Binding ProbableCategory}"
-                                       Foreground="LightGreen"
-                                       TextWrapping="Wrap"/>
-                        </Button>
-                    </StackPanel>
-
-                    <TextBlock Text="Дедлайн" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro"/>
-                    <DatePicker Width="300"
-                                SelectedDate="{Binding SelectedDeadline, Mode=TwoWay}"
-                                YearVisible="False" Margin="0,10" />
-
-                    <StackPanel Spacing="8">
-                        <RadioButton Content="Сбрасывать каждый месяц"
-                                     GroupName="ResetFrequency"
-                                     IsChecked="{Binding SelectedResetFrequency,
-                               Converter={StaticResource EnumToBooleanConverter},
-                               ConverterParameter=Monthly}" />
-
-                        <RadioButton Content="Сбрасывать каждую неделю"
-                                     GroupName="ResetFrequency"
-                                     IsChecked="{Binding SelectedResetFrequency,
-                               Converter={StaticResource EnumToBooleanConverter},
-                               ConverterParameter=Weekly}" />
-                    </StackPanel>
-
-                    <TextBlock Text="Сумма" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" Margin="0 10 0 0"/>
-                    <TextBox Width="300"
-                             Text="{Binding ExpenseAmountString, Mode=TwoWay}"
-                             Padding="8"
-                             BorderThickness="1"
-                             CornerRadius="6" />
-
-                    <Button Content="Сохранить"
-                            Width="200" Height="42"
-                            HorizontalAlignment="Center"
-                            Theme="{StaticResource MainGradientButtonStyle}"
-                            Command="{Binding SaveCommand}" />
-                    <TextBlock Text="{Binding ErrorMessage}"
-                               Foreground="IndianRed"
-                               FontSize="14"
-                               HorizontalAlignment="Center" />
-                </StackPanel>
-            </Border>
-
-            <Separator Margin="0 20" Background="#383838"/>
-
-            <TextBlock Text="Удалить расход"
-                       FontSize="24"
-                       FontWeight="Bold"
-                       HorizontalAlignment="Center"
-                       FontFamily="{StaticResource PoppinsFont}" />
-            <Border CornerRadius="25"
-                    Background="#4D000000"
-                    Padding="20"
-                    Width="360"
-                    BorderBrush="#383838"
-                    BorderThickness="1">
-                <StackPanel Spacing="15">
-                    <TextBlock Text="Категория"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               Foreground="Gainsboro"/>
-                    <ComboBox x:Name="CategoriesToDeleteComboBox"
-                              Width="300"
-                              SelectedItem="{Binding SelectedCategory}"
-                              ItemsSource="{Binding Categories}"
-                              Margin="0 10">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Name}" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-
-                    <TextBlock Text="Название расхода" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro"/>
-                    <ComboBox x:Name="NameOfCategoriesToDeleteComboBox"
-                              Width="300"
-                              SelectedItem="{Binding SelectedExpense}"
-                              ItemsSource="{Binding FilteredExpenses}"
-                              Margin="0 10">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Name}" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-
-                    <Button Content="Удалить"
-                            Width="200" Height="42"
-                            HorizontalAlignment="Center"
-                            Theme="{StaticResource DeleteButtonStyle}"
-                            Command="{Binding DeleteCommand}" />
-                    <TextBlock Text="{Binding DeleteErrorMessage}" Foreground="IndianRed" FontSize="14" HorizontalAlignment="Center" />
-                </StackPanel>
-            </Border>
+        <StackPanel Margin="26 22" Spacing="10">
+            <TextBlock Classes="heading" Text="Расход"/>
+            <TextBlock Text="Категория" FontWeight="SemiBold"/>
+            <ComboBox HorizontalAlignment="Stretch" SelectedItem="{Binding SelectedCategory}" ItemsSource="{Binding Categories}" PlaceholderText="Выберите категорию">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse Width="10" Height="10" Fill="{Binding ColorHex}"/>
+                            <TextBlock Text="{Binding Name}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Classes="note" TextWrapping="Wrap" Text="Введите название для подсказки или создайте категорию в боковом меню." IsVisible="{Binding !Categories.Count}"/>
+            <TabControl>
+                <TabItem Header="Добавить">
+                    <Border Classes="card" Padding="18">
+                        <StackPanel Spacing="11">
+                            <TextBlock Text="Название" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding ExpenseName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <Button Theme="{StaticResource SecondaryButton}" IsVisible="{Binding HasProbableCategory}"
+                                    Command="{Binding SelectProbableCategoryCommand}"
+                                    Content="{Binding ProbableCategory, StringFormat='Выбрать категорию «{0}»'}"/>
+                            <TextBlock Text="Сумма, ₽" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding ExpenseAmountString, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="Дата события · необязательно" FontWeight="SemiBold"/>
+                            <CalendarDatePicker Watermark="Выберите дату" SelectedDate="{Binding SelectedDeadline, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                            <WrapPanel>
+                                <RadioButton Content="Разово" Margin="0 0 12 0" IsChecked="{Binding SelectedResetFrequency, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=None}"/>
+                                <RadioButton Content="Еженедельно" Margin="0 0 12 0" IsChecked="{Binding SelectedResetFrequency, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Weekly}"/>
+                                <RadioButton Content="Ежемесячно" IsChecked="{Binding SelectedResetFrequency, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Monthly}"/>
+                            </WrapPanel>
+                            <Button Content="Сохранить" HorizontalAlignment="Stretch" Theme="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}"/>
+                            <TextBlock Text="{Binding ErrorMessage}" Foreground="#AC4034" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+                <TabItem Header="Удалить">
+                    <Border Classes="card">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="Запись в выбранной категории" FontWeight="SemiBold"/>
+                            <ComboBox HorizontalAlignment="Stretch" SelectedItem="{Binding SelectedExpense}" ItemsSource="{Binding FilteredExpenses}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <TextBlock Text="{Binding Name}"/>
+                                            <TextBlock Text="{Binding Amount, StringFormat=c}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Button Content="Удалить запись" HorizontalAlignment="Stretch" Theme="{StaticResource DeleteButtonStyle}" Command="{Binding DeleteCommand}"/>
+                            <TextBlock Text="{Binding DeleteErrorMessage}" Foreground="#AC4034" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+            </TabControl>
         </StackPanel>
     </ScrollViewer>
 </Window>

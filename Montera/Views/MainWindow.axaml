@@ -1,146 +1,93 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Montera.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
-        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="1000"
-        x:Class="Montera.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="Montera"
-        WindowStartupLocation="CenterOwner"
-        Width="1280">
-
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
-    <SplitView IsPaneOpen="{Binding IsPaneOpen}"
-               OpenPaneLength="270"
-               CompactPaneLength="80"
-               DisplayMode="CompactInline"
-               Background="#232323"
-               PaneBackground="Transparent">
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Montera.ViewModels" x:Class="Montera.Views.MainWindow" x:DataType="vm:MainWindowViewModel"
+        xmlns:svg="clr-namespace:Avalonia.Svg.Skia;assembly=Avalonia.Svg.Skia"
+        Icon="/Assets/montera.ico"
+        Width="1300" Height="900" MinWidth="1010" MinHeight="620" Title="Montera" WindowStartupLocation="CenterScreen">
+    <Window.Styles>
+        <Style Selector="ListBoxItem, Button.side">
+            <Setter Property="Foreground" Value="#50645F"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="14 0"/>
+            <Setter Property="Margin" Value="0 2"/>
+            <Setter Property="CornerRadius" Value="11"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="#DEF3EA"/>
+            <Setter Property="Foreground" Value="#086D53"/>
+        </Style>
+        <Style Selector="ListBoxItem /template/ Border#SelectionIndicator">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        <Style Selector="Path.nav">
+            <Setter Property="Stroke" Value="#40685D"/>
+            <Setter Property="StrokeThickness" Value="1.7"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="StrokeJoin" Value="Round"/>
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+        </Style>
+    </Window.Styles>
+    <SplitView IsPaneOpen="{Binding IsPaneOpen}" OpenPaneLength="218" CompactPaneLength="80" DisplayMode="CompactInline" PaneBackground="White">
         <SplitView.Pane>
-            <Border Background="#2A2A2A" CornerRadius="0, 20, 20, 0" BorderThickness="0 0 1 0" BorderBrush="#3F3F3F">
-                <Grid RowDefinitions="*, Auto" Margin="15 40">
-                    <!-- Основной контент -->
-                    <StackPanel Spacing="10" Orientation="Vertical" Grid.Row="0">
-                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0 0 0 30">
-                            <Image Source="{Binding Logo}" Height="65" RenderOptions.BitmapInterpolationMode="MediumQuality" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                            <TextBlock Text="Montera" FontSize="24" FontWeight="SemiBold"
-                                       FontFamily="{StaticResource PoppinsFont}"
-                                       VerticalAlignment="Center"/>
+            <Border Padding="14 0" BorderBrush="#E1E9E6" BorderThickness="0 0 1 0">
+                <Grid RowDefinitions="100,*,Auto,88">
+                    <Button Classes="flat" Padding="9 0" Height="56" Command="{Binding TriggerPaneCommand}" ToolTip.Tip="Свернуть или развернуть меню">
+                        <StackPanel Orientation="Horizontal" Spacing="9">
+                            <Svg Path="/Assets/logo_compact.svg" Height="35" Width="35" Stretch="Uniform"/>
+                            <TextBlock FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Foreground="#143B32" Text="Montera" IsVisible="{Binding IsPaneOpen}"/>
                         </StackPanel>
-                        <Separator Background="#3F3F3F" Margin="0 0 0 40"/>
-                        <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
-                            <ListBox.Styles>
-                                <!-- Базовый стиль для всех ListBoxItem -->
-                                <Style Selector="ListBoxItem">
-                                    <Setter Property="Background" Value="#262626"/>
-                                    <Setter Property="Foreground" Value="#FFFFFF"/>
-                                    <Setter Property="BorderThickness" Value="0"/>
-                                    <Setter Property="Padding" Value="12, 10"/>
-                                    <Setter Property="CornerRadius" Value="12"/>
-                                    <Setter Property="Margin" Value="0, 0, 0, 15"/>
-                                    
-                                    <Setter Property="Transitions">
-                                        <Setter.Value>
-                                            <Transitions>
-                                                <BrushTransition Property="Background" Duration="0:0:0.7" Easing="QuarticEaseInOut"/>
-                                            </Transitions>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                                
-                                <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
-                                    <Setter Property="Transitions">
-                                        <Setter.Value>
-                                            <Transitions>
-                                                <BrushTransition Property="Background" Duration="0:0:0.2" Easing="QuarticEaseInOut"/>
-                                            </Transitions>
-                                        </Setter.Value>
-                                    </Setter>
-                                    
-                                    <Setter Property="Background">
-                                        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
-                                            <GradientStop Color="#EB4F77" Offset="0.0"/>
-                                            <GradientStop Color="#EB9F78" Offset="1.0"/>
-                                        </LinearGradientBrush>
-                                    </Setter>
-                                </Style>
-                                
-                                <!-- Стиль для выбранного элемента -->
-                                <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
-                                    <Setter Property="Transitions">
-                                        <Setter.Value>
-                                            <Transitions>
-                                                <BrushTransition Property="Background" Duration="0:0:0.3" Easing="QuarticEaseInOut"/>
-                                            </Transitions>
-                                        </Setter.Value>
-                                    </Setter>
-                                    
-                                    <Setter Property="Background">
-                                        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
-                                            <GradientStop Color="#FF4F76" Offset="0.0"/>
-                                            <GradientStop Color="#FFB27D" Offset="1.0"/>
-                                        </LinearGradientBrush>
-                                    </Setter>
-                                    <Setter Property="Foreground" Value="#FFFFFF"/>
-                                </Style>
-                            </ListBox.Styles>
-                            
+                    </Button>
+                    <StackPanel Grid.Row="1">
+                        <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}" Background="Transparent" SelectionMode="AlwaysSelected" Padding="0">
                             <ListBox.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:ListItemTemplate}">
-                                    <StackPanel Spacing="10" Orientation="Horizontal">
-                                        <Image Source="{Binding ImageLink}"
-                                               Width="24"
-                                               Height="24"
-                                               VerticalAlignment="Center"/>
-                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center"
-                                                   IsVisible="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).IsPaneOpen}" />
+                                <DataTemplate x:DataType="vm:ListItemTemplate">
+                                    <StackPanel Orientation="Horizontal" Spacing="12" ToolTip.Tip="{Binding Label}">
+                                        <Path Classes="nav" Data="{Binding Icon}"/>
+                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center" IsVisible="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).IsPaneOpen}"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
+                        <Border Height="1" Background="#E8EEEB" Margin="12 18"/>
+                        <Button Classes="flat side" Command="{Binding OpenCategoriesCommand}" ToolTip.Tip="Категории">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Path Classes="nav" Data="M3 3H12L22 13L13 22L3 12Z M9 8A1 1 0 1 1 7 8A1 1 0 1 1 9 8"/>
+                                <TextBlock Text="Категории" IsVisible="{Binding IsPaneOpen}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
-                    
-                    <!-- Нижний контент -->
-                    <StackPanel Spacing="10" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Row="1">
-                        <dialogHostAvalonia:DialogHost x:Name="RootDialogHost" Identifier="RestartDialogHost" CloseOnClickAway="True">
-                        <Border Background="#222222" Width="42" Height="42" CornerRadius="12">
-                            <Button Command="{Binding ReloadCommand}" Background="Transparent">
-                                <Image Source="/Assets/reload_icon.png" Width="24" Height="24"/>
-                            </Button>
-                        </Border>
-                        </dialogHostAvalonia:DialogHost>
-                        
-                        <Border Background="#222222" Width="42" Height="42" CornerRadius="12">
-                            <Button Command="{Binding OpenCategoriesCommand}" Background="Transparent">
-                                <Image Source="/Assets/icon_categories.png" Width="24" Height="24"/>
-                            </Button>
-                        </Border>
-                        
-                        <Border Background="#222222" Width="42" Height="42" CornerRadius="12">
-                            <Button Command="{Binding OpenUsersWindowCommand}" Background="Transparent">
-                                <Image Source="/Assets/users_icon.png" Width="24" Height="24"/>
-                            </Button>
-                        </Border>
-                        <Border Background="#222222" Width="42" Height="42" CornerRadius="12">
-                            <Button Command="{Binding TriggerPaneCommand}" Background="Transparent">
-                                <Image Source="/Assets/icon_Bar_Left.png" Width="24" Height="24"/>
-                            </Button>
-                        </Border>
-                    </StackPanel>
+                    <Button Grid.Row="2" Classes="flat side" Command="{Binding ReloadCommand}" ToolTip.Tip="Сбросить данные">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Path Classes="nav" Data="M3 7H21 M9 7V3H15V7 M6 7L7 21H17L18 7 M10 11V17 M14 11V17"/>
+                            <TextBlock Text="Сброс данных" IsVisible="{Binding IsPaneOpen}" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                    <Border Grid.Row="3" BorderThickness="0 1 0 0" BorderBrush="#E8EEEB" Margin="0 8 0 0">
+                        <Button Classes="flat" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="6" Command="{Binding OpenUsersWindowCommand}" ToolTip.Tip="Управление профилями">
+                            <Grid ColumnDefinitions="40,*,Auto">
+                                <Border Background="#DCF0E5" CornerRadius="20" Height="40">
+                                    <TextBlock Text="{Binding Initial}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="10 0" IsVisible="{Binding IsPaneOpen}">
+                                    <TextBlock Text="{Binding Profile}" Foreground="#193D33" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Classes="note" Text="Мой профиль" FontSize="12" FontWeight="Normal"/>
+                                </StackPanel>
+                                <Path Grid.Column="2" Classes="nav" Data="M7 9L12 4L17 9 M7 15L12 20L17 15" IsVisible="{Binding IsPaneOpen}"/>
+                            </Grid>
+                        </Button>
+                    </Border>
                 </Grid>
             </Border>
         </SplitView.Pane>
-    
-        <SplitView.Content>
-            <TransitioningContentControl Content="{Binding CurrentPage}" Margin="40 20"/>
-        </SplitView.Content>
+        <TransitioningContentControl Content="{Binding CurrentPage}" Margin="32 0"
+                                     HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <TransitioningContentControl.PageTransition>
+                <CrossFade Duration="0:0:0.2"/>
+            </TransitioningContentControl.PageTransition>
+        </TransitioningContentControl>
     </SplitView>
-    
 </Window>

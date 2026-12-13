@@ -154,7 +154,7 @@ public class BalanceWindowViewModel : ReactiveObject
     private void AddTransactionLog(string description, decimal amount)
     {
         var type = amount >= 0 ? "Доход" : "Расход";
-        
+
         _db.InsertTransaction(new DataModel.Transaction
         {
             UserId      = _currentUserId,

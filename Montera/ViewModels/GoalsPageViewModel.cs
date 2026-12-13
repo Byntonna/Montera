@@ -1,12 +1,9 @@
 ﻿using System;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Data.Converters;
-using Avalonia.Media;
 using CommunityToolkit.Mvvm.Input;
 using LiteDB;
 using Montera.Data;
@@ -92,80 +89,5 @@ public class GoalsPageViewModel : ViewModelBase
                 ? desktop.MainWindow 
                 : null)!
         );
-    }
-}
-
-
-public class GoalReachedToTextConverter : IValueConverter
-{
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        return (bool)value! ? "Цель достигнута" : "Осталось";
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
-    }
-}
-
-public class GoalReachedToColorConverter : IValueConverter
-{
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        return (bool)value! ? Brushes.PaleGreen : Brushes.White;
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
-    }
-}
-
-public class BorderGoalReachedToColorConverter : IValueConverter
-{
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        return (bool)value! ? Brushes.PaleGreen : Brushes.CornflowerBlue;
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
-    }
-}
-
-public class GoalReachedToGradientConverter : IValueConverter
-{
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        var lightGreen = Color.Parse("#90EE90");
-        var darkGreen = Color.Parse("#71BE59");
-        var lightOrange = Color.Parse("#FFB27D");
-        var redColor = Color.Parse("#FF4F76");
-        if ((bool)value!)
-        {
-            return new LinearGradientBrush
-            {
-                GradientStops =
-                [
-                    new GradientStop { Color = lightGreen, Offset = 0.0 },
-                    new GradientStop { Color = darkGreen, Offset = 1.0 }
-                ]
-            };
-        }
-        return new LinearGradientBrush
-            {
-                GradientStops =
-                [
-                    new GradientStop { Color = lightOrange, Offset = 0.0 },
-                    new GradientStop { Color = redColor, Offset = 1.0 }
-                ]
-            };
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
     }
 }

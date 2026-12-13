@@ -6,65 +6,45 @@
              mc:Ignorable="d" d:DesignWidth="1010" d:DesignHeight="500"
              x:DataType="vm:HistoryPageViewModel"
              x:Class="Montera.Views.HistoryPageView">
-    <ScrollViewer>
-        <StackPanel>
-            <TextBlock Text="История" FontSize="32" FontFamily="{StaticResource PoppinsFont}" FontWeight="Bold" Margin="0 30 0 40"/>
-            
-            <Border CornerRadius="12"
-            HorizontalAlignment="Left"
-            BorderBrush="#3F3F3F"
-            BorderThickness="1"
-            MinWidth="600"
-            Background="#2a2a2a">
-                <DataGrid Margin="10" ItemsSource="{Binding Transactions}"
-                          AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All"
-                          BorderThickness="0" BorderBrush="#3F3F3F" CanUserResizeColumns="True" MinWidth="600" HorizontalAlignment="Left">
+    <Grid Margin="0 28" RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="*,Auto" Margin="0 0 0 20">
+            <TextBlock Classes="heading" Text="История операций"/>
+            <Button Grid.Column="1" Theme="{StaticResource SecondaryButton}" Content="Экспорт в CSV"
+                    Command="{Binding ExportHistory}" IsEnabled="{Binding !!Transactions.Count}"/>
+        </Grid>
+        <Border Grid.Row="1" Classes="card" Padding="12">
+            <Grid>
+                <DataGrid ItemsSource="{Binding Transactions}" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal"
+                          RowHeight="54" HorizontalGridLinesBrush="#E6EEEA" BorderThickness="0" CanUserResizeColumns="True" CanUserSortColumns="True">
                     <DataGrid.Styles>
                         <Style Selector="DataGridColumnHeader">
-                            <Setter Property="Background" Value="#212121"/>
-                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                            <Setter Property="CornerRadius" Value="5 5 0 0"/>
+                            <Setter Property="Background" Value="#EFF6F3"/>
+                            <Setter Property="Foreground" Value="#37584C"/>
                         </Style>
                     </DataGrid.Styles>
-                    
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Дата"
-                                            Binding="{Binding Date, StringFormat=\{0:dd.MM.yyyy HH:mm:ss\}}" MinWidth="170"/>
-                        <DataGridTextColumn Header="Сумма"
-                                            Binding="{Binding Amount, StringFormat=\{0:C\}}" MinWidth="130"/>
-                        <DataGridTextColumn Header="Категория"
-                                            Binding="{Binding Category}" MinWidth="130"/>
-                        <DataGridTextColumn Header="Тип"
-                                            Binding="{Binding Type}" MinWidth="120"/>
-                        <DataGridTextColumn Header="Описание"
-                                            Binding="{Binding Description}" MinWidth="200"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=\{0:dd.MM.yyyy HH:mm:ss\}}" Width="180"/>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="100"/>
+                        <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="*"/>
+                        <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="1.4*"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat=\{0:C\}}" Width="140"/>
                     </DataGrid.Columns>
-                    </DataGrid>
-                </Border>
-            <StackPanel Orientation="Horizontal" Margin="0 30 0 0" Spacing="10">
-                <Button Theme="{StaticResource DeleteButtonStyle}" Command="{Binding ClearHistory}" Content="Очистить историю" HorizontalAlignment="Left"/>
-                <Button Theme="{StaticResource SecondGradientButtonStyle}"
-                        Command="{Binding ExportHistory}"
-                        HorizontalAlignment="Left">
-
-                    <!-- Содержимое кнопки -->
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                        <!-- Картинка слева -->
-                        <Image Source="/Assets/icon_export.png"
-                               Width="20" Height="20"/>
-
-                        <!-- Текст -->
-                        <TextBlock Text="Экспорт в .csv"
-                                   VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-            </StackPanel>
-            
-            <TextBlock Text="❗При очистке истории, графики во вкладке&#10;аналитики будут сброшены!"
-                       Margin="0 15"
-                       FontSize="14"
-                       Foreground="#78FFFFFF"
-                       FontWeight="Light"/>
-        </StackPanel>
-    </ScrollViewer>
+                </DataGrid>
+                <TextBlock Classes="note" Text="Операций пока нет" IsVisible="{Binding !Transactions.Count}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="2" Margin="0 18 0 0">
+            <TextBlock Classes="note" Text="Очистка истории также сбросит графики в аналитике." VerticalAlignment="Center"/>
+            <Button Theme="{StaticResource DeleteButtonStyle}" Content="Очистить историю" HorizontalAlignment="Right" IsEnabled="{Binding !!Transactions.Count}">
+                <Button.Flyout>
+                    <Flyout>
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Удалить все операции этого профиля?"/>
+                            <Button Theme="{StaticResource DeleteButtonStyle}" HorizontalAlignment="Stretch" Command="{Binding ClearHistory}" Content="Удалить историю" IsEnabled="{Binding !!Transactions.Count}"/>
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
+        </Grid>
+    </Grid>
 </UserControl>

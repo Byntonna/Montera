@@ -6,74 +6,62 @@
         mc:Ignorable="d" d:DesignWidth="350" d:DesignHeight="450"
         x:Class="Montera.Views.EditGoalWindow"
         x:DataType="vm:EditGoalWindowViewModel"
-        TransparencyLevelHint="AcrylicBlur"
-        Background="Transparent"
+        Background="#F4F7F6"
         Width="350"
         Height="450"
         WindowStartupLocation="CenterOwner"
-        ExtendClientAreaToDecorationsHint="True"
-        Icon="/Assets/avalonia-logo.ico"
         Title="Редактирование цели">
     <StackPanel Margin="30" Spacing="15" HorizontalAlignment="Center">
-    <ExperimentalAcrylicBorder IsHitTestVisible="False">
-        <ExperimentalAcrylicBorder.Material>
-            <ExperimentalAcrylicMaterial
-                BackgroundSource="Digger"
-                TintColor="Black"
-                TintOpacity="1"
-                MaterialOpacity="0.8" />
-        </ExperimentalAcrylicBorder.Material>
-    </ExperimentalAcrylicBorder>
 
     <TextBlock Text="Редактировать цель"
                FontWeight="Bold"
-               FontFamily="{StaticResource PoppinsFont}"
+               FontFamily="{StaticResource InterFont}"
                FontSize="24"
                HorizontalAlignment="Center"
                Margin="0 0 0 10"/>
 
-    <Border CornerRadius="20" Background="#4D000000" Padding="20" Width="300" BorderBrush="#383838" BorderThickness="1">
+    <Border CornerRadius="20" Background="White" Padding="20" Width="300" BorderBrush="#DFE8E3" BorderThickness="1">
         <StackPanel Spacing="12">
-            <TextBlock Text="Название" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
-            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" 
-                     MinWidth="250" 
-                     HorizontalAlignment="Center" 
-                     Padding="8" 
-                     BorderThickness="1" 
+            <TextBlock Text="Название" FontSize="14" FontWeight="SemiBold" Foreground="#375248" />
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                     MinWidth="250"
+                     HorizontalAlignment="Center"
+                     Padding="8"
+                     BorderThickness="1"
                      CornerRadius="6" />
 
-            <TextBlock Text="Сумма" FontSize="16" FontWeight="SemiBold" Foreground="Gainsboro" />
+            <TextBlock Text="Сумма" FontSize="14" FontWeight="SemiBold" Foreground="#375248" />
             <TextBox Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}"
-                     MinWidth="250" 
-                     HorizontalAlignment="Center" 
-                     Padding="8" 
-                     BorderThickness="1" 
+                     MinWidth="250"
+                     HorizontalAlignment="Center"
+                     Padding="8"
+                     BorderThickness="1"
                      CornerRadius="6" />
 
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="10 15 10 10">
-                <Button Theme="{StaticResource SecondGradientButtonStyle}"
-                        Content="Добавить" 
+                <Button Theme="{StaticResource SecondaryButton}"
+                        Content="Добавить"
                         Command="{Binding SumUpChanges}"
                         IsEnabled="{Binding CanAdd}"
-                        Width="120" 
-                        Height="40" 
+                        Width="120"
+                        Height="40"
                         CornerRadius="10" />
 
-                <Button Theme="{StaticResource SecondGradientButtonStyle}"
-                        Content="Вычесть" 
+                <Button Theme="{StaticResource SecondaryButton}"
+                        Content="Вычесть"
                         Command="{Binding SubtractChanges}"
                         IsEnabled="{Binding CanSubtract}"
-                        Width="120" 
-                        Height="40" 
+                        Width="120"
+                        Height="40"
                         CornerRadius="10" />
             </StackPanel>
 
-            <Button Theme="{StaticResource DeleteButtonStyle}" 
-                    Content="Удалить цель" 
+            <Button Theme="{StaticResource DeleteButtonStyle}"
+                    Content="Удалить цель"
                     Command="{Binding DeleteGoal}"
                     HorizontalAlignment="Center"
                     Width="200"
-                    Height="42" 
+                    Height="42"
                     CornerRadius="15" />
         </StackPanel>
     </Border>

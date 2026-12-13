@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Media;
 using Montera.Data;
 using Montera.Models;
 using Montera.ViewModels;
@@ -17,11 +15,6 @@ public partial class EnterNameWindow : Window
     {
         InitializeComponent();
         _db = db;
-        
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-        {
-            Background = new SolidColorBrush(Color.Parse("#1C1C1C"));
-        }
 
         Closing += Window_Closing;
     }
@@ -35,10 +28,14 @@ public partial class EnterNameWindow : Window
     {
         var name = this.FindControl<TextBox>("NameTextBox")?.Text;
         var text = this.FindControl<TextBox>("BalanceTextBox")?.Text;
+    
+        if (string.IsNullOrWhiteSpace(name) || !decimal.TryParse(text, out var startedBalance))
+        {
+            Validation.Text = "Укажите имя и начальный баланс числом.";
+            Validation.IsVisible = true;
+            return;
+        }
 
-        if (string.IsNullOrWhiteSpace(name) ||
-            string.IsNullOrWhiteSpace(text) ||
-            !decimal.TryParse(text, out var startedBalance)) return;
         var user = new DataModel.User
         {
             Name    = name,
