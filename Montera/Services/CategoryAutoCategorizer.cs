@@ -46,10 +46,10 @@ namespace Montera.Services
                 return existingInMemory;
 
             // 2. есть ли категория в БД?
-            if (_db.CategoryExists(categoryName))
+            if (_db.CategoryExists(categoryName, _userId))
             {
                 var dbCat = _db.GetAllCategories()
-                               .First(c => c.Name == categoryName);
+                               .First(c => c.UserId == _userId && c.Name == categoryName);
 
                 // обязательно добавляем в ObservableCollection,
                 // чтобы ComboBox видел эту запись и мог выбрать её

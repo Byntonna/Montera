@@ -1,6 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
+using System.Linq;
 using System.IO;
 using CommunityToolkit.Mvvm.Input;
 using Montera.Data;
@@ -78,7 +78,16 @@ public partial class UsersWindowViewModel : ViewModelBase
     {
         if (SelectedUser is null) return;
 
-        _db.DeleteUser(SelectedUser.Id);
+        var userId = SelectedUser.Id;
+        var isActiveUser = AppSettingsManager.ResolveCurrentUser(_db)?.Id == userId;
+        _db.DeleteUser(userId);
+        if (isActiveUser)
+        {
+            AppSettingsManager.SaveSettings(new AppSettingsModel
+            {
+                SelectedUserId = AppSettingsManager.ResolveCurrentUser(_db)?.Id.ToString()
+            });
+        }
         ReloadUsers();
     }
 
@@ -106,18 +115,42 @@ public static class AppSettingsManager
 
     public static void SaveSettings(AppSettingsModel settings)
     {
-        var json = STJ.JsonSerializer.Serialize(settings); // System.Text.Json
-        File.WriteAllText(SettingsFile, json);
+        var temporaryFile = $"{SettingsFile}.{Guid.NewGuid():N}.tmp";
+        try
+        {
+            File.WriteAllText(temporaryFile, STJ.JsonSerializer.Serialize(settings));
+            File.Move(temporaryFile, SettingsFile, overwrite: true);
+        }
+        finally
+        {
+            File.Delete(temporaryFile);
+        }
     }
 
     public static AppSettingsModel LoadSettings()
     {
-        if (!File.Exists(SettingsFile))
+        try
+        {
+            return STJ.JsonSerializer.Deserialize<AppSettingsModel>(File.ReadAllText(SettingsFile))
+                   ?? new AppSettingsModel();
+        }
+        catch (FileNotFoundException)
+        {
             return new AppSettingsModel();
-        
-        var json = File.ReadAllText(SettingsFile);
-        return STJ.JsonSerializer.Deserialize<AppSettingsModel>(json)
-               ?? new AppSettingsModel();
+        }
+        catch (STJ.JsonException)
+        {
+            return new AppSettingsModel();
+        }
+    }
+
+    public static DataModel.User? ResolveCurrentUser(LiteDbData db)
+    {
+        var selectedUserId = LoadSettings().SelectedUserId;
+        var users = db.GetAllUsers();
+        return users.FirstOrDefault(user =>
+                   string.Equals(user.Id.ToString(), selectedUserId, StringComparison.OrdinalIgnoreCase))
+               ?? users.FirstOrDefault();
     }
 
     public static void DeleteSettings()

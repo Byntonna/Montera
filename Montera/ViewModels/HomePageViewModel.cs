@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using Avalonia;
@@ -185,47 +184,17 @@ public class HomePageViewModel : ViewModelBase
         LoadGoals();
         LoadDeadlines();
         LoadIncomeDeadlines();
-        
+
         ProcessDeadlines(0);
         ProcessDeadlines(1);
     }
-    
+
     private void LoadUserNameAndBalance()
     {
-        var settings = AppSettingsManager.LoadSettings();
-
-        DataModel.User? currentUser = null;
-
-        // 2) Если там есть SelectedUserId, пытаемся найти такого пользователя в базе:
-        if (!string.IsNullOrWhiteSpace(settings.SelectedUserId))
-        {
-            try
-            {
-                var userIdFromSettings = new ObjectId(settings.SelectedUserId);
-                currentUser = _db.GetAllUsers().FirstOrDefault(u => u.Id == userIdFromSettings);
-            }
-            catch (Exception)
-            {
-                // ignored
-            }
-        }
-
-        // 3) Если всё ещё null (не найден или не было сохранено), берём первого
-        currentUser ??= _db.GetAllUsers().FirstOrDefault();
-
-        // 4) Присваиваем данные
-        if (currentUser != null)
-        {
-            UserName = currentUser.Name;
-            Balance = currentUser.Balance;
-            CurrentUserId = currentUser.Id; // Чтобы дальше фильтровать записи именно для этого пользователя
-        }
-        else
-        {
-            UserName = "Null";
-            Balance = 0;
-            // _currentUserId = default(ObjectId); // Можно проставить Empty
-        }
+        var currentUser = AppSettingsManager.ResolveCurrentUser(_db);
+        UserName = currentUser?.Name;
+        Balance = currentUser?.Balance ?? 0;
+        CurrentUserId = currentUser?.Id;
     }
 
 
@@ -234,7 +203,7 @@ public class HomePageViewModel : ViewModelBase
         Deadlines = new ObservableCollection<DeadlineViewModel>(
             _db.GetAllExpenses()
                 .Where(e => e.UserId == CurrentUserId && e.Deadline.HasValue)
-                .Select(e => new DeadlineViewModel(e, _db))
+                .Select(e => new DeadlineViewModel(e))
         );
 
         _isVisibleNoDeadlines = Deadlines.Count <= 0;
@@ -248,7 +217,7 @@ public class HomePageViewModel : ViewModelBase
         var user = _db.GetUserById(CurrentUserId);
         Balance = user?.Balance ?? 0;
     }
-    
+
     private void ProcessDeadlines(int number)
     {
         if (CurrentUserId == null) return;
@@ -273,9 +242,9 @@ public class HomePageViewModel : ViewModelBase
                     Type = "Расход",
                     Description = $"Автосписание: {exp.Name}"
                 });
-                
-                if (exp.IsRegularMonthly) exp.Deadline = exp.Deadline.Value.AddMonths(1);
-                else if (exp.IsRegularWeekly) exp.Deadline = exp.Deadline.Value.AddDays(7);
+
+                if (exp.IsRegularMonthly) exp.Deadline = exp.Deadline?.AddMonths(1);
+                else if (exp.IsRegularWeekly) exp.Deadline = exp.Deadline?.AddDays(7);
                 else exp.Deadline = null;
                 _db.UpdateExpense(exp);
             }
@@ -298,8 +267,8 @@ public class HomePageViewModel : ViewModelBase
                     Type = "Доход",
                     Description = $"Автоначисление: {inc.Name}"
                 });
-                if (inc.IsRegularMonthly) inc.Deadline = inc.Deadline.Value.AddMonths(1);
-                else if (inc.IsRegularWeekly) inc.Deadline = inc.Deadline.Value.AddDays(7);
+                if (inc.IsRegularMonthly) inc.Deadline = inc.Deadline?.AddMonths(1);
+                else if (inc.IsRegularWeekly) inc.Deadline = inc.Deadline?.AddDays(7);
                 else inc.Deadline = null;
                 _db.UpdateIncome(inc);
             }
@@ -407,8 +376,8 @@ public class HomePageViewModel : ViewModelBase
     {
         IncomeDeadlines = new ObservableCollection<DeadlineIncomeViewModel>(
             _db.GetAllIncomes()
-                .Where(income => income.Deadline.HasValue && income.UserId == CurrentUserId)
-                .Select(income => new DeadlineIncomeViewModel(income, _db))
+                .Where(income => CurrentUserId is not null && income.Deadline.HasValue && income.UserId == CurrentUserId)
+                .Select(income => new DeadlineIncomeViewModel(income))
         );
         IsVisibleNoIncomeDeadlines = IncomeDeadlines.Count <= 0;
         OnPropertyChanged(nameof(IsVisibleNoIncomeDeadlines));
@@ -419,7 +388,7 @@ public class HomePageViewModel : ViewModelBase
         Incomes.Clear();
 
         var incomes = _db.GetAllIncomes()
-            .Where(e => e.UserId == CurrentUserId)
+            .Where(e => CurrentUserId is not null && e.UserId == CurrentUserId)
             .ToList();
         TotalIncomes = incomes.Sum(e => e.Amount);
 
@@ -548,83 +517,17 @@ public class HomePageViewModel : ViewModelBase
     }
 }
 
-public class DeadlineViewModel : INotifyPropertyChanged
+public class DeadlineViewModel(DataModel.Expense expense)
 {
-    private readonly LiteDbData _db;
-    private DataModel.Expense Expense { get; }
-    public bool IsDeadlineExpired
-    {
-        get
-        {
-            if (Expense.Deadline == null || Expense.IsRegularMonthly || Expense.IsRegularWeekly) return false;
-            
-            var daysLeft = (Expense.Deadline.Value.Date - DateTime.Today).Days;
-            return daysLeft < 0;
-        }
-    }
+    private int? DaysLeft => DeadlineDisplay.GetDaysLeft(
+        expense.Deadline, expense.IsRegularMonthly, expense.IsRegularWeekly, DateTime.Today);
 
-    private string _isDeadlineRefresh;
-    public string IsDeadlineRefresh
-    {
-        get => _isDeadlineRefresh;
-        set
-        {
-            _isDeadlineRefresh = value;
-            OnPropertyChanged(nameof(IsDeadlineRefresh));
-        }
-    }
-
-    public DeadlineViewModel(DataModel.Expense expense, LiteDbData db)
-    {
-        Expense = expense;
-        _db = db;
-    }
-
-    public string DeadlineInfo
-    {
-        get
-        {
-            if (!Expense.Deadline.HasValue)
-                return "Нет дедлайна";
-
-            DateTimeOffset deadline = Expense.Deadline.Value;
-            if (Expense.IsRegularMonthly)
-            {
-                while (deadline.Date < DateTime.Today)
-                {
-                    deadline = deadline.AddMonths(1);
-                }
-                IsDeadlineRefresh = "• Ежемесячный расход";
-            }
-            else if (Expense.IsRegularWeekly)
-            {
-                while (deadline.Date < DateTime.Today)
-                {
-                    deadline = deadline.AddDays(7);
-                }
-                IsDeadlineRefresh = "• Еженедельный расход";
-            }
-
-            var daysLeft = (deadline.Date - DateTime.Today).Days;
-            return daysLeft switch
-            {
-                > 0 => $"Осталось {daysLeft} дней",
-                0 => "Дедлайн сегодня",
-                _ => $"Просрочено на {-daysLeft} дней"
-            };
-        }
-    }
-
-
-    public decimal DeadlineSum => Expense.Amount;
-
-    public string DeadlineName => Expense.Name + " • " + Expense.Category;
-
-    public event PropertyChangedEventHandler? PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
+    public bool IsDeadlineExpired => DaysLeft < 0;
+    public string DeadlineInfo => DeadlineDisplay.Format(DaysLeft);
+    public string IsDeadlineRefresh => expense.IsRegularMonthly ? "• Ежемесячный расход"
+        : expense.IsRegularWeekly ? "• Еженедельный расход" : string.Empty;
+    public decimal DeadlineSum => expense.Amount;
+    public string DeadlineName => expense.Name + " • " + expense.Category;
 }
 
 public class BorderExpenseExpiredToColorConverter : IValueConverter
@@ -675,68 +578,46 @@ public class BackgroundExpenseExpiredToGradientConverter : IValueConverter
     }
 }
 
-public class DeadlineIncomeViewModel : INotifyPropertyChanged
+public class DeadlineIncomeViewModel(DataModel.Income income)
+{
+    private int? DaysLeft => DeadlineDisplay.GetDaysLeft(
+        income.Deadline, income.IsRegularMonthly, income.IsRegularWeekly, DateTime.Today);
+
+    public bool IsDeadlineExpired => DaysLeft < 0;
+    public string DeadlineInfo => DeadlineDisplay.Format(DaysLeft);
+    public decimal DeadlineSum => income.Amount;
+    public string DeadlineName => income.Name + " • " + income.Category;
+}
+
+internal static class DeadlineDisplay
+{
+    internal static int? GetDaysLeft(DateTimeOffset? deadline, bool monthly, bool weekly, DateTime today)
     {
-        private readonly LiteDbData _db;
-        private DataModel.Income Income { get; }
+        if (deadline is null)
+            return null;
 
-        public DeadlineIncomeViewModel(DataModel.Income income, LiteDbData db)
+        var date = deadline.Value.Date;
+        if (date < today && monthly)
         {
-            Income = income;
-            _db = db;
+            var months = (today.Year - date.Year) * 12 + today.Month - date.Month;
+            var occurrence = date.AddMonths(months);
+            date = occurrence < today ? date.AddMonths(months + 1) : occurrence;
+        }
+        else if (date < today && weekly)
+        {
+            var daysElapsed = (today - date).Days;
+            var daysUntilNextOccurrence = (7 - daysElapsed % 7) % 7;
+            return daysUntilNextOccurrence;
         }
 
-        public bool IsDeadlineExpired
-        {
-            get
-            {
-                if (Income.Deadline == null || Income.IsRegularMonthly || Income.IsRegularWeekly) return false;
-                var daysLeft = (Income.Deadline.Value.Date - DateTime.Today).Days;
-                return daysLeft < 0;
-            }
-        }
-
-        public string DeadlineInfo
-        {
-            get
-            {
-                if (!Income.Deadline.HasValue)
-                    return "Нет дедлайна";
-
-                DateTimeOffset deadline = Income.Deadline.Value;
-
-                if (Income.IsRegularMonthly)
-                {
-                    while (deadline.Date < DateTime.Today)
-                    {
-                        deadline = deadline.AddMonths(1);
-                    }
-                }
-                else if (Income.IsRegularWeekly)
-                {
-                    while (deadline.Date < DateTime.Today)
-                    {
-                        deadline = deadline.AddDays(7);
-                    }
-                }
-
-                var daysLeft = (deadline.Date - DateTime.Today).Days;
-                return daysLeft switch
-                {
-                    > 0 => $"Осталось {daysLeft} дней",
-                    0 => "Дедлайн сегодня",
-                    _ => $"Просрочено на {-daysLeft} дней"
-                };
-            }
-        }
-
-        public decimal DeadlineSum => Income.Amount;
-
-        public string DeadlineName => Income.Name + " • " + Income.Category;
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
+        return (date - today).Days;
     }
+
+    internal static string Format(int? daysLeft) => daysLeft switch
+    {
+        null => "Нет дедлайна",
+        > 0 => $"Осталось {daysLeft} дней",
+        0 => "Дедлайн сегодня",
+        _ => $"Просрочено на {-daysLeft} дней"
+    };
+}

@@ -179,19 +179,11 @@ public class LiteDbData
         return categories.FindAll().ToList();
     }
     
-    public bool CategoryExists(string categoryName)
+    public bool CategoryExists(string categoryName, ObjectId userId)
     {
         using var db = new LiteDatabase(_databasePath);
         var categories = db.GetCollection<DataModel.Category>("categories");
-        return categories.Exists(c => c.Name == categoryName);
-    }
-
-    public ObjectId GetCategoryByName(string categoryName)
-    {
-        using var db = new LiteDatabase(_databasePath);
-        var categories = db.GetCollection<DataModel.Category>("categories");
-        var category = categories.FindOne(c => c.Name == categoryName);
-        return category?.Id ?? ObjectId.Empty;
+        return categories.Exists(c => c.UserId == userId && c.Name == categoryName);
     }
 
     public void UpdateCategory(DataModel.Category category)

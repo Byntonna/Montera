@@ -36,7 +36,7 @@ public class GoalsPageViewModel : ViewModelBase
     public GoalsPageViewModel(LiteDbData db)
     {
         _db = db;
-        LoadCurrentUserId();
+        CurrentUserId = AppSettingsManager.ResolveCurrentUser(db)?.Id;
         UpdateGoalsList();
     }
 
@@ -51,21 +51,10 @@ public class GoalsPageViewModel : ViewModelBase
         }
     }
     
-    private void LoadCurrentUserId()
-    {
-        var settings = AppSettingsManager.LoadSettings();
-        ObjectId? userId = null;
-        try
-        {
-            userId = new ObjectId(settings.SelectedUserId);
-        }
-        catch { /* ignored */ }
-
-        CurrentUserId = userId ?? _db.GetAllUsers().FirstOrDefault()?.Id; 
-    }
-
     public void AddGoal()
     {
+        if (CurrentUserId is null) return;
+
         var goalWindow = new AddGoalWindow();
         var viewModel = new AddGoalWindowViewModel(_db, UpdateGoalsList, CurrentUserId);
 
@@ -82,7 +71,7 @@ public class GoalsPageViewModel : ViewModelBase
     private void UpdateGoalsList()
     {
         Goals = new ObservableCollection<DataModel.Goal>(_db.GetAllGoals()
-            .Where(g => g.UserId == CurrentUserId ));
+            .Where(g => CurrentUserId is not null && g.UserId == CurrentUserId));
         IsNothingToShow = Goals.Count == 0;
         
         OnPropertyChanged(nameof(DataModel.Goal.IsGoalReached));

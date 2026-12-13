@@ -56,8 +56,6 @@ public partial class EnterNameWindow : Window
             Description = "Стартовый остаток"
         });
 
-        AnalyticsPageViewModel.BalancePoints.Add((double)startedBalance);
-
         RestartApplication.Restart();
     }
 }

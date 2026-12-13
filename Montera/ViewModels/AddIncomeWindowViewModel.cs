@@ -59,7 +59,11 @@ namespace Montera.ViewModels
             set => SetProperty(ref _errorMessage, value);
         }
 
-        private bool CanDelete => SelectedCategory != null && SelectedIncome != null;
+        private bool CanDelete => _currentUserId is not null &&
+                                  SelectedCategory is not null &&
+                                  SelectedIncome is not null &&
+                                  SelectedIncome.UserId == _currentUserId &&
+                                  SelectedIncome.Category == SelectedCategory.Name;
 
         public enum ResetFrequencyType { None, Weekly, Monthly }
 
@@ -125,19 +129,19 @@ namespace Montera.ViewModels
             if (!decimal.TryParse(IncomeAmountString, out var sum) || sum <= 0)
                 return false;
 
-            return SelectedDeadline.HasValue;
+            return _currentUserId is not null && SelectedCategory.UserId == _currentUserId;
         }
 
-        partial void OnIncomeNameChanged(string oldValue, string newValue)
+        partial void OnIncomeNameChanged(string? oldValue, string newValue)
             => ProbableCategory = _categorizer.GetProbableCategory(newValue);
 
-        partial void OnCategoryTextChanged(string oldValue, string newValue)
+        partial void OnCategoryTextChanged(string? oldValue, string newValue)
             => ProbableCategory = _categorizer.GetProbableCategory(newValue);
 
         partial void OnSelectedCategoryChanged(DataModel.Category? oldValue, DataModel.Category? newValue)
             => FilterIncomesByCategory();
 
-        partial void OnProbableCategoryChanged(string oldValue, string newValue)
+        partial void OnProbableCategoryChanged(string? oldValue, string? newValue)
             => OnPropertyChanged(nameof(HasProbableCategory));
 
         private void SelectProbableCategory()
@@ -209,9 +213,9 @@ namespace Montera.ViewModels
 
         private void DeleteOnClick()
         {
-            if (SelectedIncome == null) return;
+            if (!CanDelete) return;
 
-            _db.DeleteIncome(SelectedIncome.Id);
+            _db.DeleteIncome(SelectedIncome!.Id);
             _db.InsertTransaction(new DataModel.Transaction
             {
                 UserId = _currentUserId ?? ObjectId.Empty,
@@ -229,11 +233,12 @@ namespace Montera.ViewModels
 
         private void FilterIncomesByCategory()
         {
+            SelectedIncome = null;
             FilteredIncomes.Clear();
             if (SelectedCategory == null) return;
 
             var list = _db.GetAllIncomes()
-                          .Where(i => i.Category == SelectedCategory.Name);
+                          .Where(i => _currentUserId is not null && i.UserId == _currentUserId && i.Category == SelectedCategory.Name);
             foreach (var inc in list)
                 FilteredIncomes.Add(inc);
         }

@@ -58,7 +58,11 @@ namespace Montera.ViewModels
             set => SetProperty(ref _errorMessage, value);
         }
 
-        private bool CanDelete => SelectedCategory != null && SelectedExpense != null;
+        private bool CanDelete => _currentUserId is not null &&
+                                  SelectedCategory is not null &&
+                                  SelectedExpense is not null &&
+                                  SelectedExpense.UserId == _currentUserId &&
+                                  SelectedExpense.Category == SelectedCategory.Name;
 
         public enum ResetFrequencyType { None, Weekly, Monthly }
         private ResetFrequencyType _selectedResetFrequency = ResetFrequencyType.Monthly;
@@ -119,24 +123,24 @@ namespace Montera.ViewModels
             if (!decimal.TryParse(ExpenseAmountString, out var sum) || sum <= 0)
                 return false;
 
-            return SelectedDeadline.HasValue;
+            return _currentUserId is not null && SelectedCategory.UserId == _currentUserId;
         }
 
-        partial void OnExpenseNameChanged(string oldValue, string newValue)
+        partial void OnExpenseNameChanged(string? oldValue, string newValue)
         {
             ProbableCategory = _categorizer.GetProbableCategory(newValue);
         }
 
-        partial void OnCategoryTextChanged(string oldValue, string newValue)
+        partial void OnCategoryTextChanged(string? oldValue, string newValue)
         {
             ProbableCategory = _categorizer.GetProbableCategory(newValue);
         }
-partial void OnSelectedCategoryChanged(DataModel.Category? oldValue, DataModel.Category? newValue)
+        partial void OnSelectedCategoryChanged(DataModel.Category? oldValue, DataModel.Category? newValue)
         {
             FilterExpensesByCategory();
         }
 
-        partial void OnProbableCategoryChanged(string oldValue, string newValue)
+        partial void OnProbableCategoryChanged(string? oldValue, string? newValue)
         {
             OnPropertyChanged(nameof(HasProbableCategory));
         }
@@ -153,7 +157,7 @@ partial void OnSelectedCategoryChanged(DataModel.Category? oldValue, DataModel.C
                 CategoryText = SelectedCategory?.Name ?? name;
                 ProbableCategory = null;
             }
-            catch (ArgumentException ex)
+            catch (ArgumentException)
             {
                 ErrorMessage = $"Невалидное имя категории: «{name}»";
             }
@@ -216,9 +220,9 @@ partial void OnSelectedCategoryChanged(DataModel.Category? oldValue, DataModel.C
 
         private void DeleteOnClick()
         {
-            if (SelectedExpense == null) return;
+            if (!CanDelete) return;
 
-            _db.DeleteExpense(SelectedExpense.Id);
+            _db.DeleteExpense(SelectedExpense!.Id);
             _db.InsertTransaction(new DataModel.Transaction
             {
                 UserId = _currentUserId ?? ObjectId.Empty,
@@ -235,9 +239,10 @@ partial void OnSelectedCategoryChanged(DataModel.Category? oldValue, DataModel.C
 
         private void FilterExpensesByCategory()
         {
+            SelectedExpense = null;
             FilteredExpenses.Clear();
             if (SelectedCategory == null) return;
-            var list = _db.GetAllExpenses().Where(e => e.Category == SelectedCategory.Name);
+            var list = _db.GetAllExpenses().Where(e => _currentUserId is not null && e.UserId == _currentUserId && e.Category == SelectedCategory.Name);
             foreach (var exp in list)
                 FilteredExpenses.Add(exp);
         }

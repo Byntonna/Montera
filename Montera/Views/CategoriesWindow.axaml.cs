@@ -47,7 +47,7 @@ public partial class CategoriesWindow : Window
         {
             categoryName = char.ToUpper(categoryName[0]) + categoryName.Substring(1).ToLower();
 
-            if (_db.CategoryExists(categoryName))
+            if (_db.CategoryExists(categoryName, CurrentUserId))
             {
                 if (errorMessage != null)
                 {
@@ -104,9 +104,7 @@ public partial class CategoriesWindow : Window
         {
             Debug.WriteLine("Выбранная категория: " + selectedCategory.Name);
             var categoryName = selectedCategory.Name;
-            var categoryId = _db.GetCategoryByName(categoryName);
-
-            _db.DeleteCategory(categoryId);
+            _db.DeleteCategory(selectedCategory.Id);
             _viewModel.Categories.Remove(selectedCategory);
 
             var allExpenses = _db.GetAllExpenses().Where(e => e.UserId == CurrentUserId);
