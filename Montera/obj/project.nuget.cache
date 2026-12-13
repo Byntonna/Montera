@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "C3g3FcxBSkg=",
+  "dgSpecHash": "Do5yIRBYtnw=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\Montera.csproj",
+  "projectFilePath": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Alexg\\.nuget\\packages\\avalonia\\11.2.1\\avalonia.11.2.1.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\avalonia.angle.windows.natives\\2.1.22045.20230930\\avalonia.angle.windows.natives.2.1.22045.20230930.nupkg.sha512",
@@ -16,6 +16,7 @@
     "C:\\Users\\Alexg\\.nuget\\packages\\avalonia.native\\11.2.1\\avalonia.native.11.2.1.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\avalonia.remote.protocol\\11.2.1\\avalonia.remote.protocol.11.2.1.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\avalonia.skia\\11.2.1\\avalonia.skia.11.2.1.nupkg.sha512",
+    "C:\\Users\\Alexg\\.nuget\\packages\\avalonia.svg.skia\\11.2.0\\avalonia.svg.skia.11.2.0.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\avalonia.themes.fluent\\11.2.1\\avalonia.themes.fluent.11.2.1.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\avalonia.themes.simple\\11.2.1\\avalonia.themes.simple.11.2.1.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\avalonia.win32\\11.2.1\\avalonia.win32.11.2.1.nupkg.sha512",
@@ -23,6 +24,7 @@
     "C:\\Users\\Alexg\\.nuget\\packages\\communitytoolkit.mvvm\\8.2.1\\communitytoolkit.mvvm.8.2.1.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\dialoghost.avalonia\\0.9.2\\dialoghost.avalonia.0.9.2.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\dynamicdata\\9.0.4\\dynamicdata.9.0.4.nupkg.sha512",
+    "C:\\Users\\Alexg\\.nuget\\packages\\excss\\4.2.3\\excss.4.2.3.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\harfbuzzsharp\\7.3.0.2\\harfbuzzsharp.7.3.0.2.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\harfbuzzsharp.nativeassets.linux\\7.3.0.2\\harfbuzzsharp.nativeassets.linux.7.3.0.2.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\harfbuzzsharp.nativeassets.macos\\7.3.0.2\\harfbuzzsharp.nativeassets.macos.7.3.0.2.nupkg.sha512",
@@ -37,6 +39,7 @@
     "C:\\Users\\Alexg\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.0\\microsoft.extensions.dependencyinjection.abstractions.9.0.0.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\microsoft.net.illink.tasks\\9.0.0\\microsoft.net.illink.tasks.9.0.0.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\reactiveui\\20.1.63\\reactiveui.20.1.63.nupkg.sha512",
+    "C:\\Users\\Alexg\\.nuget\\packages\\shimskiasharp\\2.0.0.2\\shimskiasharp.2.0.0.2.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\skiasharp\\2.88.8\\skiasharp.2.88.8.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\skiasharp.harfbuzz\\2.88.8\\skiasharp.harfbuzz.2.88.8.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\skiasharp.nativeassets.linux\\2.88.8\\skiasharp.nativeassets.linux.2.88.8.nupkg.sha512",
@@ -44,6 +47,9 @@
     "C:\\Users\\Alexg\\.nuget\\packages\\skiasharp.nativeassets.webassembly\\2.88.8\\skiasharp.nativeassets.webassembly.2.88.8.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\skiasharp.nativeassets.win32\\2.88.8\\skiasharp.nativeassets.win32.2.88.8.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\splat\\15.1.1\\splat.15.1.1.nupkg.sha512",
+    "C:\\Users\\Alexg\\.nuget\\packages\\svg.custom\\2.0.0.2\\svg.custom.2.0.0.2.nupkg.sha512",
+    "C:\\Users\\Alexg\\.nuget\\packages\\svg.model\\2.0.0.2\\svg.model.2.0.0.2.nupkg.sha512",
+    "C:\\Users\\Alexg\\.nuget\\packages\\svg.skia\\2.0.0.2\\svg.skia.2.0.0.2.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\system.buffers\\4.5.1\\system.buffers.4.5.1.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\system.componentmodel.annotations\\5.0.0\\system.componentmodel.annotations.5.0.0.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\system.io.pipelines\\8.0.0\\system.io.pipelines.8.0.0.nupkg.sha512",
@@ -54,5 +60,19 @@
     "C:\\Users\\Alexg\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\9.0.0\\microsoft.aspnetcore.app.runtime.win-x64.9.0.0.nupkg.sha512",
     "C:\\Users\\Alexg\\.nuget\\packages\\microsoft.netcore.app.crossgen2.win-x64\\9.0.0\\microsoft.netcore.app.crossgen2.win-x64.9.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Tmds.DBus.Protocol' 0.20.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-xrw6-gwf8-vvr9",
+      "projectPath": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj",
+      "libraryId": "Tmds.DBus.Protocol",
+      "targetGraphs": [
+        "net9.0",
+        "net9.0/win-x64"
+      ]
+    }
+  ]
 }

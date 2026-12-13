@@ -61,6 +61,10 @@
             <Setter Property="CornerRadius" Value="8"/>
             <Setter Property="MinHeight" Value="38"/>
         </Style>
+        <Style Selector="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0"/>
+        </Style>
     </Application.Styles>
 
     <Application.Resources>

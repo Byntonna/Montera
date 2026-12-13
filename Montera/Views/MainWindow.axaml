@@ -1,5 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Montera.ViewModels" x:Class="Montera.Views.MainWindow" x:DataType="vm:MainWindowViewModel"
+        xmlns:svg="clr-namespace:Avalonia.Svg.Skia;assembly=Avalonia.Svg.Skia"
+        Icon="/Assets/montera.ico"
         Width="1300" Height="900" MinWidth="1010" MinHeight="620" Title="Montera" WindowStartupLocation="CenterScreen">
     <Window.Styles>
         <Style Selector="ListBoxItem, Button.side">
@@ -35,8 +37,8 @@
                 <Grid RowDefinitions="100,*,Auto,88">
                     <Button Classes="flat" Padding="9 0" Height="56" Command="{Binding TriggerPaneCommand}" ToolTip.Tip="Свернуть или развернуть меню">
                         <StackPanel Orientation="Horizontal" Spacing="9">
-                            <Path Fill="#08775E" Data="M0 26L12 3H19L7 26Z M10 26L22 3H28L35 26H27L23 13L17 26Z" Height="30" Width="35"/>
-                            <TextBlock FontSize="24" FontWeight="Bold" Foreground="#143B32" Text="Montera" IsVisible="{Binding IsPaneOpen}"/>
+                            <Svg Path="/Assets/logo_compact.svg" Height="35" Width="35" Stretch="Uniform"/>
+                            <TextBlock FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Foreground="#143B32" Text="Montera" IsVisible="{Binding IsPaneOpen}"/>
                         </StackPanel>
                     </Button>
                     <StackPanel Grid.Row="1">

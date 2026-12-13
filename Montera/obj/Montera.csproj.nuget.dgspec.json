@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\Montera.csproj": {}
+    "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\Montera.csproj": {
+    "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\Montera.csproj",
+        "projectUniqueName": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj",
         "projectName": "Montera",
-        "projectPath": "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\Montera.csproj",
+        "projectPath": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj",
         "packagesPath": "C:\\Users\\Alexg\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\obj\\",
+        "outputPath": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Alexg\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -20,10 +20,12 @@
           "net9.0"
         ],
         "sources": {
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net9.0": {
+            "framework": "net9.0",
             "targetAlias": "net9.0",
             "projectReferences": {}
           }
@@ -42,6 +44,7 @@
       },
       "frameworks": {
         "net9.0": {
+          "framework": "net9.0",
           "targetAlias": "net9.0",
           "dependencies": {
             "Avalonia": {
@@ -61,14 +64,16 @@
               "version": "[11.2.1, )"
             },
             "Avalonia.Diagnostics": {
-              "include": "None",
-              "suppressParent": "All",
               "target": "Package",
               "version": "[11.2.1, )"
             },
             "Avalonia.Fonts.Inter": {
               "target": "Package",
               "version": "[11.2.1, )"
+            },
+            "Avalonia.Svg.Skia": {
+              "target": "Package",
+              "version": "[11.2.0, )"
             },
             "Avalonia.Themes.Fluent": {
               "target": "Package",

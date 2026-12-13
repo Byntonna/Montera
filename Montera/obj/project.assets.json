@@ -170,12 +170,12 @@
           "Avalonia.Themes.Simple": "11.2.1"
         },
         "compile": {
-          "lib/net8.0/_._": {
+          "lib/net8.0/Avalonia.Diagnostics.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/_._": {
+          "lib/net8.0/Avalonia.Diagnostics.dll": {
             "related": ".xml"
           }
         }
@@ -270,6 +270,21 @@
           }
         }
       },
+      "Avalonia.Svg.Skia/11.2.0": {
+        "type": "package",
+        "dependencies": {
+          "Avalonia": "11.2.0",
+          "Avalonia.Skia": "11.2.0",
+          "SkiaSharp": "2.88.8",
+          "Svg.Skia": "2.0.0.2"
+        },
+        "compile": {
+          "lib/net8.0/Avalonia.Svg.Skia.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Avalonia.Svg.Skia.dll": {}
+        }
+      },
       "Avalonia.Themes.Fluent/11.2.1": {
         "type": "package",
         "dependencies": {
@@ -292,12 +307,12 @@
           "Avalonia": "11.2.1"
         },
         "compile": {
-          "lib/net8.0/_._": {
+          "lib/net8.0/Avalonia.Themes.Simple.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/_._": {
+          "lib/net8.0/Avalonia.Themes.Simple.dll": {
             "related": ".xml"
           }
         }
@@ -383,6 +398,15 @@
           "lib/net8.0/DynamicData.dll": {
             "related": ".xml"
           }
+        }
+      },
+      "ExCSS/4.2.3": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/ExCSS.dll": {}
+        },
+        "runtime": {
+          "lib/net7.0/ExCSS.dll": {}
         }
       },
       "HarfBuzzSharp/7.3.0.2": {
@@ -616,6 +640,15 @@
           }
         }
       },
+      "ShimSkiaSharp/2.0.0.2": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/ShimSkiaSharp.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/ShimSkiaSharp.dll": {}
+        }
+      },
       "SkiaSharp/2.88.8": {
         "type": "package",
         "dependencies": {
@@ -742,6 +775,46 @@
           "lib/net8.0/Splat.dll": {
             "related": ".xml"
           }
+        }
+      },
+      "Svg.Custom/2.0.0.2": {
+        "type": "package",
+        "dependencies": {
+          "ExCSS": "4.2.3"
+        },
+        "compile": {
+          "lib/net8.0/Svg.Custom.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Svg.Custom.dll": {}
+        }
+      },
+      "Svg.Model/2.0.0.2": {
+        "type": "package",
+        "dependencies": {
+          "ShimSkiaSharp": "2.0.0.2",
+          "Svg.Custom": "2.0.0.2"
+        },
+        "compile": {
+          "lib/net8.0/Svg.Model.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Svg.Model.dll": {}
+        }
+      },
+      "Svg.Skia/2.0.0.2": {
+        "type": "package",
+        "dependencies": {
+          "SkiaSharp": "2.88.8",
+          "SkiaSharp.HarfBuzz": "2.88.8",
+          "Svg.Custom": "2.0.0.2",
+          "Svg.Model": "2.0.0.2"
+        },
+        "compile": {
+          "lib/net8.0/Svg.Skia.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Svg.Skia.dll": {}
         }
       },
       "System.Buffers/4.5.1": {
@@ -969,12 +1042,12 @@
           "Avalonia.Themes.Simple": "11.2.1"
         },
         "compile": {
-          "lib/net8.0/_._": {
+          "lib/net8.0/Avalonia.Diagnostics.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/_._": {
+          "lib/net8.0/Avalonia.Diagnostics.dll": {
             "related": ".xml"
           }
         }
@@ -1063,6 +1136,21 @@
           }
         }
       },
+      "Avalonia.Svg.Skia/11.2.0": {
+        "type": "package",
+        "dependencies": {
+          "Avalonia": "11.2.0",
+          "Avalonia.Skia": "11.2.0",
+          "SkiaSharp": "2.88.8",
+          "Svg.Skia": "2.0.0.2"
+        },
+        "compile": {
+          "lib/net8.0/Avalonia.Svg.Skia.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Avalonia.Svg.Skia.dll": {}
+        }
+      },
       "Avalonia.Themes.Fluent/11.2.1": {
         "type": "package",
         "dependencies": {
@@ -1085,12 +1173,12 @@
           "Avalonia": "11.2.1"
         },
         "compile": {
-          "lib/net8.0/_._": {
+          "lib/net8.0/Avalonia.Themes.Simple.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/_._": {
+          "lib/net8.0/Avalonia.Themes.Simple.dll": {
             "related": ".xml"
           }
         }
@@ -1176,6 +1264,15 @@
           "lib/net8.0/DynamicData.dll": {
             "related": ".xml"
           }
+        }
+      },
+      "ExCSS/4.2.3": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/ExCSS.dll": {}
+        },
+        "runtime": {
+          "lib/net7.0/ExCSS.dll": {}
         }
       },
       "HarfBuzzSharp/7.3.0.2": {
@@ -1374,6 +1471,15 @@
           }
         }
       },
+      "ShimSkiaSharp/2.0.0.2": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/ShimSkiaSharp.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/ShimSkiaSharp.dll": {}
+        }
+      },
       "SkiaSharp/2.88.8": {
         "type": "package",
         "dependencies": {
@@ -1465,6 +1571,46 @@
           "lib/net8.0/Splat.dll": {
             "related": ".xml"
           }
+        }
+      },
+      "Svg.Custom/2.0.0.2": {
+        "type": "package",
+        "dependencies": {
+          "ExCSS": "4.2.3"
+        },
+        "compile": {
+          "lib/net8.0/Svg.Custom.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Svg.Custom.dll": {}
+        }
+      },
+      "Svg.Model/2.0.0.2": {
+        "type": "package",
+        "dependencies": {
+          "ShimSkiaSharp": "2.0.0.2",
+          "Svg.Custom": "2.0.0.2"
+        },
+        "compile": {
+          "lib/net8.0/Svg.Model.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Svg.Model.dll": {}
+        }
+      },
+      "Svg.Skia/2.0.0.2": {
+        "type": "package",
+        "dependencies": {
+          "SkiaSharp": "2.88.8",
+          "SkiaSharp.HarfBuzz": "2.88.8",
+          "Svg.Custom": "2.0.0.2",
+          "Svg.Model": "2.0.0.2"
+        },
+        "compile": {
+          "lib/net8.0/Svg.Skia.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Svg.Skia.dll": {}
         }
       },
       "System.Buffers/4.5.1": {
@@ -1901,6 +2047,21 @@
         "lib/netstandard2.0/Avalonia.Skia.xml"
       ]
     },
+    "Avalonia.Svg.Skia/11.2.0": {
+      "sha512": "lObeT9ZCdIHtEhWjPCPSN9Lnl7bzPYP3YBvuXQOh6ge503DSi613TOb6hGvPq7w7eXUgY9OuC30lJud96PoMkw==",
+      "type": "package",
+      "path": "avalonia.svg.skia/11.2.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "avalonia.svg.skia.11.2.0.nupkg.sha512",
+        "avalonia.svg.skia.nuspec",
+        "lib/net461/Avalonia.Svg.Skia.dll",
+        "lib/net6.0/Avalonia.Svg.Skia.dll",
+        "lib/net8.0/Avalonia.Svg.Skia.dll",
+        "lib/netstandard2.0/Avalonia.Svg.Skia.dll"
+      ]
+    },
     "Avalonia.Themes.Fluent/11.2.1": {
       "sha512": "9YUzDmZO5oDppsoA3Igeu/v1cVi4xu8jdO6ZrBzXJXJ9mma/htK0Ub9+V1lRoCW/O70nQfBX+ZDpm0dca1PVgw==",
       "type": "package",
@@ -2041,6 +2202,24 @@
         "lib/netstandard2.0/DynamicData.dll",
         "lib/netstandard2.0/DynamicData.xml",
         "logo.png"
+      ]
+    },
+    "ExCSS/4.2.3": {
+      "sha512": "SyeAfu2wL5247sipJoPUzQfjiwQtfSd8hN4IbgoyVcDx4PP6Dud4znwPRibWQzLtTlUxYYcbf5f4p+EfFC7KtQ==",
+      "type": "package",
+      "path": "excss/4.2.3",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "excss.4.2.3.nupkg.sha512",
+        "excss.nuspec",
+        "lib/net48/ExCSS.dll",
+        "lib/net6.0/ExCSS.dll",
+        "lib/net7.0/ExCSS.dll",
+        "lib/netcoreapp3.1/ExCSS.dll",
+        "lib/netstandard2.0/ExCSS.dll",
+        "lib/netstandard2.1/ExCSS.dll",
+        "readme.md"
       ]
     },
     "HarfBuzzSharp/7.3.0.2": {
@@ -2483,6 +2662,21 @@
         "reactiveui.nuspec"
       ]
     },
+    "ShimSkiaSharp/2.0.0.2": {
+      "sha512": "xfEUpGfuRllFvJXRQ72hHtkceizpdw/D0WR2nfRudPHzVhfRItdnbcP29EdmoKb2fWXsoTsOT+5fwhKI6A8dug==",
+      "type": "package",
+      "path": "shimskiasharp/2.0.0.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net461/ShimSkiaSharp.dll",
+        "lib/net6.0/ShimSkiaSharp.dll",
+        "lib/net8.0/ShimSkiaSharp.dll",
+        "lib/netstandard2.0/ShimSkiaSharp.dll",
+        "shimskiasharp.2.0.0.2.nupkg.sha512",
+        "shimskiasharp.nuspec"
+      ]
+    },
     "SkiaSharp/2.88.8": {
       "sha512": "bRkp3uKp5ZI8gXYQT57uKwil1uobb2p8c69n7v5evlB/2JNcMAXVcw9DZAP5Ig3WSvgzGm2YSn27UVeOi05NlA==",
       "type": "package",
@@ -2705,6 +2899,50 @@
         "splat.nuspec"
       ]
     },
+    "Svg.Custom/2.0.0.2": {
+      "sha512": "33W9Y0tERH6ufrkVxzhpBsOSnz5qzssWEhv8mABnOoj/Firu0YM7q2hl9xFyvCxVUKx8GUDNxucY6P3/pgzlOQ==",
+      "type": "package",
+      "path": "svg.custom/2.0.0.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net6.0/Svg.Custom.dll",
+        "lib/net8.0/Svg.Custom.dll",
+        "lib/netstandard2.0/Svg.Custom.dll",
+        "svg.custom.2.0.0.2.nupkg.sha512",
+        "svg.custom.nuspec"
+      ]
+    },
+    "Svg.Model/2.0.0.2": {
+      "sha512": "9VMT7sxbUWjCZF68Gfnw1tdmjB7m/scvmBAmDhlT0GR6sBGU3CpPk8NSiy6mSAD4ALa3sAeSOnAwh1uQ+DC2vg==",
+      "type": "package",
+      "path": "svg.model/2.0.0.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net461/Svg.Model.dll",
+        "lib/net6.0/Svg.Model.dll",
+        "lib/net8.0/Svg.Model.dll",
+        "lib/netstandard2.0/Svg.Model.dll",
+        "svg.model.2.0.0.2.nupkg.sha512",
+        "svg.model.nuspec"
+      ]
+    },
+    "Svg.Skia/2.0.0.2": {
+      "sha512": "Lf2/sZ+eKK60bJ4k29IynMFNhzkou4UIqu7i/9vlA5S2H7u1uHhCl8KboIIeXLrvycpY70eaxEPJizupYj7xUw==",
+      "type": "package",
+      "path": "svg.skia/2.0.0.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net461/Svg.Skia.dll",
+        "lib/net6.0/Svg.Skia.dll",
+        "lib/net8.0/Svg.Skia.dll",
+        "lib/netstandard2.0/Svg.Skia.dll",
+        "svg.skia.2.0.0.2.nupkg.sha512",
+        "svg.skia.nuspec"
+      ]
+    },
     "System.Buffers/4.5.1": {
       "sha512": "Rw7ijyl1qqRS0YQD/WycNst8hUUMgrMH4FCn1nNm27M4VxchZ1js3fVjQaANHO5f3sN4isvP4a+Met9Y4YomAg==",
       "type": "package",
@@ -2907,6 +3145,7 @@
       "Avalonia.Desktop >= 11.2.1",
       "Avalonia.Diagnostics >= 11.2.1",
       "Avalonia.Fonts.Inter >= 11.2.1",
+      "Avalonia.Svg.Skia >= 11.2.0",
       "Avalonia.Themes.Fluent >= 11.2.1",
       "CommunityToolkit.Mvvm >= 8.2.1",
       "DialogHost.Avalonia >= 0.9.2",
@@ -2923,11 +3162,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\Montera.csproj",
+      "projectUniqueName": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj",
       "projectName": "Montera",
-      "projectPath": "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\Montera.csproj",
+      "projectPath": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\Montera.csproj",
       "packagesPath": "C:\\Users\\Alexg\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Alexg\\RiderProjects\\Montera\\Montera\\obj\\",
+      "outputPath": "C:\\Users\\Alexg\\RiderProjects\\MonteraCloned\\Montera\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Alexg\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -2936,10 +3175,12 @@
         "net9.0"
       ],
       "sources": {
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net9.0": {
+          "framework": "net9.0",
           "targetAlias": "net9.0",
           "projectReferences": {}
         }
@@ -2958,6 +3199,7 @@
     },
     "frameworks": {
       "net9.0": {
+        "framework": "net9.0",
         "targetAlias": "net9.0",
         "dependencies": {
           "Avalonia": {
@@ -2977,14 +3219,16 @@
             "version": "[11.2.1, )"
           },
           "Avalonia.Diagnostics": {
-            "include": "None",
-            "suppressParent": "All",
             "target": "Package",
             "version": "[11.2.1, )"
           },
           "Avalonia.Fonts.Inter": {
             "target": "Package",
             "version": "[11.2.1, )"
+          },
+          "Avalonia.Svg.Skia": {
+            "target": "Package",
+            "version": "[11.2.0, )"
           },
           "Avalonia.Themes.Fluent": {
             "target": "Package",
@@ -3063,5 +3307,18 @@
         "#import": []
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'Tmds.DBus.Protocol' 0.20.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-xrw6-gwf8-vvr9",
+      "libraryId": "Tmds.DBus.Protocol",
+      "targetGraphs": [
+        "net9.0",
+        "net9.0/win-x64"
+      ]
+    }
+  ]
 }
